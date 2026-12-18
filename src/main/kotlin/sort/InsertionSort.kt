@@ -2,7 +2,7 @@ package sort
 
 object InsertionSort {
     fun sort(xs: IntArray) {
-        for (i in 1 until xs.size) {
+        for (i in 1..<xs.size) {
             val x = xs[i]
             var j = i - 1
             while (0 <= j && x < xs[j]) {

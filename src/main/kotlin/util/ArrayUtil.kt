@@ -34,7 +34,7 @@ object ArrayUtil {
     fun IntArray.minMax(): Pair<Int, Int> {
         var min = this[0]
         var max = this[0]
-        for (i in 1 until size) {
+        for (i in 1..<size) {
             if (this[i] < min) {
                 min = this[i]
             } else if (this[i] > max) {
@@ -47,7 +47,7 @@ object ArrayUtil {
     val IntArray.indexOfMin: Int
         get() {
             var indexOfMin = 0
-            for (i in 1 until size) {
+            for (i in 1..<size) {
                 if (this[i] < this[indexOfMin]) indexOfMin = i
             }
             return indexOfMin
@@ -56,7 +56,7 @@ object ArrayUtil {
     val IntArray.indexOfMax: Int
         get() {
             var indexOfMax = 0
-            for (i in 1 until size) {
+            for (i in 1..<size) {
                 if (this[i] > this[indexOfMax]) indexOfMax = i
             }
             return indexOfMax

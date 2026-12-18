@@ -49,7 +49,7 @@ object NumberUtil {
         }
 
     fun Int.permute() = (1..this).toList().permute()
-    fun Int.between(fromInclusive: Int, toExclusive: Int) = this in fromInclusive until toExclusive
+    fun Int.between(fromInclusive: Int, toExclusive: Int) = this in fromInclusive..<toExclusive
     fun Int.pow(n: Int) = toDouble().pow(n).toInt() // returns Int.MAX_VALUE when it overflowed.
     fun Int.pow(n: Long) = toDouble().pow(n.toInt()).toLong()
     fun Long.pow(n: Int) = toDouble().pow(n).toLong()

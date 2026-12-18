@@ -41,7 +41,7 @@ object ListUtil {
     fun minMax(xs: List<Int>): Pair<Int, Int> {
         var min = xs[0]
         var max = xs[0]
-        for (i in 1 until xs.size) {
+        for (i in 1..<xs.size) {
             if (xs[i] < min) {
                 min = xs[i]
             } else if (xs[i] > max) {

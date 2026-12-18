@@ -67,7 +67,7 @@ object Array2dUtil {
                 2 -> this[0][0] * this[1][1] - this[0][1] * this[1][0]
                 else -> {
                     var sum = 0.0
-                    for (column in 0 until n) {
+                    for (column in 0..<n) {
                         sum += (if (column % 2 == 0) 1 else -1) * this[0][column] * subMatrix(0, column).determinant()
                     }
                     sum

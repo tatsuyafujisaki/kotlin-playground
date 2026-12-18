@@ -1,6 +1,6 @@
 package util.io
 
-import kotlin.system.measureTimeMillis
+import kotlin.time.measureTime
 
 object StandardOutputUtil {
     fun IntArray.printVertically() {
@@ -73,7 +73,7 @@ object StandardOutputUtil {
 
     fun printTime(times: Int = 1, action: () -> Unit) {
         println(
-                measureTimeMillis {
+                measureTime {
                     repeat(times) {
                         action()
                     }

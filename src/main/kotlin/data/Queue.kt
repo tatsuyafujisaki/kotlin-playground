@@ -1,28 +1,26 @@
 package data
 
-import java.util.Stack
-
 class Queue<T> {
-    private val inbox = Stack<T>()
-    private val outbox = Stack<T>()
+    private val inbox = ArrayDeque<T>()
+    private val outbox = ArrayDeque<T>()
 
     fun enqueue(item: T) {
-        inbox.push(item)
+        inbox.addLast(item)
     }
 
     fun dequeue(): T {
         prepare()
-        return outbox.pop()
+        return outbox.removeLast()
     }
 
     fun peek(): T {
         prepare()
-        return outbox.peek()
+        return outbox.last()
     }
 
     private fun prepare() {
         if (outbox.isEmpty()) {
-            while (!inbox.isEmpty()) outbox.push(inbox.pop())
+            while (inbox.isNotEmpty()) outbox.addLast(inbox.removeLast())
         }
     }
 }

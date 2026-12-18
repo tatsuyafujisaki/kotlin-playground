@@ -5,7 +5,7 @@ fun bfs(vertices: List<Set<Int>>, startVertex: Int): IntArray {
     val distancesFromStartVertex = IntArray(vertices.size) { unknown }.also {
         it[startVertex] = 0
     }
-    val verticesToVisit = mutableListOf(startVertex)
+    val verticesToVisit = ArrayDeque(listOf(startVertex))
     while (verticesToVisit.isNotEmpty()) {
         val vertex = verticesToVisit.removeFirst()
         vertices[vertex]
@@ -14,7 +14,7 @@ fun bfs(vertices: List<Set<Int>>, startVertex: Int): IntArray {
                 }
                 .forEach {
                     distancesFromStartVertex[it] = distancesFromStartVertex[vertex] + 1
-                    verticesToVisit.add(it)
+                    verticesToVisit.addLast(it)
                 }
     }
     return distancesFromStartVertex

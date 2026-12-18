@@ -84,7 +84,7 @@ object TreeUtil {
         if (graph.size == 1) return setOf(0)
         var remainingVertices = graph.size
         val degrees = graph.map { it.size }.toMutableList()
-        val leaves = graph.indices.filter { graph[it].size == 1 }.toMutableList()
+        val leaves = ArrayDeque(graph.indices.filter { graph[it].size == 1 })
         while (remainingVertices > 2) {
             val leafCount = leaves.size
             remainingVertices -= leaves.size
@@ -92,7 +92,7 @@ object TreeUtil {
                 val leaf = leaves.removeFirst()
                 for (semiLeaf in graph[leaf]) {
                     degrees[semiLeaf]--
-                    if (degrees[semiLeaf] == 1) leaves.add(semiLeaf)
+                    if (degrees[semiLeaf] == 1) leaves.addLast(semiLeaf)
                 }
             }
         }

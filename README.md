@@ -559,11 +559,11 @@ data class Sample(val x: Int) {
 
 # How do I know when to use a sealed class or interface?
 
-Prefer sealed interfaces to sealed classes, except in these two cases.
+Prefer sealed interfaces to sealed classes unless you need constructor parameters, backing fields (state), `init` blocks, or `protected` members.
 
-## Case 1: You want to use a constructor. (i.e. you want to hardcode a common property)
+## Example: Constructor parameters (common predefined properties)
 
-Using the constructor of a sealed class is more concise than ...
+Using the constructor of a sealed class is more concise than...
 
 ```kotlin
 sealed class Fruit(val emoji: String)
@@ -571,7 +571,7 @@ data class Apple(val foo: String) : Fruit(emoji = "🍎")
 data class Orange(val bar: String) : Fruit(emoji = "🍊")
 ```
 
-... using a sealed interface.
+...using a sealed interface.
 
 ```kotlin
 sealed interface Fruit {
@@ -582,25 +582,13 @@ data class Apple(val foo: String, override val emoji: String = "🍎") : Fruit
 data class Orange(val bar: String, override val emoji: String = "🍊") : Fruit
 ```
 
-## Case 2: You want to use generics, which interfaces don't support.
-
-You can use generics with a sealed class, as shown below.
+Note that sealed interfaces also support generics (unlike what some older guides claimed):
 
 ```kotlin
-sealed class UiState<out T> {
-    data object Loading : UiState<Nothing>()
-    data class Success<T>(val data: T) : UiState<T>()
-    data class Failure(val throwable: Throwable) : UiState<Nothing>()
-}
-```
-
-On the other hand, you cannot use generics with a sealed interface as shown below.
-
-```kotlin
-private sealed interface NonGenericUiState {
-    data object Loading : NonGenericUiState
-    data class Success(val data: String) : NonGenericUiState
-    data class Failure(val throwable: Throwable) : NonGenericUiState
+sealed interface UiState<out T> {
+    data object Loading : UiState<Nothing>
+    data class Success<T>(val data: T) : UiState<T>
+    data class Failure(val throwable: Throwable) : UiState<Nothing>
 }
 ```
 
@@ -652,11 +640,13 @@ println(evenNumber) // 2
 
 ## Comparison among `lazy`, `Delegates.notNull()`, and `lateinit`
 
- &nbsp;       | lazy        | Delegates.notNull() | lateinit                      
---------------|-------------|---------------------|-------------------------------
- val          | supported   | not supported       | not supported                 
- non-nullable | supported   | supported           | not supported primitive types |supported|supported|not supported performance|ok(※1)|ok(
- ※1)          | good Dagger | supported           | supported(※2)                 |supported
+| Feature | `lazy` | `Delegates.notNull()` | `lateinit` |
+| --- | --- | --- | --- |
+| `val` | supported | not supported | not supported |
+| nullable types | supported | not supported | not supported |
+| primitive types | supported | supported | not supported |
+| performance | ok (※1) | ok (※1) | good |
+| Dagger | supported | supported (※2) | supported |
 
 * (※1) A delegate object is created.
 * (※2) Dagger's field injection is not supported but Dagger's method (setter) injection is.

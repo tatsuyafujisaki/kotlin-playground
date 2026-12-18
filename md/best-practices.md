@@ -15,7 +15,7 @@ A|B|Note
  `Iterable<T>.forEachIndexed { i, x -> ... }`             | `Iterable<T>.forEach { ... }`                                              | if you need to access both indices and elements. 
  `nullableString.orEmpty()`<br>`nullableList.orEmpty()`   | `nullableString ?: ""`<br>`nullableList ?: emptyList()`                  
  `CharSequence.lastIndex`<br>`List<T>.lastIndex`          | `String.length - 1`<br>`List<T>.size - 1`                                
- `List<Int>.sumBy {...}` or `List<Int>.sumByDouble {...}` | `List<Int>.map {...}.sum()`                                                
+ `List<Int>.sumOf { ... }`                                | `List<Int>.map { ... }.sum()`                                              
  `(this.)javaClass.simpleName`                            | `this::class.java.simpleName`                                              
  `Flow.filterNotNull()`                                   | `Flow.flatMapConcat { if (it != null) flowOf(it) else emptyFlow() }`       
 
@@ -54,9 +54,9 @@ val capitals = listOf('a', 'b', 'c')
 
 # Misc
 
-- Decompose a pair if possible.
-    - Recommended: `listOf("apple" to "🍎", "orange" to "🍊").map { it.first + it.second })`
-    - Not recommended: `listOf("apple" to "🍎", "orange" to "🍊").map { (fruit, emoji) -> fruit + emoji }`
+- Destructure a pair if possible.
+    - Recommended: `listOf("apple" to "🍎", "orange" to "🍊").map { (fruit, emoji) -> fruit + emoji }`
+    - Not recommended: `listOf("apple" to "🍎", "orange" to "🍊").map { it.first + it.second }`
 - When defining a function, make the parameter types as abstract as possible.
     - e.g. Use a type as left as possible.
         - Iterable > Collection > (Set) > List.

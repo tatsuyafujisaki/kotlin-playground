@@ -8,7 +8,7 @@ import kotlin.math.sqrt
 
 object NumberUtil {
     object Bit {
-        fun getBits(x: Int) = Integer.toBinaryString(x).padStart(Int.SIZE_BITS, '0')
+        fun getBits(x: Int) = x.toUInt().toString(2).padStart(Int.SIZE_BITS, '0')
         fun getBitAt(x: Int, index: Int) = (x shr index) and 1
     }
 

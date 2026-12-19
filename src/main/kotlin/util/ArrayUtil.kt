@@ -10,8 +10,8 @@ object ArrayUtil {
         /** @param distance must be less than or equal to the length of the array. */
         fun <T> Array<T>.rotateRight(distance: Int) = takeLast(distance) + dropLast(distance)
 
-        fun <T> Array<T>.rotate(distance: Int) =
-                toList().also { // toList() is a deep copy to avoid changing the original array.
+        fun <T> Array<T>.rotate(distance: Int): List<T> =
+                toMutableList().also { // Copy into a MutableList to avoid mutating the original array.
                     Collections.rotate(it, distance)
                 }
     }

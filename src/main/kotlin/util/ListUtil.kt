@@ -17,7 +17,7 @@ object ListUtil {
         return xs.dropLast(n = 1) to xs.last()
     }
 
-    fun <T> List<T>.rotate(distance: Int) = toList().also { // toList() is a deep copy to avoid changing the original array.
+    fun <T> List<T>.rotate(distance: Int): List<T> = toMutableList().also { // Copy into a MutableList to avoid mutating the original list.
         Collections.rotate(it, distance)
     }
 

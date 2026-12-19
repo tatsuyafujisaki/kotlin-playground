@@ -1,5 +1,7 @@
 package sort
 
+import util.ArrayUtil.swap
+
 object SelectionSort {
     fun sort(xs: IntArray) {
         for (i in xs.indices) {
@@ -9,11 +11,5 @@ object SelectionSort {
             }
             if (i != indexOfMin) xs.swap(i, indexOfMin)
         }
-    }
-
-    private fun IntArray.swap(i: Int, j: Int) {
-        val temp = this[i]
-        this[i] = this[j]
-        this[j] = temp
     }
 }

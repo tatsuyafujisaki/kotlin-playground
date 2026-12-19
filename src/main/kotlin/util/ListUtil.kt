@@ -21,11 +21,7 @@ object ListUtil {
         Collections.rotate(it, distance)
     }
 
-    fun swap(xs: MutableList<Int>, i: Int, j: Int) {
-        val temp = xs[i]
-        xs[i] = xs[j]
-        xs[j] = temp
-    }
+    fun <T> swap(xs: MutableList<T>, i: Int, j: Int) = Collections.swap(xs, i, j)
 
     fun <T> createPair(xs: List<T>) = xs[0] to xs[1]
 

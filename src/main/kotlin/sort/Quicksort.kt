@@ -1,5 +1,7 @@
 package sort
 
+import util.ArrayUtil.swap
+
 object Quicksort {
     fun sort(xs: IntArray) {
         sort(xs, 0, xs.lastIndex)
@@ -33,11 +35,5 @@ object Quicksort {
             xs.swap(i++, j--)
         }
         return i
-    }
-
-    private fun IntArray.swap(i: Int, j: Int) {
-        val temp = this[i]
-        this[i] = this[j]
-        this[j] = temp
     }
 }

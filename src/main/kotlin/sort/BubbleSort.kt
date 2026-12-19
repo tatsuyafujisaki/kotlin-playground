@@ -1,5 +1,7 @@
 package sort
 
+import util.ArrayUtil.swap
+
 object BubbleSort {
     fun sort(xs: IntArray) {
         var n = xs.size
@@ -13,11 +15,5 @@ object BubbleSort {
             }
             n = lastSwappedIndex
         }
-    }
-
-    private fun IntArray.swap(i: Int, j: Int) {
-        val temp = this[i]
-        this[i] = this[j]
-        this[j] = temp
     }
 }

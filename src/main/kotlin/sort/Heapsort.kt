@@ -1,5 +1,7 @@
 package sort
 
+import util.ArrayUtil.swap
+
 object Heapsort {
     fun sort(xs: IntArray) {
         // Build a binary max heap. i.e. Create a binary max heap except the deepest nodes.
@@ -29,11 +31,5 @@ object Heapsort {
                 heapify(xs, nodeCount, indexOfMax)
             }
         }
-    }
-
-    private fun IntArray.swap(i: Int, j: Int) {
-        val temp = this[i]
-        this[i] = this[j]
-        this[j] = temp
     }
 }

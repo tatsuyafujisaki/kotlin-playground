@@ -17,13 +17,11 @@ object JapaneseUtil {
     private fun japaneseNumerals(n: Int): String {
         val largeNumbers = listOf("", "十", "百", "千")
         val s = n.toString()
-        var result = ""
-
-        for (i in s.indices) {
-            result += japaneseNumeral(s[i].digitToInt(), i == s.lastIndex)
-            if (s[i] != '0') result += largeNumbers[s.lastIndex - i]
+        return buildString {
+            for (i in s.indices) {
+                append(japaneseNumeral(s[i].digitToInt(), i == s.lastIndex))
+                if (s[i] != '0') append(largeNumbers[s.lastIndex - i])
+            }
         }
-
-        return result
     }
 }

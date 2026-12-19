@@ -2,7 +2,7 @@ package util
 
 import util.NumberUtil.factorial
 import util.NumberUtil.nCr
-import kotlin.math.E
+import kotlin.math.exp
 import kotlin.math.pow
 import kotlin.math.sqrt
 
@@ -86,7 +86,7 @@ object MathUtil {
      * @param mean average number of successes
      * @param k actual number of successes
      */
-    fun poissonProbability(mean: Double, k: Int) = mean.pow(k) * E.pow(-mean) / k.factorial()
+    fun poissonProbability(mean: Double, k: Int) = mean.pow(k) * exp(-mean) / k.factorial()
 
     /**
      * E\[X] in the Poisson distribution = [mean] (average number of successes)

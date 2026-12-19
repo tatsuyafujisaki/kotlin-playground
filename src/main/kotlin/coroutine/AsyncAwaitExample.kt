@@ -7,6 +7,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * This example demonstrates the behavior described below.
@@ -56,7 +57,7 @@ private suspend fun doExample2() = coroutineScope {
     val deferred = async {
         println("async started!")
         // Delay this coroutine a little so that it does not complete before being cancelled.
-        delay(100)
+        delay(100.milliseconds)
         println("async is ending!")
     }
     deferred.cancel()

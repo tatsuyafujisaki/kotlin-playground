@@ -5,12 +5,13 @@ import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 private suspend fun main() = coroutineScope {
     val job = launch {
         try {
             println("try started!")
-            delay(timeMillis = 100) // waits to avoid completing before being cancelled.
+            delay(100.milliseconds) // waits to avoid completing before being cancelled.
             println("try ended!")
         } catch (e: CancellationException) {
             println("catch started!")

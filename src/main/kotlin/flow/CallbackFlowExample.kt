@@ -7,13 +7,15 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.launch
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 
 private class CountDownTimer(
-        val total: Long,
-        val interval: Long,
+        val total: Duration,
+        val interval: Duration,
         val onFinish: () -> Unit,
 ) {
-    private var onTick: ((millisUntilFinished: Long) -> Unit)? = null
+    private var onTick: ((remaining: Duration) -> Unit)? = null
 
     val flow = callbackFlow {
         onTick = { trySend(it) }
@@ -21,9 +23,11 @@ private class CountDownTimer(
     }
 
     suspend fun start() {
-        for (i in total downTo 0 step interval) {
-            onTick?.invoke(i)
+        var remaining = total
+        while (remaining >= Duration.ZERO) {
+            onTick?.invoke(remaining)
             delay(interval)
+            remaining -= interval
         }
         onFinish()
     }
@@ -31,7 +35,7 @@ private class CountDownTimer(
 
 private suspend fun main() {
     coroutineScope {
-        val countDownTimer = CountDownTimer(total = 3_000, interval = 1_000, ::cancel)
+        val countDownTimer = CountDownTimer(total = 3.seconds, interval = 1.seconds, ::cancel)
 
         launch {
             countDownTimer

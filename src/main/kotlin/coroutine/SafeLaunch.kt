@@ -6,6 +6,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 inline fun CoroutineScope.safeLaunch(
     crossinline tryBlock: suspend CoroutineScope.() -> Unit,
@@ -32,7 +33,7 @@ private suspend fun doExample1() = coroutineScope {
     val job = safeLaunch(
         tryBlock = {
             println("try started!")
-            delay(timeMillis = 100) // waits to avoid completing before being cancelled.
+            delay(100.milliseconds) // waits to avoid completing before being cancelled.
             println("try ended!")
         },
         catchBlock = {
@@ -43,7 +44,7 @@ private suspend fun doExample1() = coroutineScope {
         },
     )
     job.cancel()
-    delay(timeMillis = 100) // waits for catchBlock to run.
+    delay(100.milliseconds) // waits for catchBlock to run.
     job.join()
     println("Done!")
 }
@@ -67,7 +68,7 @@ private suspend fun doExample2() = coroutineScope {
             println("try started!")
             val deferred = async {
                 println("async started!")
-                delay(timeMillis = 100) // waits to avoid completing before being cancelled.
+                delay(100.milliseconds) // waits to avoid completing before being cancelled.
                 println("async ended!")
             }
             deferred.cancel()
@@ -82,7 +83,7 @@ private suspend fun doExample2() = coroutineScope {
             println("catch ended!")
         },
     )
-    delay(timeMillis = 100) // waits for catchBlock to run.
+    delay(100.milliseconds) // waits for catchBlock to run.
     job.join()
     println("Done!")
 }

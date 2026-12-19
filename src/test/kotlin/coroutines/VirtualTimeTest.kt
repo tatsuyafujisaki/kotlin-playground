@@ -12,6 +12,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.measureTime
@@ -27,9 +28,9 @@ class VirtualTimeTest {
             x = "c"
         }
         assertEquals("a", x)
-        advanceTimeBy(1)
+        advanceTimeBy(1.milliseconds)
         assertEquals("b", x)
-        advanceTimeBy(1_000)
+        advanceTimeBy(1.seconds)
         assertEquals("c", x)
     }
 

@@ -6,6 +6,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * https://detekt.dev/docs/rules/coroutines/#suspendfunswallowedcancellation
@@ -32,7 +33,7 @@ private suspend fun doExample1() = coroutineScope {
     val job = launch {
         coRunCatching {
             println("try started!")
-            delay(timeMillis = 100) // waits to avoid completing before being cancelled.
+            delay(100.milliseconds) // waits to avoid completing before being cancelled.
             println("try ended!")
         }.onSuccess {
             println("onSuccess: $it")
@@ -42,7 +43,7 @@ private suspend fun doExample1() = coroutineScope {
         }
     }
     job.cancel()
-    delay(timeMillis = 100) // waits for catch inside coRunCatching to run.
+    delay(100.milliseconds) // waits for catch inside coRunCatching to run.
     job.join()
     println("Done!")
 }
@@ -63,7 +64,7 @@ private suspend fun doExample2() = coroutineScope {
         println("try started!")
         val deferred = async {
             println("async started!")
-            delay(timeMillis = 100) // waits to avoid completing before being cancelled.
+            delay(100.milliseconds) // waits to avoid completing before being cancelled.
             println("async ended!")
         }
         deferred.cancel()

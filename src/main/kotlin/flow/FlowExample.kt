@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.seconds
 
 private suspend fun main() = coroutineScope {
     val mutableFlow = MutableSharedFlow<String>()
@@ -27,9 +28,9 @@ private suspend fun main() = coroutineScope {
         }
     }
 
-    delay(1000)
+    delay(1.seconds)
     mutableFlow.emit("a")
     mutableFlow.emit("b")
-    delay(1000)
+    delay(1.seconds)
     mutableFlow.emit("c")
 }

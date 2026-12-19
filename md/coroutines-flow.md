@@ -92,11 +92,11 @@ https://youtu.be/fSB6_KE95bU?t=610
 
 # Actual time versus virtual time with `delay` in `runTest`
 
- runTest                                                                                             | Actual time to advance | Virtual time to advance 
------------------------------------------------------------------------------------------------------|------------------------|-------------------------
- `delay(1_000)` not in `launch`                                                                      | 0s                     | 0s                      
- `delay(1_000)` in `launch`                                                                          | 0s                     | 1s                      
- `delay(1_000)` in a dispatcher that doesn't use `TestCoroutineScheduler` (e.g. using `withContext`) | 1s                     | 1s                      
+ runTest                                                                                                 | Actual time to advance | Virtual time to advance 
+---------------------------------------------------------------------------------------------------------|------------------------|-------------------------
+ `delay(1.seconds)` not in `launch`                                                                      | 0s                     | 0s                      
+ `delay(1.seconds)` in `launch`                                                                          | 0s                     | 1s                      
+ `delay(1.seconds)` in a dispatcher that doesn't use `TestCoroutineScheduler` (e.g. using `withContext`) | 1s                     | 1s                      
 
 # Difference among PublishSubject, BehaviorSubject, MutableSharedFlow, and MutableStateFlow
 

@@ -19,7 +19,8 @@ public class CompletableFutureExample {
             var data = wrapCallbackApi(CompletableFutureExample::callbackBasedApi).join();
             System.out.println(methodName + " succeeded: " + data);
         } catch (Exception e) {
-            System.err.println(methodName + " failed: " + e.getCause().getMessage());
+            var cause = e.getCause() != null ? e.getCause() : e;
+            System.err.println(methodName + " failed: " + cause.getMessage());
         }
     }
 

@@ -2,8 +2,10 @@ package com.tatsuyafujisaki.util;
 
 import java.time.Duration;
 
-public class MiscUtil {
+public final class MiscUtil {
     private static final StackWalker STACK_WALKER = StackWalker.getInstance();
+
+    private MiscUtil() {}
 
     public static String currentMethodName() {
         return STACK_WALKER.walk(frames -> frames

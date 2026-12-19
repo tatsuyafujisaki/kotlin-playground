@@ -1,30 +1,37 @@
 package util
 
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.job
 import java.time.LocalTime
-import java.util.Timer
-import kotlin.concurrent.schedule
+import kotlin.time.Duration.Companion.seconds
 
-private fun main() {
-    val timer = Timer()
-    val timerTask1 = timer.schedule(
-        delay = 1_000,
-        period = 1_000
-    ) {
-        println("🍎" + LocalTime.now())
-    }
-    val timerTask2 = timer.schedule(
-        delay = 1_000,
-        period = 1_000
-    ) {
-        println("🍊" + LocalTime.now())
-    }
-    timerTask1.cancel() // only cancels timerTask1, while timerTask2 continues to work.
-    timerTask2.cancel() // only cancels timerTask2, while timerTask1 continues to work.
+private suspend fun main() = coroutineScope {
+    val timerScope = CoroutineScope(coroutineContext + SupervisorJob(coroutineContext.job))
+    val timer1 = TimerUtil.PeriodicTimer(timerScope)
+    val timer2 = TimerUtil.PeriodicTimer(timerScope)
 
-    // cancels all the TimerTask(s).
-    // After that, if you try to call `schedule()` on this canceled timer,
-    // the "IllegalStateException: Timer already cancelled." error will be thrown.
-    timer.cancel()
+    timer1.schedule(
+        period = 1.seconds,
+        delay = 1.seconds,
+    ) {
+        println("🍎${LocalTime.now()}")
+    }
+    timer2.schedule(
+        period = 1.seconds,
+        delay = 1.seconds,
+    ) {
+        println("🍊${LocalTime.now()}")
+    }
+
+    timer1.cancel() // only cancels timer1, while timer2 continues to work.
+    timer2.cancel() // only cancels timer2, while timer1 continues to work.
+
+    // Cancels all timers launched in timerScope.
+    // Subsequent schedule() calls on a canceled scope will not execute.
+    timerScope.cancel()
 
     println("Done!")
 }

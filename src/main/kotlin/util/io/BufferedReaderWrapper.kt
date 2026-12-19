@@ -14,13 +14,7 @@ class BufferedReaderWrapper : Closeable {
     fun readIntegers() = br.readLine().split(' ').map(String::toInt)
     fun readZeroBasedIntegers() = br.readLine().split(' ').map(String::toInt).map { it - 1 }
 
-    /**
-     * val xs = " 1  2 ".split("\\s+".toRegex()).map(String::toInt) // throw a NumberFormatException because of leading and trailing spaces.
-     * val ys = " 1  2 ".trim().split(' ').map(String::toInt) // throw a NumberFormatException because of more than one space between integers.
-     * val zs = " 1  2 ".trim().split("\\s+".toRegex()).map(String::toInt) // succeeds.
-     */
-    fun safeReadIntegers1() = br.readLine().trim().split("\\s+".toRegex()).map(String::toInt)
-    fun safeReadIntegers2() = br.readLine().split(' ').filterNot(String::isEmpty).map(String::toInt)
+    fun safeReadIntegers() = br.readLine().split(' ').filterNot(String::isEmpty).map(String::toInt)
 
     /**
      * Read a matrix when the standard input is as follows.

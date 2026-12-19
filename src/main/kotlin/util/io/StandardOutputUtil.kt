@@ -4,33 +4,23 @@ import kotlin.time.measureTime
 
 object StandardOutputUtil {
     fun IntArray.printVertically() {
-        forEach {
-            println(it)
-        }
+        forEach(::println)
     }
 
     fun LongArray.printVertically() {
-        forEach {
-            println(it)
-        }
+        forEach(::println)
     }
 
     fun DoubleArray.printVertically() {
-        forEach {
-            println(it)
-        }
+        forEach(::println)
     }
 
     fun Array<*>.printVertically() {
-        forEach {
-            println(it)
-        }
+        forEach(::println)
     }
 
     fun Iterable<*>.printVertically() {
-        forEach {
-            println(it)
-        }
+        forEach(::println)
     }
 
     fun IntArray.printHorizontally() {

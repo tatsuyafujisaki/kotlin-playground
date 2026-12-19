@@ -1,47 +1,62 @@
+package util
+
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import java.time.LocalTime
-import java.util.Timer
-import java.util.TimerTask
-import kotlin.concurrent.schedule
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
 object TimerUtil {
-    class OneTimeTimer {
-        private var timerTask: TimerTask? = null
+    class OneTimeTimer(private val scope: CoroutineScope) {
+        private var job: Job? = null
 
-        fun schedule(delay: Duration, action: TimerTask.() -> Unit) {
-            timerTask?.cancel()
-            timerTask = Timer().schedule(delay.inWholeMilliseconds, action)
+        fun schedule(delay: Duration, action: suspend () -> Unit) {
+            require(delay >= Duration.ZERO) { "delay must be non-negative: $delay" }
+            job?.cancel()
+            job = scope.launch {
+                delay(delay)
+                action()
+            }
         }
 
         fun cancel() {
-            timerTask?.cancel()
+            job?.cancel()
+            job = null
         }
     }
 
-    class PeriodicTimer {
-        private var timerTask: TimerTask? = null
+    class PeriodicTimer(private val scope: CoroutineScope) {
+        private var job: Job? = null
 
         fun schedule(
             period: Duration,
             delay: Duration = period,
-            action: TimerTask.() -> Unit,
+            action: suspend () -> Unit,
         ) {
-            timerTask?.cancel()
-            timerTask = Timer().schedule(
-                delay = delay.inWholeMilliseconds,
-                period = period.inWholeMilliseconds,
-                action = action
-            )
+            require(period > Duration.ZERO) { "period must be positive: $period" }
+            require(delay >= Duration.ZERO) { "delay must be non-negative: $delay" }
+            job?.cancel()
+            job = scope.launch {
+                delay(delay)
+                while (isActive) {
+                    action()
+                    delay(period)
+                }
+            }
         }
 
         fun cancel() {
-            timerTask?.cancel()
+            job?.cancel()
+            job = null
         }
     }
 }
 
-private fun main() {
-    val timerUtil = TimerUtil.PeriodicTimer()
-    timerUtil.schedule(period = 1.seconds) { println(LocalTime.now()) }
+private suspend fun main() = coroutineScope {
+    val timer = TimerUtil.PeriodicTimer(this)
+    timer.schedule(period = 1.seconds) { println(LocalTime.now()) }
 }

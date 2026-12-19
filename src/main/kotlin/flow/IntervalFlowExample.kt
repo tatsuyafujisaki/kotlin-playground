@@ -38,10 +38,13 @@ private fun countDown(
         interval: Duration,
         delay: Duration = Duration.ZERO,
 ) = flow {
+    require(interval > Duration.ZERO) { "interval must be positive: $interval" }
     delay(delay)
-    for (t in period.inWholeSeconds downTo 0 step interval.inWholeSeconds) {
-        emit(t)
+    var remaining = period
+    while (remaining >= Duration.ZERO) {
+        emit(remaining)
         delay(interval)
+        remaining -= interval
     }
 }
 

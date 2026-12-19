@@ -1,10 +1,11 @@
 package com.tatsuyafujisaki.example.completable;
 
-import java.util.Random;
+import com.tatsuyafujisaki.util.MiscUtil;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Consumer;
 
-/// [CompletableFuture](https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/util/concurrent/CompletableFuture.html)
+/// [CompletableFuture](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/concurrent/CompletableFuture.html)
 public class CompletableFutureExample {
     public static void main(String[] args) {
         example1();
@@ -12,7 +13,7 @@ public class CompletableFutureExample {
     }
 
     private static void example1() {
-        var methodName = Thread.currentThread().getStackTrace()[1].getMethodName();
+        var methodName = MiscUtil.currentMethodName();
 
         try {
             var data = wrapCallbackApi(CompletableFutureExample::callbackBasedApi).join();
@@ -23,7 +24,7 @@ public class CompletableFutureExample {
     }
 
     private static void example2() {
-        var methodName = Thread.currentThread().getStackTrace()[1].getMethodName();
+        var methodName = MiscUtil.currentMethodName();
 
         wrapCallbackApi(CompletableFutureExample::callbackBasedApi)
                 .whenComplete((data, throwable) -> {
@@ -51,8 +52,8 @@ public class CompletableFutureExample {
         }
     }
 
-    private static void mayThrowException() throws RuntimeException {
-        if (new Random().nextBoolean()) {
+    private static void mayThrowException() {
+        if (ThreadLocalRandom.current().nextBoolean()) {
             throw new RuntimeException("💀");
         }
     }

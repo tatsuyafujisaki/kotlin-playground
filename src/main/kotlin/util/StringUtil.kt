@@ -17,7 +17,7 @@ object StringUtil {
 
     /** https://en.wikipedia.org/wiki/Longest_common_subsequence_problem */
     private fun findLongestCommonSubsequence(s1: String, s2: String): String {
-        fun splitLast(s: String) = s.substringBeforeLast("") to s.substringAfterLast("")
+        fun splitLast(s: String) = s.dropLast(1) to s.last()
 
         if (s1.isEmpty() || s2.isEmpty()) return ""
         val (s1a, s1last) = splitLast(s1)

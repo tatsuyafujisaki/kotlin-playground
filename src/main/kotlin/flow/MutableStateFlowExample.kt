@@ -1,14 +1,14 @@
 package flow
 
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 private suspend fun main() = coroutineScope {
     val mutableFlow = MutableStateFlow("a")
-    val flow: Flow<String> = mutableFlow.asSharedFlow()
+    val flow: StateFlow<String> = mutableFlow.asStateFlow()
 
     launch {
         flow.collect {

@@ -28,9 +28,9 @@ object LocalDateUtil {
     }.monthValue
 
     fun getMonthExample() {
-        println("Next month: ${getMonth(monthDelta = -1)}")
+        println("Previous month: ${getMonth(monthDelta = -1)}")
         println("Current month: ${getMonth()}")
-        println("Previous month: ${getMonth(monthDelta = 1)}")
+        println("Next month: ${getMonth(monthDelta = 1)}")
     }
 }
 

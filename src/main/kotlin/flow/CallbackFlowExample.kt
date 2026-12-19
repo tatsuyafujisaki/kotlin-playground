@@ -18,8 +18,12 @@ private class CountDownTimer(
     private var onTick: ((remaining: Duration) -> Unit)? = null
 
     val flow = callbackFlow {
-        onTick = { trySend(it) }
-        awaitClose {}
+        onTick = {
+            if (trySend(it).isFailure) {
+                println("Failed to send $it")
+            }
+        }
+        awaitClose { onTick = null }
     }
 
     suspend fun start() {

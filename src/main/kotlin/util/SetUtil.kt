@@ -7,7 +7,10 @@ object SetUtil {
         set + element
     }
 
-    fun <E> addOrRemove2(set: Set<E>, element: E) = set.toMutableSet().apply {
-        add(element) || remove(element)
-    }.toSet()
+    fun <E> addOrRemove2(set: Set<E>, element: E) = buildSet {
+        addAll(set)
+        if (!add(element)) {
+            remove(element)
+        }
+    }
 }

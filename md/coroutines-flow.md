@@ -118,22 +118,3 @@ https://developer.android.com/kotlin/flow/stateflow-and-sharedflow#sharedflow
  e.g. (regular) flow                                                                      | e.g. Channel, StateFlow, LiveData                                                                                                                         
 
 The analogy for a hot stream is a hot spring. It gushes out whether a user exists.
-
-# SupervisorJob
-
-- If a child job throws an exception other than CancellationException, its parent and sibling jobs are NOT canceled.
-    - i.e. Failure propagates downward only.
-
-```
-SupervisorJobA
- |        |
-JobB    JobC
- |
-JobD
-```
-
- &nbsp; | If JobB is cancelled (i.e. throws CancellationException) ... | If JobB throws an exception other than CancellationException... 
---------|---------------------------------------------------------|-----------------------------------------------------------------
- JobA   | will NOT cancel.                                        | will cancel.                                                    
- JobC   | will cancel.                                            | will cancel.                                                    
- JobD   | will cancel.                                            | will cancel.                                                    

@@ -5,12 +5,14 @@ import java.io.File
 // Usage of SimulatedStandardInput
 fun main() {
     val stdin = SimulatedStandardInput("input.txt")
-    fun readLine() = stdin.readLine()
+    fun readln() = stdin.readln()
+    fun readlnOrNull() = stdin.readlnOrNull()
 }
 
 /** @param pathname a sibling of the src folder */
 class SimulatedStandardInput(pathname: String) {
-    private var lines = File(pathname).readLines()
+    private val lines = File(pathname).readLines()
     private var i = 0
-    fun readLine() = lines[i++]
+    fun readln() = lines[i++]
+    fun readlnOrNull() = if (i < lines.size) lines[i++] else null
 }

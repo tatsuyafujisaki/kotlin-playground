@@ -1,8 +1,7 @@
 package util
 
+import kotlinx.serialization.json.Json
 import java.io.File
-import java.io.ObjectInputStream
-import java.io.ObjectOutputStream
 import java.io.PrintWriter
 
 object FileUtil {
@@ -30,16 +29,9 @@ object FileUtil {
         }
     }
 
-    @Suppress("UNCHECKED_CAST")
-    fun <T> File.read(): T {
-        ObjectInputStream(inputStream()).use {
-            return it.readObject() as T
-        }
-    }
+    inline fun <reified T> File.readJson(json: Json = Json): T = json.decodeFromString(readText())
 
-    fun File.write(xs: List<*>) {
-        ObjectOutputStream(outputStream()).use {
-            it.writeObject(xs)
-        }
+    inline fun <reified T> File.writeJson(value: T, json: Json = Json) {
+        writeText(json.encodeToString(value))
     }
 }

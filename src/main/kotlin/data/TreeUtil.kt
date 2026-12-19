@@ -102,7 +102,7 @@ object TreeUtil {
     fun List<Vertex>.getDescendants(i: Int): List<Int> {
         fun getDescendants(vertex: Vertex): List<Int> {
             if (vertex.children.isEmpty()) return emptyList()
-            return vertex.children + vertex.children.map { getDescendants(it) }.flatten()
+            return vertex.children + vertex.children.flatMap { getDescendants(it) }
         }
         return getDescendants(this[i])
     }

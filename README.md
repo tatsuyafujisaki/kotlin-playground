@@ -661,7 +661,7 @@ https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/-regex/
 
 ```kotlin
 fun sample() {
-    println(object {}.javaClass.enclosingMethod?.name) // sample
+    println(StackWalker.getInstance().walk { it.findFirst().orElseThrow().methodName }) // sample
 }
 ```
 
@@ -669,14 +669,14 @@ fun sample() {
 
 ```kotlin
 var x = ""
-get() {
-    println("${object {}.javaClass.enclosingMethod?.name}: $field")
-    return field
-}
-set(value) {
-    println("${object {}.javaClass.enclosingMethod?.name}: $value")
-    field = value
-}
+    get() {
+        println("${StackWalker.getInstance().walk { it.findFirst().orElseThrow().methodName }}: $field")
+        return field
+    }
+    set(value) {
+        println("${StackWalker.getInstance().walk { it.findFirst().orElseThrow().methodName }}: $value")
+        field = value
+    }
 ```
 
 # How to get the name of the current thread

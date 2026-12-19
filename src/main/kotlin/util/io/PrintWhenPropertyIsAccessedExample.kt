@@ -1,13 +1,19 @@
 package util.io
 
+private val stackWalker = StackWalker.getInstance()
+
 class PrintWhenPropertyIsAccessedExample {
     var x = ""
         get() {
-            println("${object {}::class.java.enclosingMethod?.name}: $field")
+            println("${currentMethodName()}: $field")
             return field
         }
         set(value) {
-            println("${object {}::class.java.enclosingMethod?.name}: $value")
+            println("${currentMethodName()}: $value")
             field = value
         }
+
+    private fun currentMethodName(): String = stackWalker.walk { frames ->
+        frames.skip(1).findFirst().orElseThrow().methodName
+    }
 }

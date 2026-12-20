@@ -1,6 +1,7 @@
 package util.io
 
-import java.io.File
+import kotlin.io.path.Path
+import kotlin.io.path.readLines
 
 // Usage of SimulatedStandardInput
 fun main() {
@@ -11,7 +12,7 @@ fun main() {
 
 /** @param pathname a sibling of the src folder */
 class SimulatedStandardInput(pathname: String) {
-    private val lines = File(pathname).readLines()
+    private val lines = Path(pathname).readLines()
     private var i = 0
     fun readln() = lines[i++]
     fun readlnOrNull() = if (i < lines.size) lines[i++] else null

@@ -2,19 +2,23 @@ package com.tatsuyafujisaki.util.io
 
 import java.io.BufferedReader
 import java.io.PrintWriter
-import java.util.StringTokenizer
 
 class FastScanner(
     private val br: BufferedReader = System.`in`.bufferedReader(),
 ) {
-    private var st = StringTokenizer("")
+    private var line = ""
+    private var index = 0
 
     private fun next(): String {
-        while (!st.hasMoreTokens()) {
-            val line = br.readLine() ?: error("Unexpected end of input")
-            st = StringTokenizer(line)
+        while (true) {
+            while (index < line.length && line[index].isWhitespace()) index++
+            if (index < line.length) break
+            line = br.readLine() ?: error("Unexpected end of input")
+            index = 0
         }
-        return st.nextToken()
+        val start = index
+        while (index < line.length && !line[index].isWhitespace()) index++
+        return line.substring(start, index)
     }
 
     fun nextInt() = next().toInt()

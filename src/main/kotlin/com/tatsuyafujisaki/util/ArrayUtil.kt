@@ -1,5 +1,7 @@
 package com.tatsuyafujisaki.util
 
+import com.tatsuyafujisaki.util.CollectionUtil.permute
+import com.tatsuyafujisaki.util.CollectionUtil.permuteWithoutDuplicates
 import java.util.Collections
 
 object ArrayUtil {
@@ -79,10 +81,9 @@ object ArrayUtil {
         }
     }
 
-    fun IntArray.permute(left: List<Int> = emptyList(), right: List<Int> = toList()): List<List<Int>> =
-            if (right.isEmpty()) listOf(left) else right.flatMap { permute(left + it, right - it) }
+    fun IntArray.permute(): List<List<Int>> = toList().permute()
 
-    fun IntArray.permuteWithoutDuplicates() = permute().distinct()
+    fun IntArray.permuteWithoutDuplicates(): List<List<Int>> = toList().permuteWithoutDuplicates()
 
     /** @return the number of the given element in a sorted array */
     fun LongArray.count(element: Long): Int {

@@ -1,5 +1,6 @@
 package com.tatsuyafujisaki.util
 
+import com.tatsuyafujisaki.util.CollectionUtil.permute
 import kotlin.math.max
 
 object StringUtil {
@@ -37,14 +38,5 @@ object StringUtil {
         }
     }[s1.length][s2.length]
 
-    fun permute(s: String): List<String> {
-        fun permute(s: String, result: String = ""): List<String> = if (s.isEmpty()) {
-            listOf(result)
-        } else {
-            s.flatMapIndexed { i, c ->
-                permute(s.removeRange(i, i + 1), result + c)
-            }
-        }
-        return permute(s)
-    }
+    fun permute(s: String): List<String> = s.toList().permute().map { it.joinToString("") }
 }

@@ -6,17 +6,17 @@ object CollectionUtil {
     fun <T> Collection<T>?.isNeitherNullNorEmpty() = !isNullOrEmpty()
 
     fun <T> Collection<T>.permute(): List<List<T>> {
-        fun <T> Collection<T>.permute(result: List<T> = emptyList()): List<List<T>> = if (isEmpty()) {
-            listOf(result)
+        fun permute(remaining: Collection<T>, prefix: List<T>): List<List<T>> = if (remaining.isEmpty()) {
+            listOf(prefix)
         } else {
-            flatMap {
-                (this - it).permute(result + it)
+            remaining.flatMap { element ->
+                permute(remaining - element, prefix + element)
             }
         }
-        return permute()
+        return permute(this, emptyList())
     }
 
-    fun <T> Collection<T>.permuteWithoutDuplicates() = permute().distinct()
+    fun <T> Collection<T>.permuteWithoutDuplicates(): List<List<T>> = permute().distinct()
 }
 
 private fun main() {

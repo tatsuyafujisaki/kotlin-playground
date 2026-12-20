@@ -10,4 +10,8 @@ dependencies {
 
 kotlin {
     jvmToolchain(27)
+    compilerOptions {
+        extraWarnings = true
+        progressiveMode = true
+    }
 }

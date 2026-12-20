@@ -246,7 +246,7 @@ val result: Map<String, List<String>> =
 ```kotlin
 val xs: List<String> = listOf("key1", "key2", "key1", "key2")
 val result: Map<String, List<Int>> =
-    xs.mapIndexed { i, x -> x to i }.groupBy({ it.first }, { it.second }) // {key1=[0, 2], key2=[1, 3]}
+    xs.indices.groupBy { xs[it] } // {key1=[0, 2], key2=[1, 3]}
 ```
 
 ## How to convert two List(s) to a List

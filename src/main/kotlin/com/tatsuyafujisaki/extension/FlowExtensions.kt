@@ -1,4 +1,4 @@
-package com.tatsuyafujisaki.flow
+package com.tatsuyafujisaki.extension
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow

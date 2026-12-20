@@ -35,6 +35,6 @@ private fun main() {
     val pw = PrintWriter(System.out, false /* writes at once */)
     val n = fs.nextInt()
     val xs = fs.nextIntegers(n)
-    pw.println("Hello, World!")
+    pw.println(xs.contentToString())
     pw.flush()
 }

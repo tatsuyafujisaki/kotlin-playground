@@ -19,9 +19,11 @@ private fun main() {
             myDynamicallyDefinedProperty = "Dynamically defined value for MyDataClass1",
             property1 = "Property1!",
     )
+    println(myDataClass1)
 
     val myDataClass2 = MyDataClass2(
             myDynamicallyDefinedProperty = "Dynamically defined value for MyDataClass2",
             property2 = "Property2!",
     )
+    println(myDataClass2)
 }

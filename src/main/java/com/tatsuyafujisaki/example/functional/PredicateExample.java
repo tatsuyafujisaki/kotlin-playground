@@ -49,7 +49,7 @@ public class PredicateExample {
     @SuppressWarnings("ConstantConditions")
     private static void predicateExample() {
         IO.println(MiscUtil.currentMethodName());
-        Predicate<String> predicate = (s) -> s.equals("🍎");
+        Predicate<String> predicate = s -> s.equals("🍎");
         IO.println(predicate.and(predicate).or(predicate).negate().test("🍎"));
     }
 }

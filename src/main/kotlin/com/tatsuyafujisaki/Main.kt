@@ -1,7 +1,5 @@
 package com.tatsuyafujisaki
 
-import kotlinx.coroutines.coroutineScope
-
-private suspend fun main() = coroutineScope {
+private fun main() {
     println(KotlinVersion.CURRENT)
 }

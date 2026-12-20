@@ -1,6 +1,5 @@
 package com.tatsuyafujisaki.flow
 
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.FlowCollector
 import kotlinx.coroutines.flow.flow
@@ -51,7 +50,7 @@ private fun countDown(
     }
 }
 
-private suspend fun main() = coroutineScope {
+private suspend fun main() {
     interval(1.seconds).take(3).collect {
         println("collect: $it")
     }

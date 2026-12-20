@@ -97,18 +97,18 @@ val xs: Array<String> = arrayOf("a", "b", "c")
 for (i in xs.lastIndex downTo 0) println(xs[i]) // c b a
 ```
 
-## How to deep-copy an IntArray
+## How to copy an IntArray
 
 ```kotlin
 val xs: IntArray = intArrayOf(1, 2, 3)
-val ys: IntArray = xs.clone()
+val ys: IntArray = xs.copyOf()
 ```
 
-## How to deep-copy an Array\<T>
+## How to shallow-copy an Array\<T>
 
 ```kotlin
 val xs: Array<String> = arrayOf("a", "b", "c")
-val ys: Array<String> = xs.clone()
+val ys: Array<String> = xs.copyOf()
 ```
 
 # List
@@ -273,7 +273,7 @@ val zs: Map<Int, String> = xs.zip(ys).toMap() // {1=a, 2=b, 3=c}
 val pair: Pair<String, String> = listOf("a", "b", "c").zipWithNext().first() // (a, b)
 ```
 
-## How to deep-copy a MutableList
+## How to shallow-copy a MutableList
 
 ```kotlin
 val xs: MutableList<String> = mutableListOf("a", "b")
@@ -372,7 +372,7 @@ val result3: Map<Char, Char> = map.filter { it.key == 'B' && it.value == 'b' } /
 val map1: Map<Char, Char> = mapOf('A' to 'a')
 val map2: Map<Char, Char> = mapOf('B' to 'b')
 val maps: List<Map<Char, Char>> = listOf(map1, map2)
-val map: Map<Char, Char> = maps.reduce { acc, x -> acc + x } // {A=a, B=b}
+val map: Map<Char, Char> = buildMap { maps.forEach(::putAll) } // {A=a, B=b}
 ```
 
 ## SortedMap

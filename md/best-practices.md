@@ -8,7 +8,7 @@ A|B|Note
  `repeat(n) { println(it) }`                              | `for (i in 0..<n) { println(i) }`<br>
  `Iterable<T>.find(...)`                                  | `Iterable<T>.firstOrNull(...)`                                             | `find` is an alias of `firstOrNull`.   
  `Collection<T>.size`<br>`String.length`|`Collection<T>.count()`<br>`String.count()`
- `String.substring(...)`|`String.take(...)`
+ `String.take(n)`|`String.substring(0, n)`|`take` clamps if `n > length`, whereas `substring` throws `IndexOutOfBoundsException`.
 `Set<T>`|`List<T>`|if elements are unique and unordered. Don't overuse `List<T>`.
 `SortedSet<T>`|`Set<T>`|if elements must remain sorted.
 `SortedMap<T>`|`Map<T>`|if keys must remain sorted.

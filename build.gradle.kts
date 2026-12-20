@@ -6,14 +6,8 @@ plugins {
 dependencies {
     implementation(libs.coroutines.core)
     implementation(libs.kotlinx.serialization.json)
-    testImplementation(kotlin("test"))
-    testImplementation(libs.coroutines.test)
 }
 
 kotlin {
     jvmToolchain(27)
-}
-
-tasks.test {
-    useJUnitPlatform()
 }

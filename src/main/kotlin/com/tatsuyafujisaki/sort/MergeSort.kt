@@ -1,10 +1,10 @@
 package com.tatsuyafujisaki.sort
 
 object MergeSort {
-    fun sort(xs: IntArray): IntArray {
-        if (xs.size < 2) return xs
+    fun sorted(xs: IntArray): IntArray {
+        if (xs.size < 2) return xs.copyOf()
         val middle = xs.size / 2
-        return merge(sort(xs.copyOfRange(0, middle)), sort(xs.copyOfRange(middle, xs.size)))
+        return merge(sorted(xs.copyOfRange(0, middle)), sorted(xs.copyOfRange(middle, xs.size)))
     }
 
     private fun merge(left: IntArray, right: IntArray): IntArray {

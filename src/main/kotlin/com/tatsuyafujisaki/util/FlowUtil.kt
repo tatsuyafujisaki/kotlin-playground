@@ -14,6 +14,6 @@ object FlowUtil {
     }.onEmpty {
         println("👀onEmpty") // completes without emitting any elements.
     }.onCompletion {
-        println("👀 onCompletion: $it")
+        println("👀onCompletion: $it")
     }
 }

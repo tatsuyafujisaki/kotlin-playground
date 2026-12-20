@@ -36,7 +36,7 @@ class FastScanner(
 // Usage of FastScanner
 private fun main() {
     val fs = FastScanner()
-    val pw = PrintWriter(System.out, false /* writes at once */)
+    val pw = PrintWriter(System.out, false /* buffers until flush() */)
     val n = fs.nextInt()
     val xs = fs.nextIntegers(n)
     pw.println(xs.contentToString())

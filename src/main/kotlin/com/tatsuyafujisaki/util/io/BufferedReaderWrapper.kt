@@ -26,7 +26,7 @@ class BufferedReaderWrapper(
 
 private fun main() {
     val br = BufferedReaderWrapper()
-    val pw = PrintWriter(System.out, false /* writes at once */)
+    val pw = PrintWriter(System.out, false /* buffers until flush() */)
     pw.println(br.readInt())
     pw.flush()
 }

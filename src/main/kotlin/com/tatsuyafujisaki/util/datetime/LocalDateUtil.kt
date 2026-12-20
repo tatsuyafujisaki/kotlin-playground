@@ -9,6 +9,8 @@ import kotlin.time.Instant
 import kotlin.time.toJavaInstant
 
 object LocalDateUtil {
+    private val japaneseDateFormatter = DateTimeFormatter.ofPattern("y年M月d日")
+
     fun create(year: Int, month: Int, day: Int) = LocalDate.of(year, month, day)
     fun create(instant: Instant) = LocalDate.ofInstant(instant.toJavaInstant(), ZoneId.systemDefault())
 
@@ -17,7 +19,7 @@ object LocalDateUtil {
      */
     fun createOrNull(date: String) = runCatching { LocalDate.parse(date) }.getOrNull()
     fun isLessThanDaysOld(pastDate: LocalDate, days: Long) = pastDate.isAfter(LocalDate.now().minusDays(days))
-    fun formatToJapaneseDate(date: LocalDate = LocalDate.now()): String = date.format(DateTimeFormatter.ofPattern("y年M月d日"))
+    fun formatToJapaneseDate(date: LocalDate = LocalDate.now()): String = date.format(japaneseDateFormatter)
     fun japaneseDatePassed(date1: LocalDate, date2: LocalDate): String {
         val diffInDays = ChronoUnit.DAYS.between(date1, date2)
         return if (diffInDays > 0) "${diffInDays}日前" else "本日"

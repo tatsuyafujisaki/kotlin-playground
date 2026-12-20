@@ -516,13 +516,13 @@ Fruit.APPLE.printSimilarFruit() // 🍏
 ```kotlin
 enum class Fruit(val emoji: String) {
     APPLE("🍎"),
-    ORANGE("🍊");
+    ORANGE("🍊")
 }
 
 enum class ExtendedFruit(val emoji: String) {
     APPLE(Fruit.APPLE.emoji),
     ORANGE(Fruit.ORANGE.emoji),
-    BANANA("🍌");
+    BANANA("🍌")
 }
 ```
 

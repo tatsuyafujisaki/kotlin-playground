@@ -7,7 +7,7 @@ import kotlin.math.pow
 import kotlin.math.sqrt
 
 object MathUtil {
-    val fibonacci = generateSequence(0 to 1) { it.second to it.first + it.second }.map { it.first }
+    val fibonacci = generateSequence(0 to 1) { (a, b) -> b to a + b }.map { (a, _) -> a }
     fun mode(xs: Collection<Int>) = xs.groupingBy { it }.eachCount().maxByOrNull { it.value }?.key
     fun weightedMean(xs: Collection<Int>, weights: Collection<Int>) = xs.zip(weights) { x, weight -> x * weight }.sum().toDouble() / weights.sum()
 

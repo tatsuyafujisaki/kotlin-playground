@@ -3,11 +3,8 @@ package com.tatsuyafujisaki.flow
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.FlowCollector
-import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.onCompletion
-import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.take
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
@@ -30,8 +27,14 @@ private fun interval(period: Duration, delay: Duration = Duration.ZERO) = flow {
     }
 }
 
-private fun countUp(period: Duration, delay: Duration = period) =
-        generateSequence(0, Long::inc).asFlow().onStart { delay(delay) }.onEach { delay(period) }
+private fun countUp(period: Duration, delay: Duration = period) = flow {
+    delay(delay)
+    var count = 0L
+    while (true) {
+        emit(count++)
+        delay(period)
+    }
+}
 
 private fun countDown(
         period: Duration,

@@ -37,8 +37,8 @@ private suspend fun doExample1() = coroutineScope {
             println("try ended!")
         },
         catchBlock = {
+            // catchBlock is not executed because `ensureActive()` inside safeLaunch throws CancellationException.
             println("catch started!")
-            // The following is not executed because `ensureActive()` inside safeLaunch throws CancellationException.
             println(it)
             println("catch ended!")
         },
@@ -76,9 +76,9 @@ private suspend fun doExample2() = coroutineScope {
             println("try ended!")
         },
         catchBlock = {
+            // catchBlock is executed because `ensureActive()` inside safeLaunch does not throw CancellationException.
+            // catchBlock is executed unless you replace `ensureActive()` inside safeLaunch with `throw t`.
             println("catch started!")
-            // The following is not executed because `ensureActive()` inside safeLaunch does not throw CancellationException.
-            // The following is executed unless you replace `ensureActive()` inside safeLaunch with `throw t`.
             println(it)
             println("catch ended!")
         },

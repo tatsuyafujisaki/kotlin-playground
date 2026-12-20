@@ -67,7 +67,7 @@ private suspend fun doExample2() = coroutineScope {
         println("try is ending!")
     } catch (e: CancellationException) {
         println("catch started!")
-        ensureActive() // does not throw CancellationException because the current coroutine is cancelled.
+        ensureActive() // does not throw CancellationException because the current coroutine is not cancelled.
         println(e) // executes unless `ensureActive()` above is replaced by `throw e`.
         println("catch is ending!") // executes unless `ensureActive()` above is replaced by `throw e`.
 

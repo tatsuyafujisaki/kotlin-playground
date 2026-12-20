@@ -25,8 +25,6 @@ inline fun <T> CoroutineScope.coRunCatching(block: CoroutineScope.() -> T) = try
  *
  * Result:
  * try started!
- * async started!
- * onFailure: kotlinx.coroutines.JobCancellationException: DeferredCoroutine was cancelled; job=DeferredCoroutine{Cancelled}@64db3069
  * Done!
  */
 private suspend fun doExample1() = coroutineScope {

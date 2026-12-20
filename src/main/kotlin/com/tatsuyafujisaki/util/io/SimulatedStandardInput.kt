@@ -16,4 +16,10 @@ private fun main() {
     val stdin = SimulatedStandardInput("input.txt")
     fun readln() = stdin.readln()
     fun readlnOrNull() = stdin.readlnOrNull()
+
+    println(readln())
+    while (true) {
+        val line = readlnOrNull() ?: break
+        println(line)
+    }
 }

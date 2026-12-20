@@ -34,7 +34,7 @@ private fun showExample4() {
     val lenientJson = Json {
         isLenient = true
     }
-    // Object of numbers
+    // Object of strings
     println(lenientJson.decodeFromString<Map<String, String>>(string = "{ A: a, B: b }"))
 }
 

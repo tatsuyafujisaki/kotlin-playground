@@ -3,6 +3,7 @@ package com.tatsuyafujisaki.util
 import kotlin.math.absoluteValue
 import kotlin.math.exp
 import kotlin.math.sqrt
+import kotlin.math.withSign
 
 object NormalDistributionUtil {
     /** Cumulative distribution function for the normal distribution */
@@ -21,8 +22,6 @@ object NormalDistributionUtil {
         val a8 = -0.82215223
         val a9 = 0.17087277
         val t = 2.0 / (2.0 + x.absoluteValue)
-        (1 - t * exp(-x * x - a0 + t * (a1 + t * (a2 + t * (a3 + t * (a4 + t * (a5 + t * (a6 + t * (a7 + t * (a8 + t * a9)))))))))).let {
-            return if (x >= 0) it else -it
-        }
+        return (1 - t * exp(-x * x - a0 + t * (a1 + t * (a2 + t * (a3 + t * (a4 + t * (a5 + t * (a6 + t * (a7 + t * (a8 + t * a9)))))))))).withSign(x)
     }
 }

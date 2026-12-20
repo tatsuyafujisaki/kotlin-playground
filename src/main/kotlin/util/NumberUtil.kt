@@ -1,8 +1,6 @@
 package util
 
 import util.CollectionUtil.permute
-import kotlin.math.ceil
-import kotlin.math.floor
 import kotlin.math.pow
 import kotlin.math.sqrt
 
@@ -54,8 +52,8 @@ object NumberUtil {
     fun Int.pow(n: Long) = toDouble().pow(n.toInt()).toLong()
     fun Long.pow(n: Int) = toDouble().pow(n).toLong()
     fun Long.pow(n: Long) = toDouble().pow(n.toInt()).toLong()
-    fun Long.divideAndCeil(divisor: Long) = ceil(toDouble() / divisor).toLong()
-    fun Long.divideAndFloor(divisor: Long) = floor(toDouble() / divisor).toLong()
+    fun Long.divideAndCeil(divisor: Long) = Math.ceilDiv(this, divisor)
+    fun Long.divideAndFloor(divisor: Long) = floorDiv(divisor)
     fun divMod(a: Int, b: Int) = a / b to a % b
 
     /**

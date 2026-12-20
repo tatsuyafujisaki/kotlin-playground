@@ -8,24 +8,22 @@ object MergeSort {
     }
 
     private fun merge(left: IntArray, right: IntArray): IntArray {
+        val merged = IntArray(left.size + right.size)
         var leftIndex = 0
         var rightIndex = 0
-        val merged = mutableListOf<Int>()
-        while (true) {
-            if (left[leftIndex] <= right[rightIndex]) {
-                merged.add(left[leftIndex++])
-                if (leftIndex == left.size) {
-                    right.copyOfRange(rightIndex, right.size).toCollection(merged)
-                    break
-                }
+        var mergedIndex = 0
+        while (leftIndex < left.size && rightIndex < right.size) {
+            merged[mergedIndex++] = if (left[leftIndex] <= right[rightIndex]) {
+                left[leftIndex++]
             } else {
-                merged.add(right[rightIndex++])
-                if (rightIndex == right.size) {
-                    left.copyOfRange(leftIndex, left.size).toCollection(merged)
-                    break
-                }
+                right[rightIndex++]
             }
         }
-        return merged.toIntArray()
+        if (leftIndex < left.size) {
+            left.copyInto(merged, destinationOffset = mergedIndex, startIndex = leftIndex)
+        } else if (rightIndex < right.size) {
+            right.copyInto(merged, destinationOffset = mergedIndex, startIndex = rightIndex)
+        }
+        return merged
     }
 }

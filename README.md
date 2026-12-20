@@ -224,7 +224,7 @@ val result: Map<String, Int> = fruits.associate { it.name to it.price } // {appl
 
 ```kotlin
 val xs: List<Char> = listOf('a', 'b', 'c')
-val result: Map<Char, Int> = xs.withIndex().associate { it.value to it.index } // {a=0, b=1, c=2}
+val result: Map<Char, Int> = xs.withIndex().associate { (i, x) -> x to i } // {a=0, b=1, c=2}
 ```
 
 ```kotlin
@@ -240,7 +240,7 @@ val result: Map<Char, Char> = xs.associateBy { it.uppercaseChar() } // {A=a, B=b
 ```kotlin
 val xs: List<Pair<String, String>> = listOf("fruit" to "apple", "fruit" to "orange", "vegetable" to "carrot", "vegetable" to "potato")
 val result: Map<String, List<String>> =
-    xs.groupBy({ it.first }, { it.second }) // {fruit=[apple, orange], vegetable=[carrot, potato]}
+    xs.groupBy({ (k, _) -> k }, { (_, v) -> v }) // {fruit=[apple, orange], vegetable=[carrot, potato]}
 ```
 
 ```kotlin
@@ -352,9 +352,9 @@ val result7: String = map.getOrElse("d") { "not found" } // not found
 
 ```kotlin
 val map: Map<Char, Int> = mapOf('a' to 10, 'b' to 20)
-val result1: Map<Char, Int> = map.mapKeys { it.key.uppercaseChar() } // {A=10, B=20}
-val result2: Map<Char, Int> = map.mapValues { it.value * 10 } // {a=100, b=200}
-val result3: Map<Char, Int> = map.map { it.key.uppercaseChar() to it.value * 10 }.toMap() // {A=100, B=200}
+val result1: Map<Char, Int> = map.mapKeys { (k, _) -> k.uppercaseChar() } // {A=10, B=20}
+val result2: Map<Char, Int> = map.mapValues { (_, v) -> v * 10 } // {a=100, b=200}
+val result3: Map<Char, Int> = map.map { (k, v) -> k.uppercaseChar() to v * 10 }.toMap() // {A=100, B=200}
 ```
 
 ## How to filter a Map
@@ -363,7 +363,7 @@ val result3: Map<Char, Int> = map.map { it.key.uppercaseChar() to it.value * 10 
 val map: Map<Char, Char> = mapOf('A' to 'a', 'B' to 'b')
 val result1: Map<Char, Char> = map.filterKeys { it == 'A' } // {A=a}
 val result2: Map<Char, Char> = map.filterValues { it == 'b' } // {B=b}
-val result3: Map<Char, Char> = map.filter { it.key == 'B' && it.value == 'b' } // {B=b}
+val result3: Map<Char, Char> = map.filter { (k, v) -> k == 'B' && v == 'b' } // {B=b}
 ```
 
 ## How to flatten a list of Map(s)
@@ -389,9 +389,9 @@ println(sortedMapOf(comparator = compareBy { it.toInt() }, "10" to "ten", "1" to
 
 ```kotlin
 val map = mapOf("ten" to "10", "one" to "1", "two" to "2")
-println(map.toList().sortedBy { it.second }.toMap()) // {one=1, ten=10, two=2}
-println(map.toList().sortedByDescending { it.second }.toMap()) // {two=2, ten=10, one=1}
-println(map.toList().sortedBy { it.second.toInt() }.toMap()) // {one=1, two=2, ten=10}
+println(map.toList().sortedBy { (_, v) -> v }.toMap()) // {one=1, ten=10, two=2}
+println(map.toList().sortedByDescending { (_, v) -> v }.toMap()) // {two=2, ten=10, one=1}
+println(map.toList().sortedBy { (_, v) -> v.toInt() }.toMap()) // {one=1, two=2, ten=10}
 ```
 
 ### How to convert a Map to a SortedMap

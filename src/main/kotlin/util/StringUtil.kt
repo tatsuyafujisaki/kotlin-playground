@@ -3,7 +3,7 @@ package util
 import kotlin.math.max
 
 object StringUtil {
-    fun alphabetize(s: String) = s.toCharArray().sorted().joinToString("")
+    fun alphabetize(s: String) = s.toCharArray().apply { sort() }.concatToString()
     fun equalsIgnoreCase(s1: String, s2: String) = s1.equals(other = s2, ignoreCase = true)
     fun replaceAt(s: String, index: Int, replacement: Char) = s.replaceRange(startIndex = index, endIndex = index + 1, replacement = replacement.toString())
 
@@ -13,7 +13,7 @@ object StringUtil {
         }
     }
 
-    fun isAllSameChars(s: String) = if (s.isEmpty()) true else s.toSet().size == 1
+    fun isAllSameChars(s: String) = s.all { it == s[0] }
 
     /** https://en.wikipedia.org/wiki/Longest_common_subsequence_problem */
     private fun findLongestCommonSubsequence(s1: String, s2: String): String {

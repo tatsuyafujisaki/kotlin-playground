@@ -24,16 +24,12 @@ private fun main() {
     val (vertexCount, edgeCount) = readln().split(' ').map(String::toInt)
     val undirectedGraph = List(vertexCount) { mutableSetOf<Int>() }
     repeat(edgeCount) {
-        val (v1, v2) = readlnOrNull()
-                .orEmpty()
-                .split(' ')
-                .map(String::toInt)
-                .map { it - 1 } // converts to zero-based numbering.
+        val (v1, v2) = readln().split(' ').map { it.toInt() - 1 } // converts to zero-based numbering.
         undirectedGraph[v1].add(v2)
         undirectedGraph[v2].add(v1)
     }
     val startVertex = readln().toInt() - 1 // converts to zero-based numbering.
-    bfs(undirectedGraph.map { it.toSet() }, startVertex)
+    bfs(undirectedGraph, startVertex)
             .filterIndexed { i, _ ->
                 i != startVertex
             }

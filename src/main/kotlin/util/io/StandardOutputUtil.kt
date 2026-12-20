@@ -44,21 +44,15 @@ object StandardOutputUtil {
     }
 
     fun Array<IntArray>.printMatrix() {
-        forEach {
-            println(it.joinToString(" "))
-        }
+        forEach { it.printHorizontally() }
     }
 
     fun Array<LongArray>.printMatrix() {
-        forEach {
-            println(it.joinToString(" "))
-        }
+        forEach { it.printHorizontally() }
     }
 
     fun Array<DoubleArray>.printMatrix() {
-        forEach {
-            println(it.joinToString(" "))
-        }
+        forEach { it.printHorizontally() }
     }
 
     fun printTime(times: Int = 1, action: () -> Unit) {

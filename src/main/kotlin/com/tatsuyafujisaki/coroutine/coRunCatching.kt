@@ -1,8 +1,8 @@
 package com.tatsuyafujisaki.coroutine
 
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
@@ -11,10 +11,10 @@ import kotlin.time.Duration.Companion.milliseconds
 /**
  * https://detekt.dev/docs/rules/coroutines/#suspendfunswallowedcancellation
  */
-inline fun <T> CoroutineScope.coRunCatching(block: CoroutineScope.() -> T) = try {
+suspend inline fun <T> coRunCatching(block: () -> T): Result<T> = try {
     Result.success(value = block())
 } catch (t: Throwable) {
-    ensureActive()
+    currentCoroutineContext().ensureActive()
     Result.failure(exception = t)
 }
 

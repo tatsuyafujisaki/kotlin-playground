@@ -1,6 +1,7 @@
 package com.tatsuyafujisaki.util
 
 import com.tatsuyafujisaki.util.CollectionUtil.permute
+import kotlin.math.absoluteValue
 import kotlin.math.pow
 import kotlin.math.sqrt
 
@@ -36,14 +37,18 @@ object NumberUtil {
 
     val Int.nth: String
         get() {
-            val lastDigit = this % 10
-            return toString() + when {
-                this % 100 in 11..13 || lastDigit !in 1..3 -> "th"
-                lastDigit == 1 -> "st"
-                lastDigit == 2 -> "nd"
-                lastDigit == 3 -> "rd"
-                else -> error("Impossible state")
+            val lastTwoDigits = (this % 100).absoluteValue
+            val suffix = if (lastTwoDigits in 11..13) {
+                "th"
+            } else {
+                when (lastTwoDigits % 10) {
+                    1 -> "st"
+                    2 -> "nd"
+                    3 -> "rd"
+                    else -> "th"
+                }
             }
+            return "$this$suffix"
         }
 
     fun Int.permute() = (1..this).toList().permute()

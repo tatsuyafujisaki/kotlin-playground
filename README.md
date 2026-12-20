@@ -69,7 +69,7 @@ val ys: Array<Int> = Array(3) { it } // [0, 1, 2]
 val zs: Array<String> = Array(3) { "item$it" } // ["item0", "item1", "item2"]
 ```
 
-## How to convert an IntArray an to Array\<Int>
+## How to convert an IntArray to an Array\<Int>
 
 ```kotlin
 val xs: IntArray = intArrayOf(1, 2, 3)
@@ -134,13 +134,13 @@ val size: Int = xs.size // 3. simpler than xs.count().
 
 ```kotlin
 val xs = listOf("a", "b", "c")
-for (i in xs.lastIndex downTo 0) println(i) // 2 1 0
+for (i in xs.lastIndex downTo 0) println(xs[i]) // c b a
 ```
 
 ## How to add/remove an element to/from a List
 
 ```kotlin
- val xs: List<Int> = listOf(1, 2, 3)
+val xs: List<Int> = listOf(1, 2, 3)
 val result1: List<Int> = xs.plus(4) // [1, 2, 3, 4]
 val result2: List<Int> = xs.minus(2) // [1, 3]
 ```
@@ -168,7 +168,7 @@ val result4: List<Int> = ys.mapNotNull { it.takeIf { it == 2 } } // [2]
 ## ifEmpty() / takeIf() / takeUnless()
 
 ```kotlin
-val x: List<Int> = emptyList<Int>().ifEmpty { listOf(42) } // 42
+val x: List<Int> = emptyList<Int>().ifEmpty { listOf(42) } // [42]
 val y: List<Int>? = listOf(1, 2, 3).takeIf { 0 in it } // null
 val z: List<Int>? = listOf(1, 2, 3).takeUnless { 1 in it } // null
 ```
@@ -211,7 +211,7 @@ val occurrences: Map<String, Int> =
 
 ```kotlin
 val xs: List<Int>? = null
-val ys: List<Int> = x.orEmpty()
+val ys: List<Int> = xs.orEmpty()
 ```
 
 ## How to convert a List to a Map
@@ -238,7 +238,7 @@ val result: Map<Char, Char> = xs.associateBy { it.uppercaseChar() } // {A=a, B=b
 ```
 
 ```kotlin
-val xs: List<String> = listOf("fruit" to "apple", "fruit" to "orange", "vegetable" to "carrot", "vegetable" to "potato")
+val xs: List<Pair<String, String>> = listOf("fruit" to "apple", "fruit" to "orange", "vegetable" to "carrot", "vegetable" to "potato")
 val result: Map<String, List<String>> =
     xs.groupBy({ it.first }, { it.second }) // {fruit=[apple, orange], vegetable=[carrot, potato]}
 ```
@@ -283,7 +283,7 @@ println(xs) // [a, b]
 println(ys) // [a, c]
 ```
 
-## How to destruct a List to values
+## How to destructure a List to values
 
 ```kotlin
 val (a, b) = listOf("a", "b", "c")
@@ -449,8 +449,8 @@ val xs: String = listOf("a", "b", "c").joinToString(
     limit = 2,
     truncated = "..."
 ) {
-    it.uppercaseChar()
-} // "{A;B;...}
+    it.uppercase()
+} // "{A;B;...}"
 ```
 
 ## How to append strings
@@ -506,20 +506,20 @@ enum class Fruit {
     abstract fun printSimilarFruit()
 }
 
-println(apple) // 🍎
-println(apple.producer) // 👨‍🌾
-apple.printSimilarFruit() // 🍏
+println(Fruit.APPLE) // 🍎
+println(Fruit.APPLE.producer) // 👨‍🌾
+Fruit.APPLE.printSimilarFruit() // 🍏
 ```
 
 ## How to extend an enum class
 
-```
+```kotlin
 enum class Fruit(val emoji: String) {
     APPLE("🍎"),
     ORANGE("🍊");
 }
 
-enum class ExtendedFruit(emoji: String) {
+enum class ExtendedFruit(val emoji: String) {
     APPLE(Fruit.APPLE.emoji),
     ORANGE(Fruit.ORANGE.emoji),
     BANANA("🍌");
@@ -533,7 +533,7 @@ fun main() {
     val xs: List<Int> = listOf(1, 2)
 
     // Function reference
-    val result1: List<Int> = xs.filter(::isOdd) // [true, false]
+    val result1: List<Int> = xs.filter(::isOdd) // [1]
 
     // Qualified function reference
     val result2: List<String> = xs.map(Int::toString) // ["1", "2"]
@@ -543,7 +543,7 @@ fun main() {
     val result4: List<Int> = xs.map(Sample.Companion::double) // [2, 4]
 
     // Constructor reference
-    val result5: List<Sample> = xs.map(::Sample) // [Sample(1), Sample(2)]
+    val result5: List<Sample> = xs.map(::Sample) // [Sample(x=1), Sample(x=2)]
 }
 
 fun isOdd(x: Int): Boolean = x % 2 != 0
@@ -632,7 +632,7 @@ var evenNumber: Int by Delegates.vetoable(1) { _, old, new ->
 }
 
 println(evenNumber) // 1. Though 1 is not an even number, the initial value is not validated.
-evenNumber = 3 // vetoed because 3 is not a even number.
+evenNumber = 3 // vetoed because 3 is not an even number.
 println(evenNumber) // 1
 evenNumber = 2
 println(evenNumber) // 2
@@ -722,7 +722,7 @@ println(currentCoroutineContext())
  */
 ```
 
-Markdown also works. However, Intellij IDEA issues a warning that "Example" in `[Example]` is invalid.
+Markdown also works. However, IntelliJ IDEA issues a warning that "Example" in `[Example]` is invalid.
 
 ```kotlin
 /**

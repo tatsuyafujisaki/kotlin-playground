@@ -1,7 +1,7 @@
 # Official style guides
 
 * https://developer.android.com/kotlin/style-guide
-* https://kotlinlang.org/docs/reference/coding-conventions.html
+* https://kotlinlang.org/docs/coding-conventions.html
 
 # Iterable
 
@@ -605,7 +605,7 @@ inline fun <reified T> f(a: Any) {
 }
 ```
 
-https://kotlinlang.org/docs/reference/inline-functions.html#reified-type-parameters
+https://kotlinlang.org/docs/inline-functions.html#reified-type-parameters
 
 # Delegate
 

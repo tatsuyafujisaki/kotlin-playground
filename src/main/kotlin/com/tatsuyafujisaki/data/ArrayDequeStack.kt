@@ -1,6 +1,6 @@
 package com.tatsuyafujisaki.data
 
-private class ArrayDequeStack<T> {
+class ArrayDequeStack<T> {
     private val arrayDeque = ArrayDeque<T>()
 
     fun push(element: T) {

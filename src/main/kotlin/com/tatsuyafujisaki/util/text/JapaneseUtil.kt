@@ -14,7 +14,7 @@ object JapaneseUtil {
         else -> ""
     }
 
-    private fun japaneseNumerals(n: Int): String {
+    fun japaneseNumerals(n: Int): String {
         val largeNumbers = listOf("", "十", "百", "千")
         val s = n.toString()
         return buildString {

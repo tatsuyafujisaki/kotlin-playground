@@ -14,7 +14,7 @@ private data class MyDataClass2(
         val property2: String,
 ) : MySealedInterface
 
-fun main() {
+private fun main() {
     val myDataClass1 = MyDataClass1(
             myDynamicallyDefinedProperty = "Dynamically defined value for MyDataClass1",
             property1 = "Property1!",

@@ -23,7 +23,7 @@ private data class MyDataClass4(
         myPublicPredefinedProperty = "Predefined public value for MyDataClass4",
 )
 
-fun main() {
+private fun main() {
     val myDataClass1 = MyDataClass3(
             myDynamicallyDefinedProperty = "Dynamically defined value for MyDataClass3",
             property1 = "Property1!",

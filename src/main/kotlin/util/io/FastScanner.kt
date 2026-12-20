@@ -4,17 +4,6 @@ import java.io.Closeable
 import java.io.PrintWriter
 import java.util.StringTokenizer
 
-// Usage of FastScanner
-private fun main() {
-    FastScanner().use { fs ->
-        PrintWriter(System.out, false /* writes at once */).use { pw ->
-            val n = fs.nextInt()
-            val xs = fs.nextIntegers(n)
-            pw.println("Hello, World!")
-        }
-    }
-}
-
 class FastScanner : Closeable {
     private val br = System.`in`.bufferedReader()
     private var st = StringTokenizer("")
@@ -37,5 +26,16 @@ class FastScanner : Closeable {
 
     fun nextZeroBasedIntegers(n: Int) = IntArray(n) {
         nextZeroBasedInt()
+    }
+}
+
+// Usage of FastScanner
+private fun main() {
+    FastScanner().use { fs ->
+        PrintWriter(System.out, false /* writes at once */).use { pw ->
+            val n = fs.nextInt()
+            val xs = fs.nextIntegers(n)
+            pw.println("Hello, World!")
+        }
     }
 }

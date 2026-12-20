@@ -20,7 +20,7 @@ fun bfs(vertices: List<Set<Int>>, startVertex: Int): IntArray {
     return distancesFromStartVertex
 }
 
-fun main() {
+private fun main() {
     val (vertexCount, edgeCount) = readln().split(' ').map(String::toInt)
     val undirectedGraph = List(vertexCount) { mutableSetOf<Int>() }
     repeat(edgeCount) {

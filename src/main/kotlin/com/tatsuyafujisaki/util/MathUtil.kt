@@ -62,7 +62,7 @@ object MathUtil {
      * @param ks number of successes
      * @return probability of at least [ks] successes on [n] trials
      * e.g. If [n] is 6 and [ks] is [4, 5, 6], the returned value is the probability of 4 successes + probability of 5 successes + probability of 6 successes.
-     * i.e. probability of at least 6 successes
+     * i.e. probability of at least 4 successes
      */
     fun cumulativeBinomialProbability(p: Double, n: Int, ks: IntRange) = ks.sumOf { binomialProbability(p, n, it) }
 
@@ -123,7 +123,7 @@ object MathUtil {
             return map { sorted.indexOf(it) + 1 }
         }
 
-        val n = xs.size
+        val n = xs.size.toDouble()
         return 1 - (6 * xs.rank().zip(ys.rank()) { rankX, rankY -> (rankX - rankY).toDouble().pow(2) }.sum() / (n * (n * n - 1)))
     }
 

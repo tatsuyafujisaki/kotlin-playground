@@ -11,9 +11,9 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
 private class CountDownTimer(
-        val total: Duration,
-        val interval: Duration,
-        val onFinish: () -> Unit,
+    val total: Duration,
+    val interval: Duration,
+    val onFinish: () -> Unit,
 ) {
     private var onTick: ((remaining: Duration) -> Unit)? = null
 
@@ -43,12 +43,12 @@ private suspend fun main() {
 
         launch {
             countDownTimer
-                    .flow
-                    .onCompletion {
-                        println("onCompletion")
-                    }.collect {
-                        println("collect: $it")
-                    }
+                .flow
+                .onCompletion {
+                    println("onCompletion")
+                }.collect {
+                    println("collect: $it")
+                }
         }
 
         countDownTimer.start()

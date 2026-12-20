@@ -6,8 +6,8 @@ import java.time.LocalDateTime
 
 @Serializable
 private data class MySerializable(
-        @Serializable(with = LocalDateTimeSerializer::class) val dateTime1: LocalDateTime,
-        @Serializable(with = NullableLocalDateTimeSerializer::class) val dateTime2: LocalDateTime?,
+    @Serializable(with = LocalDateTimeSerializer::class) val dateTime1: LocalDateTime,
+    @Serializable(with = NullableLocalDateTimeSerializer::class) val dateTime2: LocalDateTime?,
 )
 
 private fun main() {

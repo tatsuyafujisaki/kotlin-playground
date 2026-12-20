@@ -12,8 +12,8 @@ object Quicksort {
         if (xs.isEmpty()) return xs
         val pivot = xs[xs.size / 2]
         return sorted(xs.filter { it < pivot }.toIntArray()) +
-                xs.filter { it == pivot } +
-                sorted(xs.filter { it > pivot }.toIntArray())
+            xs.filter { it == pivot } +
+            sorted(xs.filter { it > pivot }.toIntArray())
     }
 
     private fun sort(xs: IntArray, low: Int, high: Int) {

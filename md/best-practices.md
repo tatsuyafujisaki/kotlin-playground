@@ -38,18 +38,18 @@ For example, the following is better ...
 
 ```kotlin
 val capitals = listOf('a', 'b', 'c')
-        .onEach { println(it) } // a b c
-        .map { it.uppercaseChar() }
+    .onEach { println(it) } // a b c
+    .map { it.uppercaseChar() }
 ```
 
 ... than the following.
 
 ```kotlin
 val capitals = listOf('a', 'b', 'c')
-        .map {
-            println(it) // a b c
-            it.uppercaseChar()
-        }
+    .map {
+        println(it) // a b c
+        it.uppercaseChar()
+    }
 ```
 
 # Misc

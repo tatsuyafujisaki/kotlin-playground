@@ -15,11 +15,11 @@ private suspend fun main() {
         coroutineScope {
             launch {
                 flowOf(Unit)
-                        .onEach { delay(1.seconds) }
-                        .collect()
+                    .onEach { delay(1.seconds) }
+                    .collect()
                 flowOf(Unit)
-                        .onEach { delay(1.seconds) }
-                        .collect()
+                    .onEach { delay(1.seconds) }
+                    .collect()
             }
         }
     }.let {
@@ -29,11 +29,11 @@ private suspend fun main() {
     measureTime {
         coroutineScope {
             flowOf(Unit)
-                    .onEach { delay(1.seconds) }
-                    .launchIn(this)
+                .onEach { delay(1.seconds) }
+                .launchIn(this)
             flowOf(Unit)
-                    .onEach { delay(1.seconds) }
-                    .launchIn(this)
+                .onEach { delay(1.seconds) }
+                .launchIn(this)
         }
     }.let {
         println(it) // prints almost 1 second because the two flows run in parallel.

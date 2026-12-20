@@ -57,11 +57,11 @@ object StandardOutputUtil {
 
     fun printTime(times: Int = 1, action: () -> Unit) {
         println(
-                measureTime {
-                    repeat(times) {
-                        action()
-                    }
+            measureTime {
+                repeat(times) {
+                    action()
                 }
+            }
         )
     }
 }

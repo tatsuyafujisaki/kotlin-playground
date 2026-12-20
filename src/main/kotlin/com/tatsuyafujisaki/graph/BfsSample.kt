@@ -9,13 +9,13 @@ fun bfs(vertices: List<Set<Int>>, startVertex: Int): IntArray {
     while (verticesToVisit.isNotEmpty()) {
         val vertex = verticesToVisit.removeFirst()
         vertices[vertex]
-                .filter {
-                    distancesFromStartVertex[it] == unknown
-                }
-                .forEach {
-                    distancesFromStartVertex[it] = distancesFromStartVertex[vertex] + 1
-                    verticesToVisit.addLast(it)
-                }
+            .filter {
+                distancesFromStartVertex[it] == unknown
+            }
+            .forEach {
+                distancesFromStartVertex[it] = distancesFromStartVertex[vertex] + 1
+                verticesToVisit.addLast(it)
+            }
     }
     return distancesFromStartVertex
 }
@@ -30,9 +30,9 @@ private fun main() {
     }
     val startVertex = readln().toInt() - 1 // converts to zero-based numbering.
     bfs(undirectedGraph, startVertex)
-            .filterIndexed { i, _ ->
-                i != startVertex
-            }
-            .joinToString(" ")
-            .let(::println)
+        .filterIndexed { i, _ ->
+            i != startVertex
+        }
+        .joinToString(" ")
+        .let(::println)
 }

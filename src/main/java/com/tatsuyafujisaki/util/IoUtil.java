@@ -1,13 +1,13 @@
-package com.tatsuyafujisaki.io;
+package com.tatsuyafujisaki.util;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
-public final class IoUtils {
-    private IoUtils() {}
+public final class IoUtil {
+    private IoUtil() {}
 
     public static String readTextFile(String fileName) {
-        try (var inputStream = IoUtils.class.getResourceAsStream(fileName)) {
+        try (var inputStream = IoUtil.class.getResourceAsStream(fileName)) {
             return inputStream != null ?
                     new String(inputStream.readAllBytes(), StandardCharsets.UTF_8).strip() :
                     "";

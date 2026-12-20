@@ -11,41 +11,41 @@ import java.util.function.Supplier;
 /// [IntSupplier](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/IntSupplier.html)
 /// [Supplier](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/Supplier.html)
 public class SupplierExample {
-    public static void main(String[] args) {
+    void main() {
         booleanSupplierExample();
-        System.out.println("--");
+        IO.println("--");
 
         doubleSupplierExample();
-        System.out.println("--");
+        IO.println("--");
 
         intSupplierExample();
-        System.out.println("--");
+        IO.println("--");
 
         supplierExample();
-        System.out.println("--");
+        IO.println("--");
     }
 
     private static void booleanSupplierExample() {
-        System.out.println(MiscUtil.currentMethodName());
+        IO.println(MiscUtil.currentMethodName());
         BooleanSupplier supplier = () -> true;
-        System.out.println(supplier.getAsBoolean());
+        IO.println(supplier.getAsBoolean());
     }
 
     private static void doubleSupplierExample() {
-        System.out.println(MiscUtil.currentMethodName());
+        IO.println(MiscUtil.currentMethodName());
         DoubleSupplier supplier = () -> 1.2;
-        System.out.println(supplier.getAsDouble());
+        IO.println(supplier.getAsDouble());
     }
 
     private static void intSupplierExample() {
-        System.out.println(MiscUtil.currentMethodName());
+        IO.println(MiscUtil.currentMethodName());
         IntSupplier supplier = () -> 1;
-        System.out.println(supplier.getAsInt());
+        IO.println(supplier.getAsInt());
     }
 
     private static void supplierExample() {
-        System.out.println(MiscUtil.currentMethodName());
+        IO.println(MiscUtil.currentMethodName());
         Supplier<String> supplier = () -> "🍎";
-        System.out.println(supplier.get());
+        IO.println(supplier.get());
     }
 }

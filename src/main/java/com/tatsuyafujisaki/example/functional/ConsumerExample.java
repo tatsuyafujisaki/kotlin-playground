@@ -15,59 +15,59 @@ import java.util.function.ObjIntConsumer;
 /// [ObjDoubleConsumer](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/ObjDoubleConsumer.html)
 /// [ObjIntConsumer](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/ObjIntConsumer.html)
 public class ConsumerExample {
-    public static void main(String[] args) {
+    void main() {
         biConsumerExample();
-        System.out.println("--");
+        IO.println("--");
 
         consumerExample();
-        System.out.println("--");
+        IO.println("--");
 
         doubleConsumerExample();
-        System.out.println("--");
+        IO.println("--");
 
         intConsumerExample();
-        System.out.println("--");
+        IO.println("--");
 
         objDoubleConsumerExample();
-        System.out.println("--");
+        IO.println("--");
 
         objIntConsumerExample();
-        System.out.println("--");
+        IO.println("--");
     }
 
     private static void biConsumerExample() {
-        System.out.println(MiscUtil.currentMethodName());
-        BiConsumer<String, String> consumer = (s1, s2) -> System.out.println(s1 + s2);
+        IO.println(MiscUtil.currentMethodName());
+        BiConsumer<String, String> consumer = (s1, s2) -> IO.println(s1 + s2);
         consumer.andThen(consumer).accept("🍎", "🍊");
     }
 
     private static void consumerExample() {
-        System.out.println(MiscUtil.currentMethodName());
-        Consumer<String> consumer = System.out::println;
+        IO.println(MiscUtil.currentMethodName());
+        Consumer<String> consumer = IO::println;
         consumer.andThen(consumer).accept("🍎");
     }
 
     private static void doubleConsumerExample() {
-        System.out.println(MiscUtil.currentMethodName());
-        DoubleConsumer consumer = System.out::println;
+        IO.println(MiscUtil.currentMethodName());
+        DoubleConsumer consumer = IO::println;
         consumer.andThen(consumer).accept(1.2);
     }
 
     private static void intConsumerExample() {
-        System.out.println(MiscUtil.currentMethodName());
-        IntConsumer consumer = System.out::println;
+        IO.println(MiscUtil.currentMethodName());
+        IntConsumer consumer = IO::println;
         consumer.andThen(consumer).accept(1);
     }
 
     private static void objDoubleConsumerExample() {
-        System.out.println(MiscUtil.currentMethodName());
-        ObjDoubleConsumer<String> consumer = (s, x) -> System.out.println(s + x);
+        IO.println(MiscUtil.currentMethodName());
+        ObjDoubleConsumer<String> consumer = (s, x) -> IO.println(s + x);
         consumer.accept("🍎", 1.2);
     }
 
     private static void objIntConsumerExample() {
-        System.out.println(MiscUtil.currentMethodName());
-        ObjIntConsumer<String> consumer = (s, x) -> System.out.println(s + x);
+        IO.println(MiscUtil.currentMethodName());
+        ObjIntConsumer<String> consumer = (s, x) -> IO.println(s + x);
         consumer.accept("🍎", 1);
     }
 }

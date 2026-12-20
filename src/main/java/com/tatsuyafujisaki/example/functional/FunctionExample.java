@@ -11,24 +11,24 @@ import java.util.function.IntFunction;
 /// [Function](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/Function.html)
 /// [IntFunction](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/IntFunction.html)
 public class FunctionExample {
-    public static void main(String[] args) {
+    void main() {
         biFunctionExample();
-        System.out.println("--");
+        IO.println("--");
 
         doubleFunctionExample();
-        System.out.println("--");
+        IO.println("--");
 
         functionExample();
-        System.out.println("--");
+        IO.println("--");
 
         intFunctionExample();
-        System.out.println("--");
+        IO.println("--");
     }
 
     private static void biFunctionExample() {
-        System.out.println(MiscUtil.currentMethodName());
+        IO.println(MiscUtil.currentMethodName());
         BiFunction<String, String, String> function = (s1, s2) -> s1 + s2;
-        System.out.println(
+        IO.println(
                 function
                         .andThen(s -> formatKeyValue("andThen", s))
                         .apply("🍎", "🍏")
@@ -36,15 +36,15 @@ public class FunctionExample {
     }
 
     private static void doubleFunctionExample() {
-        System.out.println(MiscUtil.currentMethodName());
+        IO.println(MiscUtil.currentMethodName());
         DoubleFunction<String> function = x -> x + "🍎";
-        System.out.println(function.apply(1.2));
+        IO.println(function.apply(1.2));
     }
 
     private static void functionExample() {
-        System.out.println(MiscUtil.currentMethodName());
+        IO.println(MiscUtil.currentMethodName());
         Function<String, String> function = s -> s + "🍏";
-        System.out.println(
+        IO.println(
                 function
                         .andThen(s -> formatKeyValue("andThen", s))
                         .compose(s -> formatKeyValue("compose", s))
@@ -53,9 +53,9 @@ public class FunctionExample {
     }
 
     private static void intFunctionExample() {
-        System.out.println(MiscUtil.currentMethodName());
+        IO.println(MiscUtil.currentMethodName());
         IntFunction<String> function = n -> n + "🍎";
-        System.out.println(function.apply(1));
+        IO.println(function.apply(1));
     }
 
     private static String formatKeyValue(String key, Object value) {

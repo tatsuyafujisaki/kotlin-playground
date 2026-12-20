@@ -11,45 +11,45 @@ import java.util.function.Predicate;
 /// [IntPredicate](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/IntPredicate.html)
 /// [Predicate](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/Predicate.html)
 public class PredicateExample {
-    public static void main(String[] args) {
+    void main() {
         biPredicateExample();
-        System.out.println("--");
+        IO.println("--");
 
         doublePredicateExample();
-        System.out.println("--");
+        IO.println("--");
 
         predicateExample();
-        System.out.println("--");
+        IO.println("--");
 
         intPredicateExample();
-        System.out.println("--");
+        IO.println("--");
     }
 
     @SuppressWarnings("ConstantConditions")
     private static void biPredicateExample() {
-        System.out.println(MiscUtil.currentMethodName());
+        IO.println(MiscUtil.currentMethodName());
         BiPredicate<String, String> predicate = (s1, s2) -> s1.equals("🍎") && s2.equals("🍊");
-        System.out.println(predicate.and(predicate).or(predicate).negate().test("🍎", "🍊"));
+        IO.println(predicate.and(predicate).or(predicate).negate().test("🍎", "🍊"));
     }
 
     @SuppressWarnings("ConstantConditions")
     private static void doublePredicateExample() {
-        System.out.println(MiscUtil.currentMethodName());
+        IO.println(MiscUtil.currentMethodName());
         DoublePredicate predicate = x -> x >= 0.0 && x <= 10.0;
-        System.out.println(predicate.and(predicate).or(predicate).negate().test(1.2));
+        IO.println(predicate.and(predicate).or(predicate).negate().test(1.2));
     }
 
     @SuppressWarnings("ConstantConditions")
     private static void intPredicateExample() {
-        System.out.println(MiscUtil.currentMethodName());
+        IO.println(MiscUtil.currentMethodName());
         IntPredicate predicate = n -> n == 1;
-        System.out.println(predicate.and(predicate).or(predicate).negate().test(1));
+        IO.println(predicate.and(predicate).or(predicate).negate().test(1));
     }
 
     @SuppressWarnings("ConstantConditions")
     private static void predicateExample() {
-        System.out.println(MiscUtil.currentMethodName());
+        IO.println(MiscUtil.currentMethodName());
         Predicate<String> predicate = (s) -> s.equals("🍎");
-        System.out.println(predicate.and(predicate).or(predicate).negate().test("🍎"));
+        IO.println(predicate.and(predicate).or(predicate).negate().test("🍎"));
     }
 }

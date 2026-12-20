@@ -7,7 +7,7 @@ import java.util.function.Consumer;
 
 /// [CompletableFuture](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/concurrent/CompletableFuture.html)
 public class CompletableFutureExample {
-    public static void main(String[] args) {
+    void main() {
         example1();
         example2();
     }
@@ -17,7 +17,7 @@ public class CompletableFutureExample {
 
         try {
             var data = wrapCallbackApi(CompletableFutureExample::callbackBasedApi).join();
-            System.out.println(methodName + " succeeded: " + data);
+            IO.println(methodName + " succeeded: " + data);
         } catch (Exception e) {
             var cause = e.getCause() != null ? e.getCause() : e;
             System.err.println(methodName + " failed: " + cause.getMessage());
@@ -30,7 +30,7 @@ public class CompletableFutureExample {
         wrapCallbackApi(CompletableFutureExample::callbackBasedApi)
                 .whenComplete((data, throwable) -> {
                             if (throwable == null) {
-                                System.out.println(methodName + " succeeded: " + data);
+                                IO.println(methodName + " succeeded: " + data);
                             } else {
                                 System.err.println(methodName + " failed: " + throwable.getMessage());
                             }

@@ -6,13 +6,14 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 private suspend fun main() = coroutineScope {
     val mutableFlow = MutableSharedFlow<String>()
     val flow: Flow<String> = mutableFlow.asSharedFlow()
 
-    launch {
+    val job = launch {
         flow.collect {
             println("Collect: $it")
         }
@@ -23,4 +24,6 @@ private suspend fun main() = coroutineScope {
     delay(1.seconds)
     mutableFlow.emit("a")
     mutableFlow.emit("a") // MutableSharedFlow can collect the same value as the previous one.
+    delay(100.milliseconds)
+    job.cancel()
 }

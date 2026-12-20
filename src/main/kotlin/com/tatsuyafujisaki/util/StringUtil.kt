@@ -1,7 +1,6 @@
 package com.tatsuyafujisaki.util
 
 import com.tatsuyafujisaki.util.CollectionUtil.permute
-import kotlin.math.max
 
 object StringUtil {
     fun alphabetize(s: String) = s.toCharArray().apply { sort() }.concatToString()
@@ -34,7 +33,7 @@ object StringUtil {
         IntArray(s2.length + 1)
     }.also {
         for (i in s1.indices) {
-            for (j in s2.indices) it[i + 1][j + 1] = if (s1[i] == s2[j]) it[i][j] + 1 else max(it[i + 1][j], it[i][j + 1])
+            for (j in s2.indices) it[i + 1][j + 1] = if (s1[i] == s2[j]) it[i][j] + 1 else maxOf(it[i + 1][j], it[i][j + 1])
         }
     }[s1.length][s2.length]
 

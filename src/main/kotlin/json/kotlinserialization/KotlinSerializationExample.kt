@@ -3,7 +3,6 @@ package json.kotlinserialization
 import json.MySerializable
 import json.MySerializable2
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import util.FileUtil
 

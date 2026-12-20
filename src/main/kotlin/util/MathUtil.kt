@@ -99,18 +99,18 @@ object MathUtil {
 
     /**
      * If the number of elements is odd, the median element is excluded.
-     * @receiver must be sorted.
+     * @param xs must be sorted.
      */
     fun firstQuartile(xs: Collection<Int>) = getMedian(xs.take(xs.size / 2))
 
     /**
      * If the number of elements is odd, the median element is excluded.
-     * @receiver must be sorted.
+     * @param xs must be sorted.
      */
     fun thirdQuartile(xs: List<Int>) = getMedian(xs.takeLast(xs.size / 2))
 
     /**
-     * @receiver must be sorted.
+     * @param xs must be sorted.
      */
     fun interquartileRange(xs: List<Int>) = thirdQuartile(xs) - firstQuartile(xs)
 

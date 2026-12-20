@@ -32,7 +32,7 @@ object ListUtil {
     }
 
     /**
-     * @receiver must not be empty.
+     * @param xs must not be empty.
      */
     fun minMax(xs: List<Int>): Pair<Int, Int> {
         var min = xs[0]

@@ -4,12 +4,13 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
+import java.util.Locale
 import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlin.time.toJavaInstant
 
 object LocalDateUtil {
-    private val japaneseDateFormatter = DateTimeFormatter.ofPattern("y年M月d日")
+    private val japaneseDateFormatter = DateTimeFormatter.ofPattern("y年M月d日", Locale.JAPAN)
 
     fun create(year: Int, month: Int, day: Int) = LocalDate.of(year, month, day)
     fun create(instant: Instant, zoneId: ZoneId = ZoneId.systemDefault()): LocalDate =

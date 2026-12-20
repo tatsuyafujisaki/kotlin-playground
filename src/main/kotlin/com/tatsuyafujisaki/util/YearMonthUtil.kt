@@ -3,10 +3,11 @@ package com.tatsuyafujisaki.util
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 object YearMonthUtil {
-    fun parseOrNull(text: String, pattern: String) = runCatching {
-        YearMonth.parse(text, DateTimeFormatter.ofPattern(pattern))
+    fun parseOrNull(text: String, pattern: String, locale: Locale = Locale.ROOT) = runCatching {
+        YearMonth.parse(text, DateTimeFormatter.ofPattern(pattern, locale))
     }.getOrNull()
 
     /**

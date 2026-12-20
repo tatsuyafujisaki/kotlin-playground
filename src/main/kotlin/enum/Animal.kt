@@ -1,6 +1,6 @@
 package enum
 
-enum class Animal(emoji: String) {
+enum class Animal(val emoji: String) {
     Cat(emoji = "🐈") {
         override val face = "🐱"
         override fun cry() {

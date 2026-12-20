@@ -1,6 +1,6 @@
 package enum
 
-enum class ExtendedFruit(emoji: String) {
+enum class ExtendedFruit(val emoji: String) {
     APPLE(Fruit.APPLE.emoji),
     ORANGE(Fruit.ORANGE.emoji),
     BANANA("🍌");

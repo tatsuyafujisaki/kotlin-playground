@@ -23,11 +23,7 @@ object LocalDateUtil {
         return if (diffInDays > 0) "${diffInDays}日前" else "本日"
     }
 
-    private fun getMonth(date: LocalDate = LocalDate.now(), monthDelta: Long = 0) = if (monthDelta >= 0) {
-        date.plusMonths(monthDelta)
-    } else {
-        date.minusMonths(-1 * monthDelta)
-    }.monthValue
+    private fun getMonth(date: LocalDate = LocalDate.now(), monthDelta: Long = 0) = date.plusMonths(monthDelta).monthValue
 
     fun getMonthExample() {
         println("Previous month: ${getMonth(monthDelta = -1)}")

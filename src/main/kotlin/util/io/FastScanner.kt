@@ -1,19 +1,19 @@
 package util.io
 
-import java.io.Closeable
+import java.io.BufferedReader
 import java.io.PrintWriter
 import java.util.StringTokenizer
 
-class FastScanner : Closeable {
-    private val br = System.`in`.bufferedReader()
+class FastScanner(
+    private val br: BufferedReader = System.`in`.bufferedReader(),
+) {
     private var st = StringTokenizer("")
 
-    override fun close() {
-        br.close()
-    }
-
     private fun next(): String {
-        while (!st.hasMoreTokens()) st = StringTokenizer(br.readLine())
+        while (!st.hasMoreTokens()) {
+            val line = br.readLine() ?: error("Unexpected end of input")
+            st = StringTokenizer(line)
+        }
         return st.nextToken()
     }
 
@@ -31,11 +31,10 @@ class FastScanner : Closeable {
 
 // Usage of FastScanner
 private fun main() {
-    FastScanner().use { fs ->
-        PrintWriter(System.out, false /* writes at once */).use { pw ->
-            val n = fs.nextInt()
-            val xs = fs.nextIntegers(n)
-            pw.println("Hello, World!")
-        }
-    }
+    val fs = FastScanner()
+    val pw = PrintWriter(System.out, false /* writes at once */)
+    val n = fs.nextInt()
+    val xs = fs.nextIntegers(n)
+    pw.println("Hello, World!")
+    pw.flush()
 }

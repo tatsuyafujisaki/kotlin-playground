@@ -1,20 +1,18 @@
 package util.io
 
-import java.io.Closeable
+import java.io.BufferedReader
 import java.io.PrintWriter
 
-class BufferedReaderWrapper : Closeable {
-    private val br = System.`in`.bufferedReader()
+class BufferedReaderWrapper(
+    private val br: BufferedReader = System.`in`.bufferedReader(),
+) {
+    private fun nextLine(): String = br.readLine() ?: error("Unexpected end of input")
 
-    override fun close() {
-        br.close()
-    }
+    fun readInt() = StandardInputUtil.readInt(::nextLine)
+    fun readIntegers() = StandardInputUtil.readIntegers(::nextLine)
+    fun readZeroBasedIntegers() = StandardInputUtil.readZeroBasedIntegers(::nextLine)
 
-    fun readInt() = br.readLine().toInt()
-    fun readIntegers() = br.readLine().split(' ').map(String::toInt)
-    fun readZeroBasedIntegers() = br.readLine().split(' ').map(String::toInt).map { it - 1 }
-
-    fun safeReadIntegers() = br.readLine().split(' ').filterNot(String::isEmpty).map(String::toInt)
+    fun safeReadIntegers() = StandardInputUtil.safeReadIntegers(::nextLine)
 
     /**
      * Read a matrix when the standard input is as follows.
@@ -23,15 +21,12 @@ class BufferedReaderWrapper : Closeable {
      * a10 a11 a12 a13
      * a20 a21 a22 a23
      */
-    fun readMatrix() = List(br.readLine().toInt()) {
-        br.readLine().split(' ').map(String::toInt).toIntArray()
-    }
+    fun readMatrix() = StandardInputUtil.readMatrix(::nextLine)
 }
 
 private fun main() {
-    BufferedReaderWrapper().use { br ->
-        PrintWriter(System.out, false /* writes at once */).use { pw ->
-            pw.println(br.readInt())
-        }
-    }
+    val br = BufferedReaderWrapper()
+    val pw = PrintWriter(System.out, false /* writes at once */)
+    pw.println(br.readInt())
+    pw.flush()
 }

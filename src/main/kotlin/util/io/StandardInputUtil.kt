@@ -1,11 +1,12 @@
 package util.io
 
 object StandardInputUtil {
-    fun readInt() = readln().toInt()
-    fun readIntegers() = readln().split(' ').map(String::toInt)
-    fun readZeroBasedIntegers() = readln().split(' ').map(String::toInt).map { it - 1 }
+    fun readInt(readLine: () -> String = ::readln) = readLine().toInt()
+    fun readIntegers(readLine: () -> String = ::readln) = readLine().split(' ').map(String::toInt)
+    fun readZeroBasedIntegers(readLine: () -> String = ::readln) = readIntegers(readLine).map { it - 1 }
 
-    fun safeReadIntegers() = readln().split(' ').filterNot(String::isEmpty).map(String::toInt)
+    fun safeReadIntegers(readLine: () -> String = ::readln) =
+        readLine().split(' ').filterNot(String::isEmpty).map(String::toInt)
 
     /**
      * Read a matrix when the standard input is as follows.
@@ -14,8 +15,8 @@ object StandardInputUtil {
      * a10 a11 a12 a13
      * a20 a21 a22 a23
      */
-    fun readMatrix() = List(readln().toInt()) {
-        readln().split(' ').map(String::toInt).toIntArray()
+    fun readMatrix(readLine: () -> String = ::readln) = List(readInt(readLine)) {
+        readIntegers(readLine).toIntArray()
     }
 
     /**

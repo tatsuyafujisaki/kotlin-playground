@@ -15,7 +15,7 @@ object YearMonthUtil {
     fun getPastMonths(n: Int = 0): List<YearMonth> {
         val now = YearMonth.now()
         return List(n) {
-            now.minusMonths(it.toLong())
+            now.minusMonths(it + 1L)
         }
     }
 

@@ -1,13 +1,12 @@
 package util.datetime
 
-import java.time.Duration
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.ZoneOffset
 import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlin.time.toJavaInstant
-import kotlin.time.toKotlinDuration
+import kotlin.time.toKotlinInstant
 
 object LocalDateTimeUtil {
     fun create(year: Int, month: Int, day: Int, hour: Int, minute: Int, second: Int): LocalDateTime = LocalDateTime.of(year, month, day, hour, minute, second)
@@ -16,7 +15,7 @@ object LocalDateTimeUtil {
     fun convertToEpochSecond(dateTime: LocalDateTime) = dateTime.toEpochSecond(ZoneOffset.UTC)
     fun isLessThanHoursOld(pastDateTime: LocalDateTime, hours: Long) = pastDateTime.isAfter(LocalDateTime.now().minusHours(hours))
     fun formatJapanesePassedDateTime(dateTime1: LocalDateTime, dateTime2: LocalDateTime): String {
-        val duration = Duration.between(dateTime1, dateTime2).toKotlinDuration()
+        val duration = dateTime2.toInstant(ZoneOffset.UTC).toKotlinInstant() - dateTime1.toInstant(ZoneOffset.UTC).toKotlinInstant()
         return when {
             duration.inWholeDays > 0 -> "${duration.inWholeDays}日前"
             duration.inWholeHours > 0 -> "${duration.inWholeHours}時間前"

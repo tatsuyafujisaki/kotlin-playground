@@ -11,11 +11,6 @@ object TimeUtil {
         "%02d:%02d".format(minutes, seconds)
     }
 
-    fun hhMmSsOrMmSs(duration: Duration): String = duration.toComponents { hours, minutes, seconds, _ ->
-        if (hours > 0) {
-            "%02d:%02d:%02d".format(hours, minutes, seconds)
-        } else {
-            "%02d:%02d".format(minutes, seconds)
-        }
-    }
+    fun hhMmSsOrMmSs(duration: Duration): String =
+        if (duration.inWholeHours > 0) hhMmSs(duration) else mmSs(duration)
 }

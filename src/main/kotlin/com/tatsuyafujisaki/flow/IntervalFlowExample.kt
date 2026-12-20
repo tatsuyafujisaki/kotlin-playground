@@ -1,24 +1,13 @@
 package com.tatsuyafujisaki.flow
 
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.FlowCollector
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.take
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
-/**
- * Notice the order of [delay] and [FlowCollector.emit]. i.e. The initial delay is the same as the periodic delay.
- */
-private fun interval(period: Duration) = flow {
-    while (true) {
-        delay(period)
-        emit(Unit)
-    }
-}
-
-private fun interval(period: Duration, delay: Duration = Duration.ZERO) = flow {
+private fun interval(period: Duration, delay: Duration = period) = flow {
     delay(delay)
     while (true) {
         emit(Unit)
@@ -45,8 +34,10 @@ private fun countDown(
     var remaining = period
     while (remaining >= Duration.ZERO) {
         emit(remaining)
-        delay(interval)
         remaining -= interval
+        if (remaining >= Duration.ZERO) {
+            delay(interval)
+        }
     }
 }
 

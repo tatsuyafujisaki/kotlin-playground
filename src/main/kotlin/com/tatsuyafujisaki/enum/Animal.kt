@@ -1,13 +1,13 @@
 package com.tatsuyafujisaki.enum
 
 enum class Animal(val emoji: String) {
-    Cat(emoji = "🐈") {
+    CAT(emoji = "🐈") {
         override val face = "🐱"
         override fun cry() {
             println("Meow!")
         }
     },
-    Dog(emoji = "🐕") {
+    DOG(emoji = "🐕") {
         override val face = "🐶"
         override fun cry() {
             println("Bark!")

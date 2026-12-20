@@ -4,6 +4,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.job
 import java.time.LocalTime
 import kotlin.time.Duration.Companion.seconds
@@ -26,8 +27,10 @@ private suspend fun main() = coroutineScope {
         println("🍊${LocalTime.now()}")
     }
 
+    delay(2.5.seconds)
     timer1.cancel() // only cancels timer1, while timer2 continues to work.
-    timer2.cancel() // only cancels timer2, while timer1 continues to work.
+    delay(2.seconds)
+    timer2.cancel() // cancels timer2.
 
     // Cancels all timers launched in timerScope.
     // Subsequent schedule() calls on a canceled scope will not execute.

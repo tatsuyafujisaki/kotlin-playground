@@ -28,7 +28,7 @@ object NumberUtil {
 
     val Int.largestDivisor: Int
         get() {
-            for (i in 2..this) {
+            for (i in 2..sqrtInt(this)) {
                 if (this % i == 0) return this / i
             }
             return 1

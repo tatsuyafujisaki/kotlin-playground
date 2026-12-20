@@ -107,12 +107,12 @@ object MathUtil {
      * If the number of elements is odd, the median element is excluded.
      * @param xs must be sorted.
      */
-    fun thirdQuartile(xs: List<Int>) = getMedian(xs.takeLast(xs.size / 2))
+    fun thirdQuartile(xs: Collection<Int>) = getMedian(xs.drop((xs.size + 1) / 2))
 
     /**
      * @param xs must be sorted.
      */
-    fun interquartileRange(xs: List<Int>) = thirdQuartile(xs) - firstQuartile(xs)
+    fun interquartileRange(xs: Collection<Int>) = thirdQuartile(xs) - firstQuartile(xs)
 
     /**
      * Spearman's rank correlation coefficient

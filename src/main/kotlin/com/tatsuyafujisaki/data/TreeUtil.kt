@@ -7,7 +7,7 @@ object TreeUtil {
         val isLeaf get() = children.isEmpty()
     }
 
-    fun convertGraphToTree(graph: List<Set<Int>>, data: List<Int>, root: Int): List<Vertex> {
+    fun convertGraphToTree(graph: List<Collection<Int>>, data: List<Int>, root: Int): List<Vertex> {
         val ancestors = Array<List<Int>>(graph.size) { emptyList() }
         val vertices = Array<Vertex?>(graph.size) { null }
 
@@ -27,7 +27,7 @@ object TreeUtil {
     }
 
     /** Faster but has more code */
-    fun fastConvertGraphToTree(graph: List<List<Int>>, data: List<Int>, root: Int): List<Vertex> {
+    fun fastConvertGraphToTree(graph: List<Collection<Int>>, data: List<Int>, root: Int): List<Vertex> {
         val ancestors = Array<List<Int>>(graph.size) { emptyList() }
         val vertices = Array<Vertex?>(graph.size) { null }
 
@@ -42,11 +42,12 @@ object TreeUtil {
             )
         }
 
-        for (child in graph[root]) visitVertex(child, root)
+        val rootChildren = graph[root].toList()
+        for (child in rootChildren) visitVertex(child, root)
         vertices[root] = Vertex(
             ancestors[root],
-            graph[root],
-            data[root] + graph[root].sumOf { vertices[it]!!.subtreeSum }
+            rootChildren,
+            data[root] + rootChildren.sumOf { vertices[it]!!.subtreeSum }
         )
 
         return vertices.filterNotNull()
@@ -79,7 +80,7 @@ object TreeUtil {
      * returns one or two roots of minimum height tree(s).
      * https://www.geeksforgeeks.org/roots-tree-gives-minimum-height/
      */
-    fun findRootOfMinHeightTree(graph: List<Set<Int>>): Set<Int> {
+    fun findRootOfMinHeightTree(graph: List<Collection<Int>>): Set<Int> {
         // Early return if the graph has only one vertex because the rest of findRootOfMinHeightTree() mistakenly returns an empty set in the scenario.
         if (graph.size == 1) return setOf(0)
         var remainingVertices = graph.size

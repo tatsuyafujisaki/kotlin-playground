@@ -2,8 +2,12 @@ package util
 
 object IterableUtil {
     fun <T> tail(xs: Iterable<T>) = xs.drop(1)
-    fun <T> addOrRemove(xs: Iterable<T>, x: T) = if (xs.any { it == x }) xs.minus(x) else xs.plus(x)
-    fun <T> hasDuplicates(xs: Iterable<T>) = xs.groupingBy { it }.eachCount().any { it.value > 1 }
+    fun <T> addOrRemove(xs: Iterable<T>, x: T) = if (x in xs) xs - x else xs + x
+
+    fun <T> hasDuplicates(xs: Iterable<T>): Boolean {
+        val seen = mutableSetOf<T>()
+        return xs.any { !seen.add(it) }
+    }
     fun toZeroBased(xs: Iterable<Int>) = xs.map { it - 1 }
     fun prefixSum(xs: Iterable<Int>) = xs.scan(0) { acc, x -> acc + x }
 

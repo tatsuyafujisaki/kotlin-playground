@@ -1,6 +1,7 @@
 package com.tatsuyafujisaki.coroutine
 
 import kotlinx.coroutines.async
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
@@ -40,9 +41,7 @@ private suspend fun doExample1() = coroutineScope {
             println("onFailure: $it")
         }
     }
-    job.cancel()
-    delay(100.milliseconds) // waits for catch inside coRunCatching to run.
-    job.join()
+    job.cancelAndJoin()
     println("Done!")
 }
 

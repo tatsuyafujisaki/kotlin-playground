@@ -2,6 +2,7 @@ package com.tatsuyafujisaki.coroutine
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.async
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
@@ -43,9 +44,7 @@ private suspend fun doExample1() = coroutineScope {
             println("catch ended!")
         },
     )
-    job.cancel()
-    delay(100.milliseconds) // waits for catchBlock to run.
-    job.join()
+    job.cancelAndJoin()
     println("Done!")
 }
 

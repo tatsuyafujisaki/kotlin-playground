@@ -309,7 +309,7 @@ fun main() {
     val xs: SortedSet<String> = listOf("c", "b", "a").toSortedSet()
     println(xs) // [a, b, c]
 
-    val ys: SortedSet<Fruit> = listOf(Fruit.ORANGE, Fruit.APPLE).toSortedSet(compareBy { it.ordinal })
+    val ys: SortedSet<Fruit> = listOf(Fruit.ORANGE, Fruit.APPLE).toSortedSet()
     println(ys) // [APPLE, ORANGE]
 }
 ```

@@ -5,6 +5,9 @@ sealed class MySealedClass(
     val myPublicPredefinedProperty: String,
 ) {
     abstract val myDynamicallyDefinedProperty: String
+
+    fun describe(): String =
+        "$myPrivatePredefinedProperty, $myPublicPredefinedProperty, $myDynamicallyDefinedProperty"
 }
 
 private data class MyDataClass3(
@@ -24,15 +27,17 @@ private data class MyDataClass4(
 )
 
 private fun main() {
-    val myDataClass1 = MyDataClass3(
+    val myDataClass3 = MyDataClass3(
         myDynamicallyDefinedProperty = "Dynamically defined value for MyDataClass3",
         property1 = "Property1!",
     )
-    println(myDataClass1)
+    println(myDataClass3)
+    println(myDataClass3.describe())
 
-    val myDataClass2 = MyDataClass4(
+    val myDataClass4 = MyDataClass4(
         myDynamicallyDefinedProperty = "Dynamically defined value for MyDataClass4",
         property2 = "Property2!",
     )
-    println(myDataClass2)
+    println(myDataClass4)
+    println(myDataClass4.describe())
 }

@@ -46,10 +46,10 @@ fun main() {
 
 ## Type mapping between Kotlin and Java
 
- Kotlin      | Java      
--------------|-----------
- IntArray    | int[]     
- Array\<Int> | Integer[] 
+| Kotlin | Java |
+| --- | --- |
+| IntArray | int[] |
+| Array\<Int> | Integer[] |
 
 ## How to create an IntArray
 
@@ -694,20 +694,20 @@ println(currentCoroutineContext())
 
 # Syntactic sugar for throwing exceptions
 
- Function           | Throws                   
---------------------|--------------------------
- check(Boolean)     | IllegalStateException    
- checkNotNull(T?)   | IllegalStateException    
- error(Any)         | IllegalStateException    
- require(Boolean)   | IllegalArgumentException 
- requireNotNull(T?) | IllegalArgumentException 
+| Function | Throws |
+| --- | --- |
+| check(Boolean) | IllegalStateException |
+| checkNotNull(T?) | IllegalStateException |
+| error(Any) | IllegalStateException |
+| require(Boolean) | IllegalArgumentException |
+| requireNotNull(T?) | IllegalArgumentException |
 
 # `fold` versus `reduce`
 
- &nbsp; | Type of initial value | Type of element of input array | Return type               
---------|-----------------------|--------------------------------|---------------------------
- fold   | R                     | T                              | R                         
- reduce | n/a                   | T                              | T or one of T's ancestors 
+| &nbsp; | Type of initial value | Type of element of input array | Return type |
+| --- | --- | --- | --- |
+| fold | R | T | R |
+| reduce | n/a | T | T or one of T's ancestors |
 
 * https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/fold.html
 * https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/reduce.html

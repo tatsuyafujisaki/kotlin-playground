@@ -14,9 +14,9 @@ object LocalDateTimeUtil {
     fun create(epochSecond: Long): LocalDateTime = LocalDateTime.ofEpochSecond(epochSecond, 0, ZoneOffset.UTC)
     fun create(instant: Instant): LocalDateTime = LocalDateTime.ofInstant(instant.toJavaInstant(), ZoneId.systemDefault())
     fun convertToEpochSecond(dateTime: LocalDateTime) = dateTime.toEpochSecond(ZoneOffset.UTC)
-    fun isLessThanHoursOld(pastDateTime: LocalDateTime = LocalDateTime.now(), hours: Long) = pastDateTime.isAfter(LocalDateTime.now().minusHours(hours))
-    fun formatJapanesePassedDateTime(dateTime1: LocalDateTime, date2: LocalDateTime): String {
-        val duration = Duration.between(dateTime1, date2).toKotlinDuration()
+    fun isLessThanHoursOld(pastDateTime: LocalDateTime, hours: Long) = pastDateTime.isAfter(LocalDateTime.now().minusHours(hours))
+    fun formatJapanesePassedDateTime(dateTime1: LocalDateTime, dateTime2: LocalDateTime): String {
+        val duration = Duration.between(dateTime1, dateTime2).toKotlinDuration()
         return when {
             duration.inWholeDays > 0 -> "${duration.inWholeDays}日前"
             duration.inWholeHours > 0 -> "${duration.inWholeHours}時間前"

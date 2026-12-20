@@ -18,6 +18,6 @@ private suspend fun main() = coroutineScope {
 
     // No need to get delayed to ensure that a collector starts
     // because the collector can collect a value emitted before the collector starts.
-    mutableFlow.emit("a")
-    mutableFlow.emit("a") // MutableStateFlow CANNOT collect the same value as the previous one.
+    mutableFlow.value = "a"
+    mutableFlow.value = "a" // MutableStateFlow CANNOT collect the same value as the previous one.
 }

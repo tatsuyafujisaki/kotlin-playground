@@ -2,6 +2,7 @@ package com.tatsuyafujisaki.example.completable;
 
 import com.tatsuyafujisaki.util.MiscUtil;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Consumer;
 
@@ -18,7 +19,7 @@ public class CompletableFutureExample {
         try {
             var data = wrapCallbackApi(CompletableFutureExample::callbackBasedApi).join();
             IO.println(methodName + " succeeded: " + data);
-        } catch (Exception e) {
+        } catch (CompletionException e) {
             var cause = e.getCause() != null ? e.getCause() : e;
             System.err.println(methodName + " failed: " + cause.getMessage());
         }

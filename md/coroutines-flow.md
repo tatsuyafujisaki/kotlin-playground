@@ -102,7 +102,7 @@ https://youtu.be/fSB6_KE95bU?t=610
 
  &nbsp;                                               | PublishSubject<br>.create | BehaviorSubject<br>.create | BehaviorSubject<br>.createDefault | MutableSharedFlow | MutableSharedFlow<br>(replay=1) | MutableStateFlow 
 ------------------------------------------------------|---------------------------|----------------------------|-----------------------------------|-------------------|---------------------------------|------------------
- Requires a initial value                             | FALSE                     | FALSE                      | TRUE                              | FALSE             | FALSE                           | TRUE             
+ Requires an initial value                            | FALSE                     | FALSE                      | TRUE                              | FALSE             | FALSE                           | TRUE             
  Can collect the latest value when a collector starts | FALSE                     | TRUE                       | TRUE                              | FALSE             | TRUE                            | TRUE             
  Can emit the same value as the previous one          | TRUE                      | TRUE                       | TRUE                              | TRUE              | TRUE                            | FALSE            
 
@@ -114,7 +114,7 @@ https://developer.android.com/kotlin/flow/stateflow-and-sharedflow#sharedflow
 
  Cold stream                                                                              | Hot stream                                                                                                                                                
 ------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------
- is like an automatic faucet. It emits values only when a new consumer starts collecting. | is like a normal faucet. It emits values without a new consumer starts collecting.<br>is like a hot spring. It gushes out whether or not any user exists. 
+ is like an automatic faucet. It emits values only when a new consumer starts collecting. | is like a normal faucet. It emits values even when no consumer is collecting.<br>is like a hot spring. It gushes out whether or not any user exists. 
  e.g. (regular) flow                                                                      | e.g. Channel, StateFlow, LiveData                                                                                                                         
 
 The analogy for a hot stream is a hot spring. It gushes out whether a user exists.

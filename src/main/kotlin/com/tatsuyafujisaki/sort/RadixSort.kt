@@ -3,6 +3,7 @@ package com.tatsuyafujisaki.sort
 object RadixSort {
     fun sort(xs: IntArray) {
         require(xs.all { 0 <= it })
+        if (xs.size < 2) return
         var place = 1
         repeat(xs.max().toString().length) {
             countingSort(xs, place)

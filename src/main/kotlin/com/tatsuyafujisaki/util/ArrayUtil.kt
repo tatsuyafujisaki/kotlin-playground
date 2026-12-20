@@ -44,21 +44,9 @@ object ArrayUtil {
         return min to max
     }
 
-    fun IntArray.indexOfMin(): Int {
-        var indexOfMin = 0
-        for (i in 1..<size) {
-            if (this[i] < this[indexOfMin]) indexOfMin = i
-        }
-        return indexOfMin
-    }
+    fun IntArray.indexOfMin(): Int = indices.minBy { this[it] }
 
-    fun IntArray.indexOfMax(): Int {
-        var indexOfMax = 0
-        for (i in 1..<size) {
-            if (this[i] > this[indexOfMax]) indexOfMax = i
-        }
-        return indexOfMax
-    }
+    fun IntArray.indexOfMax(): Int = indices.maxBy { this[it] }
 
     fun IntArray.median(): Double {
         val i = size / 2

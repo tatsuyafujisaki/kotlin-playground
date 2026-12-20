@@ -1,8 +1,6 @@
 package com.tatsuyafujisaki.flow
 
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.awaitClose
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.onCompletion
@@ -13,9 +11,9 @@ import kotlin.time.Duration.Companion.seconds
 private class CountDownTimer(
     val total: Duration,
     val interval: Duration,
-    val onFinish: () -> Unit,
 ) {
     private var onTick: ((remaining: Duration) -> Unit)? = null
+    private var onFinish: (() -> Unit)? = null
 
     val flow = callbackFlow {
         onTick = {
@@ -23,34 +21,40 @@ private class CountDownTimer(
                 println("Failed to send $it")
             }
         }
-        awaitClose { onTick = null }
+        onFinish = {
+            close()
+        }
+        val job = launch {
+            start()
+        }
+        awaitClose {
+            job.cancel()
+            onTick = null
+            onFinish = null
+        }
     }
 
-    suspend fun start() {
+    private suspend fun start() {
         var remaining = total
         while (remaining >= Duration.ZERO) {
             onTick?.invoke(remaining)
-            delay(interval)
             remaining -= interval
+            if (remaining >= Duration.ZERO) {
+                delay(interval)
+            }
         }
-        onFinish()
+        onFinish?.invoke()
     }
 }
 
 private suspend fun main() {
-    coroutineScope {
-        val countDownTimer = CountDownTimer(total = 3.seconds, interval = 1.seconds, ::cancel)
+    val countDownTimer = CountDownTimer(total = 3.seconds, interval = 1.seconds)
 
-        launch {
-            countDownTimer
-                .flow
-                .onCompletion {
-                    println("onCompletion")
-                }.collect {
-                    println("collect: $it")
-                }
+    countDownTimer
+        .flow
+        .onCompletion {
+            println("onCompletion")
+        }.collect {
+            println("collect: $it")
         }
-
-        countDownTimer.start()
-    }
 }

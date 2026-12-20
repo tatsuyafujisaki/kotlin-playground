@@ -26,7 +26,7 @@ private fun showExample2() {
 
 private fun showExample3() {
     // Object of numbers
-    println(Json.decodeFromString<Map<String, Double>>(string = """{ "a": -1, "b": 3.14 }""".trimIndent()))
+    println(Json.decodeFromString<Map<String, Double>>(string = """{ "a": -1, "b": 3.14 }"""))
 }
 
 private fun showExample4() {
@@ -35,7 +35,7 @@ private fun showExample4() {
         isLenient = true
     }
     // Object of numbers
-    println(lenientJson.decodeFromString<Map<String, String>>(string = "{ A: a, B: b }".trimIndent()))
+    println(lenientJson.decodeFromString<Map<String, String>>(string = "{ A: a, B: b }"))
 }
 
 private fun showExample5() {

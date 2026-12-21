@@ -5,9 +5,9 @@ import com.tatsuyafujisaki.util.ArrayUtil.swap
 object Heapsort {
     fun sort(xs: IntArray) {
         // Build a binary max heap. i.e. Create a binary max heap except the deepest nodes.
-        for (i in xs.size / 2 downTo 0) heapify(xs, xs.size, i)
+        for (i in xs.size / 2 - 1 downTo 0) heapify(xs, xs.size, i)
 
-        for (lastIndex in xs.lastIndex downTo 0) {
+        for (lastIndex in xs.lastIndex downTo 1) {
             // Move the largest node, which is at the first element of the array, to the end of the array.
             xs.swap(0, lastIndex)
 

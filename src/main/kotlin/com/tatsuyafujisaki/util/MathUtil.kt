@@ -9,7 +9,8 @@ import kotlin.math.sqrt
 object MathUtil {
     val fibonacci = generateSequence(0 to 1) { (a, b) -> b to a + b }.map { (a, _) -> a }
     fun mode(xs: Collection<Int>) = xs.groupingBy { it }.eachCount().maxByOrNull { it.value }?.key
-    fun weightedMean(xs: Collection<Int>, weights: Collection<Int>) = xs.zip(weights) { x, weight -> x * weight }.sum().toDouble() / weights.sum()
+    fun weightedMean(xs: Collection<Int>, weights: Collection<Int>) =
+        xs.zipSumOf(weights) { x, weight -> x.toDouble() * weight } / weights.sumOf(Int::toDouble)
 
     /** @param xs must be sorted. */
     fun getMedian(xs: List<Int>): Double {
@@ -31,14 +32,14 @@ object MathUtil {
     fun getCovariance(xs: Collection<Int>, ys: Collection<Int>): Double {
         val meanX = xs.average()
         val meanY = ys.average()
-        return xs.zip(ys) { x, y -> (x - meanX) * (y - meanY) }.sum() / xs.size
+        return xs.zipSumOf(ys) { x, y -> (x - meanX) * (y - meanY) } / xs.size
     }
 
     @JvmName("covarianceDouble")
     fun getCovariance(xs: Collection<Double>, ys: Collection<Double>): Double {
         val meanX = xs.average()
         val meanY = ys.average()
-        return xs.zip(ys) { x, y -> (x - meanX) * (y - meanY) }.sum() / xs.size
+        return xs.zipSumOf(ys) { x, y -> (x - meanX) * (y - meanY) } / xs.size
     }
 
     fun correlationCoefficient(xs: Collection<Int>, ys: Collection<Int>) = getCovariance(xs, ys) / (getStandardDeviation(xs) * getStandardDeviation(ys))
@@ -115,7 +116,17 @@ object MathUtil {
         }
 
         val n = xs.size.toDouble()
-        return 1 - (6 * xs.rank().zip(ys.rank()) { rankX, rankY -> (rankX - rankY).toDouble().pow(2) }.sum() / (n * (n * n - 1)))
+        return 1 - (6 * xs.rank().zipSumOf(ys.rank()) { rankX, rankY -> (rankX - rankY).toDouble().pow(2) } / (n * (n * n - 1)))
+    }
+
+    private inline fun <A, B> Iterable<A>.zipSumOf(other: Iterable<B>, selector: (A, B) -> Double): Double {
+        val first = iterator()
+        val second = other.iterator()
+        var sum = 0.0
+        while (first.hasNext() && second.hasNext()) {
+            sum += selector(first.next(), second.next())
+        }
+        return sum
     }
 
     fun <T> cartesianProduct(vararg sets: Set<T>): Set<List<T>> {

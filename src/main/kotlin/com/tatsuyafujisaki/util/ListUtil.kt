@@ -12,10 +12,7 @@ object ListUtil {
 
     fun <T> splitAt(xs: List<T>, index: Int) = xs.subList(0, index) to xs.subList(index, xs.size)
 
-    fun <T> splitLast(xs: List<T>): Pair<List<T>, T?> {
-        if (xs.isEmpty()) return emptyList<T>() to null
-        return xs.dropLast(n = 1) to xs.last()
-    }
+    fun <T> splitLast(xs: List<T>): Pair<List<T>, T?> = xs.dropLast(1) to xs.lastOrNull()
 
     fun <T> List<T>.rotate(distance: Int): List<T> = toMutableList().also { // Copy into a MutableList to avoid mutating the original list.
         Collections.rotate(it, distance)

@@ -7,15 +7,8 @@ object Array2dUtil {
     fun Array<DoubleArray>.rowCount() = size
     fun Array<DoubleArray>.columnCount() = first().size
 
-    fun Array<DoubleArray>.transpose(): Array<DoubleArray> {
-        val transposed = create2dDoubleArray(columnCount(), rowCount())
-        for (i in indices) {
-            for (j in first().indices) {
-                transposed[j][i] = this[i][j]
-            }
-        }
-        return transposed
-    }
+    fun Array<DoubleArray>.transpose(): Array<DoubleArray> =
+        Array(columnCount()) { row -> DoubleArray(rowCount()) { column -> this[column][row] } }
 
     fun Array<DoubleArray>.subMatrix(rowToExclude: Int, columnToExclude: Int): Array<DoubleArray> {
         val subMatrix = create2dDoubleArray(rowCount() - 1, columnCount() - 1)
@@ -33,14 +26,8 @@ object Array2dUtil {
         return subMatrix
     }
 
-    fun Array<DoubleArray>.multiply(x: Double): Array<DoubleArray> {
-        for (row in indices) {
-            for (column in first().indices) {
-                this[row][column] = x * this[row][column]
-            }
-        }
-        return this
-    }
+    fun Array<DoubleArray>.multiply(x: Double): Array<DoubleArray> =
+        Array(rowCount()) { row -> DoubleArray(columnCount()) { column -> x * this[row][column] } }
 
     fun Array<DoubleArray>.multiply(matrix: Array<DoubleArray>): Array<DoubleArray> {
         require(columnCount() == matrix.rowCount())
@@ -62,25 +49,18 @@ object Array2dUtil {
             return when (val n = rowCount()) {
                 1 -> this[0][0]
                 2 -> this[0][0] * this[1][1] - this[0][1] * this[1][0]
-                else -> {
-                    var sum = 0.0
-                    for (column in 0..<n) {
-                        sum += (if (column % 2 == 0) 1 else -1) * this[0][column] * subMatrix(0, column).determinant()
-                    }
-                    sum
+                else -> (0..<n).sumOf { column ->
+                    (if (column % 2 == 0) 1 else -1) * this[0][column] * subMatrix(0, column).determinant()
                 }
             }
         }
 
-        fun Array<DoubleArray>.cofactor(): Array<DoubleArray> {
-            val cofactorMatrix = create2dDoubleArray(rowCount(), columnCount())
-            for (row in indices) {
-                for (column in first().indices) {
-                    cofactorMatrix[row][column] = (if ((row + column) % 2 == 0) 1 else -1) * subMatrix(row, column).determinant()
+        fun Array<DoubleArray>.cofactor(): Array<DoubleArray> =
+            Array(rowCount()) { row ->
+                DoubleArray(columnCount()) { column ->
+                    (if ((row + column) % 2 == 0) 1 else -1) * subMatrix(row, column).determinant()
                 }
             }
-            return cofactorMatrix
-        }
         return cofactor().transpose().multiply(1 / determinant())
     }
 }

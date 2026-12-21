@@ -18,34 +18,19 @@ object MathUtil {
         return if (xs.size % 2 == 0) (xs[i - 1] + xs[i]) / 2.0 else xs[i].toDouble()
     }
 
-    fun getStandardDeviation(xs: Collection<Int>): Double {
+    fun getStandardDeviation(xs: Collection<Number>): Double {
         val mean = xs.average()
-        return sqrt(xs.sumOf { (it - mean).pow(2) } / xs.size)
+        return sqrt(xs.sumOf { (it.toDouble() - mean).pow(2) } / xs.size)
     }
 
-    @JvmName("standardDeviationDouble")
-    fun getStandardDeviation(xs: Collection<Double>): Double {
-        val mean = xs.average()
-        return sqrt(xs.sumOf { (it - mean).pow(2) } / xs.size)
-    }
-
-    fun getCovariance(xs: Collection<Int>, ys: Collection<Int>): Double {
+    fun getCovariance(xs: Collection<Number>, ys: Collection<Number>): Double {
         val meanX = xs.average()
         val meanY = ys.average()
-        return xs.zipSumOf(ys) { x, y -> (x - meanX) * (y - meanY) } / xs.size
+        return xs.zipSumOf(ys) { x, y -> (x.toDouble() - meanX) * (y.toDouble() - meanY) } / xs.size
     }
 
-    @JvmName("covarianceDouble")
-    fun getCovariance(xs: Collection<Double>, ys: Collection<Double>): Double {
-        val meanX = xs.average()
-        val meanY = ys.average()
-        return xs.zipSumOf(ys) { x, y -> (x - meanX) * (y - meanY) } / xs.size
-    }
-
-    fun correlationCoefficient(xs: Collection<Int>, ys: Collection<Int>) = getCovariance(xs, ys) / (getStandardDeviation(xs) * getStandardDeviation(ys))
-
-    @JvmName("correlationCoefficientDouble")
-    fun correlationCoefficient(xs: Collection<Double>, ys: Collection<Double>) = getCovariance(xs, ys) / (getStandardDeviation(xs) * getStandardDeviation(ys))
+    fun correlationCoefficient(xs: Collection<Number>, ys: Collection<Number>): Double =
+        getCovariance(xs, ys) / (getStandardDeviation(xs) * getStandardDeviation(ys))
 
     /**
      * @param p probability of success.
@@ -118,6 +103,8 @@ object MathUtil {
         val n = xs.size.toDouble()
         return 1 - (6 * xs.rank().zipSumOf(ys.rank()) { rankX, rankY -> (rankX - rankY).toDouble().pow(2) } / (n * (n * n - 1)))
     }
+
+    private fun Collection<Number>.average(): Double = sumOf(Number::toDouble) / size
 
     private inline fun <A, B> Iterable<A>.zipSumOf(other: Iterable<B>, selector: (A, B) -> Double): Double {
         val first = iterator()

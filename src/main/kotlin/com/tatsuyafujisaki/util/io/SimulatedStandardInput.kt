@@ -5,10 +5,9 @@ import kotlin.io.path.readLines
 
 /** @param pathname a sibling of the src folder. */
 class SimulatedStandardInput(pathname: String) {
-    private val lines = Path(pathname).readLines()
-    private var i = 0
-    fun readln() = lines[i++]
-    fun readlnOrNull() = if (i < lines.size) lines[i++] else null
+    private val iterator = Path(pathname).readLines().iterator()
+    fun readln() = iterator.next()
+    fun readlnOrNull() = if (iterator.hasNext()) iterator.next() else null
 }
 
 // Usage of SimulatedStandardInput

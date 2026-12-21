@@ -15,7 +15,12 @@ object LocalDateTimeUtil {
         LocalDateTime.ofInstant(instant.toJavaInstant(), zoneId)
     fun convertToEpochSecond(dateTime: LocalDateTime, zoneId: ZoneId = ZoneId.systemDefault()): Long =
         dateTime.atZone(zoneId).toEpochSecond()
-    fun isLessThanHoursOld(pastDateTime: LocalDateTime, hours: Long) = pastDateTime.isAfter(LocalDateTime.now().minusHours(hours))
+    fun isLessThanHoursOld(
+        pastDateTime: LocalDateTime,
+        hours: Long,
+        clock: Clock = Clock.System,
+        zoneId: ZoneId = ZoneId.systemDefault(),
+    ): Boolean = pastDateTime.isAfter(create(clock.now(), zoneId).minusHours(hours))
     fun formatJapanesePassedDateTime(dateTime1: LocalDateTime, dateTime2: LocalDateTime): String {
         val duration = Duration.between(dateTime1, dateTime2).toKotlinDuration()
         return when {

@@ -17,7 +17,12 @@ object LocalDateUtil {
 
     /** @param date date in yyyy-MM-dd format. */
     fun createOrNull(date: String) = runCatching { LocalDate.parse(date) }.getOrNull()
-    fun isLessThanDaysOld(pastDate: LocalDate, days: Long) = pastDate.isAfter(LocalDate.now().minusDays(days))
+    fun isLessThanDaysOld(
+        pastDate: LocalDate,
+        days: Long,
+        clock: Clock = Clock.System,
+        zoneId: ZoneId = ZoneId.systemDefault(),
+    ): Boolean = pastDate.isAfter(create(clock.now(), zoneId).minusDays(days))
     fun formatJapaneseDate(date: LocalDate = LocalDate.now()): String = date.format(japaneseDateFormatter)
     fun formatJapanesePassedDate(date1: LocalDate, date2: LocalDate): String {
         val diffInDays = ChronoUnit.DAYS.between(date1, date2)

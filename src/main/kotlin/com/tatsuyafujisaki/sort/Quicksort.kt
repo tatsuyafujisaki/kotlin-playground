@@ -28,11 +28,10 @@ object Quicksort {
         var i = low
         var j = high
         val pivot = xs[(i + j) ushr 1]
-        while (true) {
+        while (i <= j) {
             while (xs[i] < pivot) i++
             while (xs[j] > pivot) j--
-            if (i > j) break
-            xs.swap(i++, j--)
+            if (i <= j) xs.swap(i++, j--)
         }
         return i
     }

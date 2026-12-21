@@ -18,10 +18,6 @@ object ListUtil {
         Collections.rotate(it, distance)
     }
 
-    fun <T> swap(xs: MutableList<T>, i: Int, j: Int) = Collections.swap(xs, i, j)
-
-    fun <T> createPair(xs: List<T>) = xs[0] to xs[1]
-
     fun <T> createPairs(xs: List<T>) = sequence {
         for (i in xs.indices) {
             for (j in i + 1..<xs.size) yield(xs[i] to xs[j])

@@ -9,7 +9,6 @@ import kotlin.time.toJavaInstant
 import kotlin.time.toKotlinDuration
 
 object LocalDateTimeUtil {
-    fun create(year: Int, month: Int, day: Int, hour: Int, minute: Int, second: Int): LocalDateTime = LocalDateTime.of(year, month, day, hour, minute, second)
     fun create(epochSecond: Long, zoneId: ZoneId = ZoneId.systemDefault()): LocalDateTime =
         create(Instant.fromEpochSeconds(epochSecond), zoneId)
     fun create(instant: Instant, zoneId: ZoneId = ZoneId.systemDefault()): LocalDateTime =
@@ -30,7 +29,6 @@ object LocalDateTimeUtil {
 }
 
 private fun main() {
-    println(LocalDateTimeUtil.create(2025, 1, 2, 3, 4, 5))
     println(LocalDateTimeUtil.create(LocalDateTimeUtil.convertToEpochSecond(LocalDateTime.now())))
     println(LocalDateTimeUtil.create(Clock.System.now()))
 }

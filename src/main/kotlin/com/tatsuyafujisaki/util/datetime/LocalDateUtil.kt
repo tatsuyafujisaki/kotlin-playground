@@ -12,7 +12,6 @@ import kotlin.time.toJavaInstant
 object LocalDateUtil {
     private val japaneseDateFormatter = DateTimeFormatter.ofPattern("y年M月d日", Locale.JAPAN)
 
-    fun create(year: Int, month: Int, day: Int) = LocalDate.of(year, month, day)
     fun create(instant: Instant, zoneId: ZoneId = ZoneId.systemDefault()): LocalDate =
         LocalDate.ofInstant(instant.toJavaInstant(), zoneId)
 
@@ -35,6 +34,5 @@ object LocalDateUtil {
 }
 
 private fun main() {
-    println(LocalDateUtil.create(2025, 1, 2))
     println(LocalDateUtil.create(Clock.System.now()))
 }

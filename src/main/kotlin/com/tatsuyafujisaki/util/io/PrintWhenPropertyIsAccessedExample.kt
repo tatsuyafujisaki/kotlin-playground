@@ -1,19 +1,15 @@
 package com.tatsuyafujisaki.util.io
 
-private val stackWalker = StackWalker.getInstance()
+import com.tatsuyafujisaki.util.MiscUtil
 
 class PrintWhenPropertyIsAccessedExample {
     var x = ""
         get() {
-            println("${currentMethodName()}: $field")
+            println("${MiscUtil.currentMethodName()}: $field")
             return field
         }
         set(value) {
-            println("${currentMethodName()}: $value")
+            println("${MiscUtil.currentMethodName()}: $value")
             field = value
         }
-
-    private fun currentMethodName(): String = stackWalker.walk { frames ->
-        frames.skip(1).findFirst().orElseThrow().methodName
-    }
 }

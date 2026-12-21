@@ -3,9 +3,6 @@ package com.tatsuyafujisaki.util
 object Array2dUtil {
     fun create2dIntArray(rowCount: Int, columnCount: Int) = Array(rowCount) { IntArray(columnCount) }
     fun create2dDoubleArray(rowCount: Int, columnCount: Int) = Array(rowCount) { DoubleArray(columnCount) }
-    fun create2dArray(vararg xs: IntArray) = arrayOf(*xs)
-    fun create2dArray(vararg xs: DoubleArray) = arrayOf(*xs)
-    inline fun <reified T> create2dArray(vararg xs: Array<T>) = arrayOf(*xs)
 
     fun Array<DoubleArray>.rowCount() = size
     fun Array<DoubleArray>.columnCount() = first().size

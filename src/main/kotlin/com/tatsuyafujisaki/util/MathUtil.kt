@@ -15,7 +15,7 @@ object MathUtil {
     /** @param xs must be sorted. */
     fun getMedian(xs: List<Int>): Double {
         val i = xs.size / 2
-        return if (xs.size % 2 == 0) (xs[i - 1] + xs[i]) / 2.0 else xs[i].toDouble()
+        return if (xs.size % 2 == 0) (xs[i - 1].toDouble() + xs[i]) / 2.0 else xs[i].toDouble()
     }
 
     fun getStandardDeviation(xs: Collection<Number>): Double {

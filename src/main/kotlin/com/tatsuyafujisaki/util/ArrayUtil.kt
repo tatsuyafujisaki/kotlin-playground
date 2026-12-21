@@ -32,7 +32,7 @@ object ArrayUtil {
             error("Unexpected to reach here.")
         }
         return if (size % 2 == 0) {
-            median { xs, i -> (xs[i - 1] + xs[i]) / 2.0 }
+            median { xs, i -> (xs[i - 1].toDouble() + xs[i]) / 2.0 }
         } else {
             median { xs, j -> xs[j].toDouble() }
         }

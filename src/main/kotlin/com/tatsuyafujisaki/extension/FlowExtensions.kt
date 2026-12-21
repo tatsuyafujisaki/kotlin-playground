@@ -2,6 +2,10 @@ package com.tatsuyafujisaki.extension
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.onCompletion
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.onEmpty
+import kotlinx.coroutines.flow.onStart
 import kotlin.time.Duration
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
@@ -19,4 +23,14 @@ fun <T> Flow<T>.throttleFirst(
             emit(value)
         }
     }
+}
+
+fun <T> Flow<T>.onMisc(): Flow<T> = onStart {
+    println("👀onStart")
+}.onEach {
+    println("👀onEach: $it")
+}.onEmpty {
+    println("👀onEmpty") // completes without emitting any elements.
+}.onCompletion {
+    println("👀onCompletion: $it")
 }

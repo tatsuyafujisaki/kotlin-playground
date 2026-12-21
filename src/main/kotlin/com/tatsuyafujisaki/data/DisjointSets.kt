@@ -27,9 +27,5 @@ class DisjointSets(n: Int) {
     }
 
     val components: Collection<List<Int>>
-        get() {
-            // Make each parent the direct child of its root ancestor.
-            for (i in parents.indices) parents[i] = find(parents[i])
-            return parents.indices.groupBy { parents[it] }.values
-        }
+        get() = parents.indices.groupBy(::find).values
 }

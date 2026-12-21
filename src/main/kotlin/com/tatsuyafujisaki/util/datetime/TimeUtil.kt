@@ -14,6 +14,5 @@ object TimeUtil {
     fun hhMmSsOrMmSs(duration: Duration): String =
         if (duration.inWholeHours > 0) hhMmSs(duration) else mmSs(duration)
 
-    private fun Long.padTwoDigits(): String = toString().padStart(2, '0')
-    private fun Int.padTwoDigits(): String = toString().padStart(2, '0')
+    private fun Number.padTwoDigits(): String = toString().padStart(2, '0')
 }

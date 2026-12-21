@@ -5,7 +5,7 @@ import com.tatsuyafujisaki.util.ArrayUtil.swap
 object BubbleSort {
     fun sort(xs: IntArray) {
         var n = xs.size
-        while (1 < n) {
+        while (n > 1) {
             var lastSwappedIndex = 0
             repeat(n - 1) {
                 if (xs[it] > xs[it + 1]) {

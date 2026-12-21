@@ -5,7 +5,7 @@ object InsertionSort {
         for (i in 1..<xs.size) {
             val x = xs[i]
             var j = i - 1
-            while (0 <= j && x < xs[j]) {
+            while (j >= 0 && xs[j] > x) {
                 xs[j + 1] = xs[j]
                 j--
             }

@@ -30,8 +30,8 @@ object Quicksort {
         val pivot = xs[(i + j) / 2]
         while (true) {
             while (xs[i] < pivot) i++
-            while (pivot < xs[j]) j--
-            if (j < i) break
+            while (xs[j] > pivot) j--
+            if (i > j) break
             xs.swap(i++, j--)
         }
         return i

@@ -6,6 +6,7 @@ import java.nio.file.Path
 import kotlin.io.path.Path
 import kotlin.io.path.bufferedWriter
 import kotlin.io.path.readText
+import kotlin.io.path.writeLines
 import kotlin.io.path.writeText
 
 object FileUtil {
@@ -18,11 +19,7 @@ object FileUtil {
 
     /** @param pathname a sibling of the src folder. */
     fun writeLines(pathname: String, times: Int, x: String) {
-        writeLines(pathname) { bw ->
-            repeat(times) {
-                bw.appendLine(x)
-            }
-        }
+        Path(pathname).writeLines(generateSequence { x }.take(times))
     }
 
     inline fun <reified T> Path.readJson(json: Json = Json): T = json.decodeFromString(readText())

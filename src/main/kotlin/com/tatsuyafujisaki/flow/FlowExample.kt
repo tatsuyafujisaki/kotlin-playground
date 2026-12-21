@@ -7,10 +7,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -33,11 +32,11 @@ private suspend fun main() = coroutineScope {
         }
     }
 
-    mutableFlow.subscriptionCount.takeWhile { it == 0 }.collect()
+    val _ = mutableFlow.subscriptionCount.first { it > 0 }
     mutableFlow.emit("a")
     mutableFlow.emit("b")
     caught.await()
-    mutableFlow.subscriptionCount.takeWhile { it == 0 }.collect()
+    val _ = mutableFlow.subscriptionCount.first { it > 0 }
     mutableFlow.emit("c")
     delay(100.milliseconds)
     job.cancel()

@@ -84,6 +84,13 @@ object TreeUtil {
             .takeWhile { it != -1 }
             .toList()
 
-    fun List<Vertex>.getDescendants(i: Int): List<Int> =
-        this[i].children.flatMap { listOf(it) + getDescendants(it) }
+    fun List<Vertex>.getDescendants(i: Int): List<Int> = buildList {
+        fun visit(vertex: Int) {
+            for (child in this@getDescendants[vertex].children) {
+                add(child)
+                visit(child)
+            }
+        }
+        visit(i)
+    }
 }

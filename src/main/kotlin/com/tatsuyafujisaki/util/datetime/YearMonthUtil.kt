@@ -1,4 +1,4 @@
-package com.tatsuyafujisaki.util
+package com.tatsuyafujisaki.util.datetime
 
 import java.time.YearMonth
 import java.time.ZoneId

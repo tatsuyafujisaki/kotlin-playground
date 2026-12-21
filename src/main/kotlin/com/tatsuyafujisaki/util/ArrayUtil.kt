@@ -4,38 +4,15 @@ import com.tatsuyafujisaki.util.CollectionUtil.permute
 import com.tatsuyafujisaki.util.CollectionUtil.permuteWithoutDuplicates
 
 object ArrayUtil {
-    val pow2 = IntArray(31) { 1 shl it }
-
     fun IntArray.swap(i: Int, j: Int) {
         val temp = this[i]
         this[i] = this[j]
         this[j] = temp
     }
 
-    /** @receiver must not be empty. */
-    fun IntArray.minMax(): Pair<Int, Int> {
-        var min = this[0]
-        var max = this[0]
-        for (i in 1..<size) {
-            if (this[i] < min) {
-                min = this[i]
-            } else if (this[i] > max) {
-                max = this[i]
-            }
-        }
-        return min to max
-    }
-
     fun IntArray.indexOfMin(): Int = indices.minBy { this[it] }
 
     fun IntArray.indexOfMax(): Int = indices.maxBy { this[it] }
-
-    fun IntArray.median(): Double {
-        val i = size / 2
-        return if (size % 2 == 0) (this[i - 1] + this[i]) / 2.0 else this[i].toDouble()
-    }
-
-    fun IntArray.mode() = toList().groupingBy { it }.eachCount().maxByOrNull { it.value }?.key
 
     fun IntArray.medianByCountingSort(): Double {
         fun median(onMiddleIndex: (IntArray, Int) -> Double): Double {
@@ -64,15 +41,4 @@ object ArrayUtil {
     fun IntArray.permute(): List<List<Int>> = toList().permute()
 
     fun IntArray.permuteWithoutDuplicates(): List<List<Int>> = toList().permuteWithoutDuplicates()
-
-    /** @return the number of the given element in a sorted array. */
-    fun LongArray.count(element: Long): Int {
-        var i = binarySearch(element)
-        if (i < 0) return 0
-        var count = 1
-        var j = i
-        while (getOrNull(--i) == element) count++
-        while (getOrNull(++j) == element) count++
-        return count
-    }
 }

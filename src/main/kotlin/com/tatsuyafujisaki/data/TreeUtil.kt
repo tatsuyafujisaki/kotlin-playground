@@ -1,78 +1,56 @@
 package com.tatsuyafujisaki.data
 
 object TreeUtil {
-    data class Vertex(val ancestors: List<Int>, val children: List<Int>, val subtreeSum: Long) {
-        val isRoot get() = ancestors.isEmpty()
-        val depth get() = ancestors.size
+    data class Vertex(
+        val parent: Int,
+        val depth: Int,
+        val children: List<Int>,
+        val subtreeSum: Long,
+    ) {
+        val isRoot get() = parent == -1
         val isLeaf get() = children.isEmpty()
     }
 
     fun convertGraphToTree(graph: List<Collection<Int>>, data: List<Int>, root: Int): List<Vertex> {
-        val ancestors = Array<List<Int>>(graph.size) { emptyList() }
-        val vertices = Array<Vertex?>(graph.size) { null }
+        val vertices = arrayOfNulls<Vertex>(graph.size)
 
-        fun visitVertex(id: Int, parent: Int) {
-            ancestors[id] = if (parent == -1) emptyList() else listOf(parent) + ancestors[parent]
-            val children = graph[id].filter { parent != it }
-            for (child in children) visitVertex(child, id)
+        fun visitVertex(id: Int, parent: Int, depth: Int) {
+            val children = graph[id].filter { it != parent }
+            for (child in children) visitVertex(child, id, depth + 1)
             vertices[id] = Vertex(
-                ancestors[id],
-                children,
-                data[id] + children.sumOf { vertices[it]!!.subtreeSum }
+                parent = parent,
+                depth = depth,
+                children = children,
+                subtreeSum = data[id] + children.sumOf { vertices[it]!!.subtreeSum },
             )
         }
 
-        visitVertex(root, -1)
-        return vertices.filterNotNull()
-    }
-
-    /** Faster variant of [convertGraphToTree] with more code. */
-    fun fastConvertGraphToTree(graph: List<Collection<Int>>, data: List<Int>, root: Int): List<Vertex> {
-        val ancestors = Array<List<Int>>(graph.size) { emptyList() }
-        val vertices = Array<Vertex?>(graph.size) { null }
-
-        fun visitVertex(id: Int, parent: Int) {
-            ancestors[id] = listOf(parent) + ancestors[parent]
-            val children = graph[id].filter { parent != it }
-            for (child in children) visitVertex(child, id)
-            vertices[id] = Vertex(
-                ancestors[id],
-                children,
-                data[id] + children.sumOf { vertices[it]!!.subtreeSum }
-            )
+        visitVertex(id = root, parent = -1, depth = 0)
+        return List(graph.size) {
+            requireNotNull(vertices[it]) { "Vertex $it is not reachable from root $root." }
         }
-
-        val rootChildren = graph[root].toList()
-        for (child in rootChildren) visitVertex(child, root)
-        vertices[root] = Vertex(
-            ancestors[root],
-            rootChildren,
-            data[root] + rootChildren.sumOf { vertices[it]!!.subtreeSum }
-        )
-
-        return vertices.filterNotNull()
     }
 
     /** Finds the lowest common ancestor (LCA). */
-    fun findLCA(ancestors: List<List<Int>>, vertex1: Int, vertex2: Int): Int {
+    fun findLCA(vertices: List<Vertex>, vertex1: Int, vertex2: Int): Int {
         var v1 = vertex1
         var v2 = vertex2
-        while (ancestors[v1].size != ancestors[v2].size) {
-            if (ancestors[v1].size < ancestors[v2].size) {
-                v2 = ancestors[v2].first()
+        while (vertices[v1].depth != vertices[v2].depth) {
+            if (vertices[v1].depth < vertices[v2].depth) {
+                v2 = vertices[v2].parent
             } else {
-                v1 = ancestors[v1].first()
+                v1 = vertices[v1].parent
             }
         }
         while (v1 != v2) {
-            v1 = ancestors[v1].first()
-            v2 = ancestors[v2].first()
+            v1 = vertices[v1].parent
+            v2 = vertices[v2].parent
         }
         return v1
     }
 
-    fun isParentChildRelationship(ancestors: List<List<Int>>, vertex1: Int, vertex2: Int) =
-        findLCA(ancestors, vertex1, vertex2).let {
+    fun isParentChildRelationship(vertices: List<Vertex>, vertex1: Int, vertex2: Int) =
+        findLCA(vertices, vertex1, vertex2).let {
             it == vertex1 || it == vertex2
         }
 
@@ -101,9 +79,11 @@ object TreeUtil {
         return leaves.toSet()
     }
 
-    fun List<Vertex>.getDescendants(i: Int): List<Int> {
-        val children = this[i].children
-        if (children.isEmpty()) return emptyList()
-        return children + children.flatMap { getDescendants(it) }
-    }
+    fun List<Vertex>.getAncestors(i: Int): List<Int> =
+        generateSequence(this[i].parent) { this[it].parent }
+            .takeWhile { it != -1 }
+            .toList()
+
+    fun List<Vertex>.getDescendants(i: Int): List<Int> =
+        this[i].children.flatMap { listOf(it) + getDescendants(it) }
 }

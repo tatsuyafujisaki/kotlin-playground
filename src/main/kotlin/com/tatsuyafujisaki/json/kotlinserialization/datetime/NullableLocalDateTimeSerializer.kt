@@ -1,23 +1,32 @@
 package com.tatsuyafujisaki.json.kotlinserialization.datetime
 
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
-import kotlinx.serialization.descriptors.PrimitiveKind
-import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.descriptors.SerialDescriptor
+import kotlinx.serialization.descriptors.nullable
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import java.time.LocalDateTime
 
+@OptIn(ExperimentalSerializationApi::class)
 object NullableLocalDateTimeSerializer : KSerializer<LocalDateTime?> {
-    override val descriptor: SerialDescriptor =
-        PrimitiveSerialDescriptor("NullableLocalDateTime", PrimitiveKind.STRING)
+    override val descriptor: SerialDescriptor = LocalDateTimeSerializer.descriptor.nullable
 
     override fun serialize(encoder: Encoder, value: LocalDateTime?) {
-        encoder.encodeString(value?.format(LocalDateTimeSerializer.formatter).orEmpty())
+        if (value != null) {
+            encoder.encodeNotNullMark()
+            LocalDateTimeSerializer.serialize(encoder, value)
+        } else {
+            encoder.encodeNull()
+        }
     }
 
     override fun deserialize(decoder: Decoder): LocalDateTime? =
-        decoder.decodeString().takeIf(String::isNotBlank)?.let {
-            LocalDateTime.parse(it, LocalDateTimeSerializer.formatter)
+        if (decoder.decodeNotNullMark()) {
+            decoder.decodeString().takeIf(String::isNotBlank)?.let {
+                LocalDateTime.parse(it, LocalDateTimeSerializer.formatter)
+            }
+        } else {
+            decoder.decodeNull()
         }
 }

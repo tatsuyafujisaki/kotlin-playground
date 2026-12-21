@@ -2,7 +2,6 @@ package com.tatsuyafujisaki.util
 
 import com.tatsuyafujisaki.util.CollectionUtil.permute
 import kotlin.math.absoluteValue
-import kotlin.math.pow
 import kotlin.math.sqrt
 
 object NumberUtil {
@@ -52,10 +51,22 @@ object NumberUtil {
         }
 
     fun Int.permute() = (1..this).toList().permute()
-    fun Int.pow(n: Int) = toDouble().pow(n).toInt() // returns Int.MAX_VALUE when it overflowed.
-    fun Int.pow(n: Long) = toDouble().pow(n.toInt()).toLong()
-    fun Long.pow(n: Int) = toDouble().pow(n).toLong()
-    fun Long.pow(n: Long) = toDouble().pow(n.toInt()).toLong()
+    fun Int.pow(n: Int): Int = toLong().pow(n.toLong()).toInt()
+    fun Int.pow(n: Long): Long = toLong().pow(n)
+    fun Long.pow(n: Int): Long = pow(n.toLong())
+
+    fun Long.pow(n: Long): Long {
+        require(n >= 0) { "Exponent must be non-negative: $n" }
+        var result = 1L
+        var base = this
+        var exponent = n
+        while (exponent > 0) {
+            if (exponent and 1L == 1L) result *= base
+            exponent = exponent shr 1
+            if (exponent > 0) base *= base
+        }
+        return result
+    }
     fun divMod(a: Int, b: Int) = a / b to a % b
 
     /**

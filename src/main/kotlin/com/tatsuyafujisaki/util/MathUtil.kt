@@ -63,8 +63,6 @@ object MathUtil {
     fun cumulativeBinomialProbability(p: Double, n: Int, ks: IntRange) = ks.sumOf { binomialProbability(p, n, it) }
 
     /**
-     * Redundant wrapper for geometric probability.
-     *
      * @param p probability of success.
      * @param k number of trials.
      * @return probability of the first success on the [k]th trial.
@@ -72,8 +70,6 @@ object MathUtil {
     fun firstSuccessOnKthTrialProbability(p: Double, k: Int) = (1 - p).pow(k - 1) * p
 
     /**
-     * Redundant wrapper for geometric probability.
-     *
      * @param p probability of success.
      * @param k number of trials.
      * @return probability that all trials fail.

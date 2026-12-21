@@ -8,7 +8,7 @@ import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration.Companion.milliseconds
 
 /**
- * https://stackoverflow.com/a/78683217/10867055
+ * @see <a href="https://stackoverflow.com/a/78683217/10867055">Stack Overflow</a>
  */
 private suspend fun main() = coroutineScope {
     val job = launch {

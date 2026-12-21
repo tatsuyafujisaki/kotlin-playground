@@ -3,7 +3,7 @@ package com.tatsuyafujisaki.util.io
 import kotlin.io.path.Path
 import kotlin.io.path.readLines
 
-/** @param pathname a sibling of the src folder */
+/** @param pathname a sibling of the src folder. */
 class SimulatedStandardInput(pathname: String) {
     private val lines = Path(pathname).readLines()
     private var i = 0

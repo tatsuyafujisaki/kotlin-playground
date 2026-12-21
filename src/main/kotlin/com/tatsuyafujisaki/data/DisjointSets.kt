@@ -1,20 +1,20 @@
 package com.tatsuyafujisaki.data
 
 /**
- * https://en.wikipedia.org/wiki/Disjoint-set_data_structure
+ * @see <a href="https://en.wikipedia.org/wiki/Disjoint-set_data_structure">Disjoint-set data structure</a>
  */
 class DisjointSets(n: Int) {
     private val parents = IntArray(n) { it }
     private val ranks = IntArray(n)
 
-    /** Using the technique "path compression" */
+    /** Finds the root representative of [x] using path compression. */
     private fun find(x: Int): Int {
         if (parents[x] == x) return x
         parents[x] = find(parents[x])
         return parents[x]
     }
 
-    /** Using the technique "union by rank" */
+    /** Merges the sets containing [x] and [y] using union by rank. */
     fun union(x: Int, y: Int) {
         val xRoot = find(x)
         val yRoot = find(y)

@@ -9,7 +9,7 @@ object StandardInputUtil {
         readLine().split(' ').filterNot(String::isEmpty).map(String::toInt)
 
     /**
-     * Read a matrix when the standard input is as follows.
+     * Reads a matrix when the standard input is as follows:
      * 3 <- number of rows
      * a00 a01 a02 a03
      * a10 a11 a12 a13
@@ -19,8 +19,6 @@ object StandardInputUtil {
         readIntegers(readLine).toIntArray()
     }
 
-    /**
-     * Read all the lines from standard input (stdin).
-     */
+    /** Reads all lines from standard input (stdin). */
     fun readLines() = generateSequence(::readlnOrNull)
 }

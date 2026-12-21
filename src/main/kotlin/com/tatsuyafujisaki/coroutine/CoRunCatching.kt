@@ -10,7 +10,7 @@ import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
 
 /**
- * https://detekt.dev/docs/rules/coroutines/#suspendfunswallowedcancellation
+ * @see <a href="https://detekt.dev/docs/rules/coroutines/#suspendfunswallowedcancellation">SuspendFunSwallowedCancellation</a>
  */
 suspend inline fun <T> coRunCatching(block: () -> T): Result<T> = try {
     Result.success(value = block())
@@ -22,11 +22,12 @@ suspend inline fun <T> coRunCatching(block: () -> T): Result<T> = try {
 /**
  * This example demonstrates the behavior described below.
  * > if the coroutine in which await was called got cancelled,
- * https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html
  *
  * Result:
  * try started!
  * Done!
+ *
+ * @see <a href="https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html">Deferred.await</a>
  */
 private suspend fun doExample1() = coroutineScope {
     val job = launch {
@@ -48,13 +49,14 @@ private suspend fun doExample1() = coroutineScope {
 /**
  * This example demonstrates the behavior described below.
  * > or if the Deferred itself got completed with a CancellationException.
- * https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html
  *
  * Result:
  * try started!
  * async started!
  * onFailure: kotlinx.coroutines.JobCancellationException: DeferredCoroutine was cancelled; job=DeferredCoroutine{Cancelled}@1c5f44ad
  * Done!
+ *
+ * @see <a href="https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html">Deferred.await</a>
  */
 private suspend fun doExample2() = coroutineScope {
     coRunCatching {

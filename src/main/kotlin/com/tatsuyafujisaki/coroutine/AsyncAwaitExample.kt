@@ -12,13 +12,14 @@ import kotlin.time.Duration.Companion.milliseconds
 /**
  * This example demonstrates the behavior described below.
  * > if the coroutine in which await was called got cancelled,
- * https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html
  *
  * Result:
  * try started!
  * async is running!
  * catch started!
  * Done!
+ *
+ * @see <a href="https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html">Deferred.await</a>
  */
 private suspend fun doExample1() = coroutineScope {
     val job = launch {
@@ -43,7 +44,6 @@ private suspend fun doExample1() = coroutineScope {
 /**
  * This example demonstrates the behavior described below.
  * > or if the Deferred itself got completed with a CancellationException.
- * https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html
  *
  * Result:
  * async started!
@@ -52,6 +52,8 @@ private suspend fun doExample1() = coroutineScope {
  * kotlinx.coroutines.JobCancellationException: DeferredCoroutine was cancelled; job=DeferredCoroutine{Cancelled}@7919012c
  * catch is ending!
  * Done!
+ *
+ * @see <a href="https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html">Deferred.await</a>
  */
 private suspend fun doExample2() = coroutineScope {
     val deferred = async {

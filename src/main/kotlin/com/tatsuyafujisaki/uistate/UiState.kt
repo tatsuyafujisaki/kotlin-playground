@@ -1,8 +1,8 @@
 package com.tatsuyafujisaki.uistate
 
 /**
- * https://kotlinlang.org/docs/sealed-classes.html#state-management-in-ui-applications
- * https://developer.android.com/codelabs/basic-android-kotlin-compose-getting-data-internet#6
+ * @see <a href="https://kotlinlang.org/docs/sealed-classes.html#state-management-in-ui-applications">State management in UI applications</a>
+ * @see <a href="https://developer.android.com/codelabs/basic-android-kotlin-compose-getting-data-internet#6">Get data from the internet</a>
  */
 private sealed interface UiState<out T> {
     data object Loading : UiState<Nothing>

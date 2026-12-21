@@ -14,7 +14,7 @@ object StringUtil {
 
     fun isAllSameChars(s: String) = s.all { it == s[0] }
 
-    /** https://en.wikipedia.org/wiki/Longest_common_subsequence_problem */
+    /** @see <a href="https://en.wikipedia.org/wiki/Longest_common_subsequence_problem">Longest common subsequence problem</a> */
     fun findLongestCommonSubsequence(s1: String, s2: String): String {
         fun splitLast(s: String) = s.dropLast(1) to s.last()
 
@@ -27,7 +27,7 @@ object StringUtil {
         return if (lcs1.length > lcs2.length) lcs1 else lcs2
     }
 
-    /** https://en.wikipedia.org/wiki/Longest_common_subsequence_problem */
+    /** @see <a href="https://en.wikipedia.org/wiki/Longest_common_subsequence_problem">Longest common subsequence problem</a> */
     fun findLongestCommonSubsequenceLength(s1: String, s2: String) = List(s1.length + 1) {
         IntArray(s2.length + 1)
     }.also {

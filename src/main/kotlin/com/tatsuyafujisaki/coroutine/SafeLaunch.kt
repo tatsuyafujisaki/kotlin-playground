@@ -24,11 +24,12 @@ inline fun CoroutineScope.safeLaunch(
 /**
  * This example demonstrates the behavior described below.
  * > if the coroutine in which await was called got cancelled,
- * https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html
  *
  * Result:
  * try started!
  * Done!
+ *
+ * @see <a href="https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html">Deferred.await</a>
  */
 private suspend fun doExample1() = coroutineScope {
     val job = safeLaunch(
@@ -51,7 +52,6 @@ private suspend fun doExample1() = coroutineScope {
 /**
  * This example demonstrates the behavior described below.
  * > or if the Deferred itself got completed with a CancellationException.
- * https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html
  *
  * Result:
  * try started!
@@ -60,6 +60,8 @@ private suspend fun doExample1() = coroutineScope {
  * kotlinx.coroutines.JobCancellationException: DeferredCoroutine was cancelled; job=DeferredCoroutine{Cancelled}@6575b4c7
  * catch ended!
  * Done!
+ *
+ * @see <a href="https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html">Deferred.await</a>
  */
 private suspend fun doExample2() = coroutineScope {
     val job = safeLaunch(

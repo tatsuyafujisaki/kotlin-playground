@@ -11,9 +11,7 @@ object MathUtil {
     fun mode(xs: Collection<Int>) = xs.groupingBy { it }.eachCount().maxByOrNull { it.value }?.key
     fun weightedMean(xs: Collection<Int>, weights: Collection<Int>) = xs.zip(weights) { x, weight -> x * weight }.sum().toDouble() / weights.sum()
 
-    /**
-     * @param xs must be sorted.
-     */
+    /** @param xs must be sorted. */
     fun getMedian(xs: List<Int>): Double {
         val i = xs.size / 2
         return if (xs.size % 2 == 0) (xs[i - 1] + xs[i]) / 2.0 else xs[i].toDouble()
@@ -49,74 +47,71 @@ object MathUtil {
     fun correlationCoefficient(xs: Collection<Double>, ys: Collection<Double>) = getCovariance(xs, ys) / (getStandardDeviation(xs) * getStandardDeviation(ys))
 
     /**
-     * @param p probability of success
-     * @param n number of trials
-     * @param k number of successes
-     * @return probability of [k] successes on [n] trials
+     * @param p probability of success.
+     * @param n number of trials.
+     * @param k number of successes.
+     * @return probability of [k] successes in [n] trials.
      */
     fun binomialProbability(p: Double, n: Int, k: Int) = nCr(n, k) * p.pow(k) * (1 - p).pow(n - k)
 
     /**
-     * @param p probability of success
-     * @param n number of trials
-     * @param ks number of successes
-     * @return probability of at least [ks] successes on [n] trials
-     * e.g. If [n] is 6 and [ks] is [4, 5, 6], the returned value is the probability of 4 successes + probability of 5 successes + probability of 6 successes.
-     * i.e. probability of at least 4 successes
+     * @param p probability of success.
+     * @param n number of trials.
+     * @param ks range of success counts.
+     * @return probability of [ks] successes in [n] trials. For example, if [n] is 6 and [ks] is `4..6`, returns the probability of at least 4 successes.
      */
     fun cumulativeBinomialProbability(p: Double, n: Int, ks: IntRange) = ks.sumOf { binomialProbability(p, n, it) }
 
     /**
-     * Redundant wrapper for geometric probability
-     * @param p probability of success
-     * @param k number of trials
+     * Redundant wrapper for geometric probability.
+     *
+     * @param p probability of success.
+     * @param k number of trials.
      * @return probability of the first success on the [k]th trial.
      */
     fun firstSuccessOnKthTrialProbability(p: Double, k: Int) = (1 - p).pow(k - 1) * p
 
     /**
-     * Redundant wrapper for geometric probability
-     * @param p probability of success
-     * @param k number of trials
-     * @return probability that all the trials fail
+     * Redundant wrapper for geometric probability.
+     *
+     * @param p probability of success.
+     * @param k number of trials.
+     * @return probability that all trials fail.
      */
     fun allTrialsFailProbability(p: Double, k: Int) = (1 - p).pow(k)
 
     /**
-     * @param mean average number of successes
-     * @param k actual number of successes
+     * @param mean average number of successes.
+     * @param k actual number of successes.
      */
     fun poissonProbability(mean: Double, k: Int) = mean.pow(k) * exp(-mean) / k.factorial()
 
     /**
-     * E\[X] in the Poisson distribution = [mean] (average number of successes)
-     * Var(X) in the Poisson distribution = [mean] (actual number of successes)
+     * Computes `E[X^2]` for a Poisson distribution with mean [mean].
      *
-     * Var(X) = E[X^2] - E\[X]^2
-     * -> E[X^2] = Var(X) + E\[X]^2 = [mean] + [mean]^2
+     * Since `E[X] = mean` and `Var(X) = mean`,
+     * `Var(X) = E[X^2] - E[X]^2` gives `E[X^2] = mean + mean^2`.
      */
     fun squaredPoissonProbability(mean: Double) = mean + mean.pow(2)
 
     /**
-     * If the number of elements is odd, the median element is excluded.
+     * Excludes the median element when the number of elements is odd.
+     *
      * @param xs must be sorted.
      */
     fun firstQuartile(xs: Collection<Int>) = getMedian(xs.take(xs.size / 2))
 
     /**
-     * If the number of elements is odd, the median element is excluded.
+     * Excludes the median element when the number of elements is odd.
+     *
      * @param xs must be sorted.
      */
     fun thirdQuartile(xs: Collection<Int>) = getMedian(xs.drop((xs.size + 1) / 2))
 
-    /**
-     * @param xs must be sorted.
-     */
+    /** @param xs must be sorted. */
     fun interquartileRange(xs: Collection<Int>) = thirdQuartile(xs) - firstQuartile(xs)
 
-    /**
-     * Spearman's rank correlation coefficient
-     */
+    /** Returns Spearman's rank correlation coefficient. */
     fun spearman(xs: List<Double>, ys: List<Double>): Double {
         fun List<Double>.rank(): List<Int> {
             val sorted = sorted()

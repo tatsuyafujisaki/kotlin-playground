@@ -6,10 +6,10 @@ import kotlin.math.sqrt
 import kotlin.math.withSign
 
 object NormalDistributionUtil {
-    /** Cumulative distribution function for the normal distribution */
+    /** Evaluates the cumulative distribution function of the normal distribution at [x]. */
     fun cdf(mean: Double, sd: Double, x: Double) = 0.5 * (1.0 + erf((x - mean) / (sd * sqrt(2.0))))
 
-    /** Error function from Numerical Recipes 3rd Edition (p.265) */
+    /** Computes the error function (Numerical Recipes, 3rd ed., p. 265). */
     fun erf(x: Double): Double {
         val a0 = 1.26551223
         val a1 = 1.00002368

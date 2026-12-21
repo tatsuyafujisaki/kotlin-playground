@@ -10,20 +10,20 @@ import kotlin.io.path.readText
 import kotlin.io.path.writeText
 
 object FileUtil {
-    /** @param pathname a sibling of the src folder */
+    /** @param pathname a sibling of the src folder. */
     fun readText(pathname: String) = Path(pathname).readText()
 
-    /** @param pathname a sibling of the src folder */
+    /** @param pathname a sibling of the src folder. */
     fun readLines(pathname: String) = Path(pathname).readLines()
 
     fun <T> readAndPrint(pathname: String, block: (String) -> T) {
         println(block(Path(pathname).readText()))
     }
 
-    /** @param pathname a sibling of the src folder */
+    /** @param pathname a sibling of the src folder. */
     fun writeLines(pathname: String, block: (BufferedWriter) -> Unit) = Path(pathname).bufferedWriter().use(block)
 
-    /** @param pathname a sibling of the src folder */
+    /** @param pathname a sibling of the src folder. */
     fun writeLines(pathname: String, times: Int, x: String) {
         writeLines(pathname) { bw ->
             repeat(times) {

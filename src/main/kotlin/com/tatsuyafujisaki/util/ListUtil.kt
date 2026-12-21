@@ -28,9 +28,7 @@ object ListUtil {
         }
     }
 
-    /**
-     * @param xs must not be empty.
-     */
+    /** @param xs must not be empty. */
     fun minMax(xs: List<Int>): Pair<Int, Int> {
         var min = xs[0]
         var max = xs[0]
@@ -44,9 +42,7 @@ object ListUtil {
         return min to max
     }
 
-    /**
-     * @return the number of the given element in a sorted list
-     */
+    /** @return the number of the given element in a sorted list. */
     fun <T : Comparable<T>> count(xs: List<T>, element: T): Int {
         var i = xs.binarySearch(element)
         if (i < 0) return 0

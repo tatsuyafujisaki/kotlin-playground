@@ -16,9 +16,7 @@ object Heapsort {
         }
     }
 
-    /**
-     * Create a binary max heap.
-     */
+    /** Creates a binary max heap. */
     private fun heapify(xs: IntArray, nodeCount: Int, currentNodeIndex: Int) {
         var indexOfMax = currentNodeIndex
         val leftChildIndex = 2 * currentNodeIndex + 1

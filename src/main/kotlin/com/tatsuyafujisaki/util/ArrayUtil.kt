@@ -26,9 +26,7 @@ object ArrayUtil {
         this[j] = temp
     }
 
-    /**
-     * @receiver must not be empty.
-     */
+    /** @receiver must not be empty. */
     fun IntArray.minMax(): Pair<Int, Int> {
         var min = this[0]
         var max = this[0]
@@ -81,7 +79,7 @@ object ArrayUtil {
 
     fun IntArray.permuteWithoutDuplicates(): List<List<Int>> = toList().permuteWithoutDuplicates()
 
-    /** @return the number of the given element in a sorted array */
+    /** @return the number of the given element in a sorted array. */
     fun LongArray.count(element: Long): Int {
         var i = binarySearch(element)
         if (i < 0) return 0

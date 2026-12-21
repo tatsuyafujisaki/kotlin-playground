@@ -16,9 +16,7 @@ object LocalDateUtil {
     fun create(instant: Instant, zoneId: ZoneId = ZoneId.systemDefault()): LocalDate =
         LocalDate.ofInstant(instant.toJavaInstant(), zoneId)
 
-    /**
-     * @param date yyyy-MM-dd
-     */
+    /** @param date date in yyyy-MM-dd format. */
     fun createOrNull(date: String) = runCatching { LocalDate.parse(date) }.getOrNull()
     fun isLessThanDaysOld(pastDate: LocalDate, days: Long) = pastDate.isAfter(LocalDate.now().minusDays(days))
     fun formatJapaneseDate(date: LocalDate = LocalDate.now()): String = date.format(japaneseDateFormatter)

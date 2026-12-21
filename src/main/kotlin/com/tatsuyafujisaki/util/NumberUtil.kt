@@ -18,7 +18,7 @@ object NumberUtil {
         x == it * it
     }
 
-    /** O(sqrt(n)) */
+    /** Checks primality in O(sqrt(n)) time. */
     fun isPrime(x: Int) = when {
         x == 2 -> true
         x < 2 || x % 2 == 0 -> false
@@ -59,20 +59,22 @@ object NumberUtil {
     fun divMod(a: Int, b: Int) = a / b to a % b
 
     /**
-     * The power of n
-     * @param n the exponent
-     * @return 2 ^ [n]
+     * Returns 2 raised to the power of [n].
+     *
+     * @param n the exponent.
      */
     fun pow2(n: Int) = 1 shl n
 
     /**
-     * Iterative method
+     * Computes the factorial iteratively.
+     *
      * @receiver must be greater than or equal to 0.
      */
     fun Int.factorial() = if (this <= 1) 1 else (2..this).reduce(Int::times)
 
     /**
-     * Tail recursive method
+     * Computes the factorial using tail recursion.
+     *
      * @receiver must be greater than or equal to 0.
      */
     tailrec fun Int.factorialRecursive(acc: Int = 1): Int = if (this <= 1) acc else (this - 1).factorialRecursive(acc * this)
@@ -80,6 +82,6 @@ object NumberUtil {
     fun nPr(n: Int, r: Int) = n.factorial().toDouble() / (n - r).factorial()
     fun nCr(n: Int, r: Int) = nPr(n, r) / r.factorial()
 
-    /** @return 1, 2, ..., or 6, if sides is 6 */
+    /** @return 1, 2, ..., or 6 when [sides] is 6. */
     fun rollDice(sides: Int = 6) = (1..sides).random()
 }

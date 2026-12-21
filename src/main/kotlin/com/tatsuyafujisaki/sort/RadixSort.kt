@@ -16,7 +16,7 @@ object RadixSort {
         val appearances = IntArray(10)
         for (x in xs) appearances[getDigit(x, place)]++
         for (i in 1..<appearances.size) appearances[i] += appearances[i - 1]
-        /**
+        /*
          * At this point,
          * appearances[0] ... appearances of '0'
          * appearances[1] ... appearances of '0' + appearances of '1'

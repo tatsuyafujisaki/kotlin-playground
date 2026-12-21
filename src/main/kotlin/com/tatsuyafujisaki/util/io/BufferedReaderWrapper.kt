@@ -15,7 +15,7 @@ class BufferedReaderWrapper(
     fun safeReadIntegers() = StandardInputUtil.safeReadIntegers(::nextLine)
 
     /**
-     * Read a matrix when the standard input is as follows.
+     * Reads a matrix when the standard input is as follows:
      * 3 <- number of rows
      * a00 a01 a02 a03
      * a10 a11 a12 a13

@@ -26,7 +26,7 @@ object TreeUtil {
         return vertices.filterNotNull()
     }
 
-    /** Faster but has more code */
+    /** Faster variant of [convertGraphToTree] with more code. */
     fun fastConvertGraphToTree(graph: List<Collection<Int>>, data: List<Int>, root: Int): List<Vertex> {
         val ancestors = Array<List<Int>>(graph.size) { emptyList() }
         val vertices = Array<Vertex?>(graph.size) { null }
@@ -53,7 +53,7 @@ object TreeUtil {
         return vertices.filterNotNull()
     }
 
-    /** finds the lowest common ancestor (LCA). */
+    /** Finds the lowest common ancestor (LCA). */
     fun findLCA(ancestors: List<List<Int>>, vertex1: Int, vertex2: Int): Int {
         var v1 = vertex1
         var v2 = vertex2
@@ -77,8 +77,9 @@ object TreeUtil {
         }
 
     /**
-     * returns one or two roots of minimum height tree(s).
-     * https://www.geeksforgeeks.org/roots-tree-gives-minimum-height/
+     * Returns one or two roots of minimum-height tree(s).
+     *
+     * @see <a href="https://www.geeksforgeeks.org/roots-tree-gives-minimum-height/">Roots of a tree which give minimum height</a>
      */
     fun findRootOfMinHeightTree(graph: List<Collection<Int>>): Set<Int> {
         // Early return if the graph has only one vertex because the rest of findRootOfMinHeightTree() mistakenly returns an empty set in the scenario.

@@ -102,10 +102,8 @@ object TreeUtil {
     }
 
     fun List<Vertex>.getDescendants(i: Int): List<Int> {
-        fun getDescendants(vertex: Vertex): List<Int> {
-            if (vertex.children.isEmpty()) return emptyList()
-            return vertex.children + vertex.children.flatMap { getDescendants(it) }
-        }
-        return getDescendants(this[i])
+        val children = this[i].children
+        if (children.isEmpty()) return emptyList()
+        return children + children.flatMap { getDescendants(it) }
     }
 }

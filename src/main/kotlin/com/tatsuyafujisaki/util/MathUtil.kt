@@ -1,7 +1,6 @@
 package com.tatsuyafujisaki.util
 
-import com.tatsuyafujisaki.util.NumberUtil.factorial
-import com.tatsuyafujisaki.util.NumberUtil.nCr
+import com.tatsuyafujisaki.extension.factorial
 import kotlin.math.exp
 import kotlin.math.pow
 import kotlin.math.sqrt
@@ -122,6 +121,19 @@ object MathUtil {
             acc.flatMap { set -> value.map { set + it } }.toSet()
         }
     }
+
+    /**
+     * Returns 2 raised to the power of [n].
+     *
+     * @param n the exponent.
+     */
+    fun pow2(n: Int) = 1 shl n
+
+    fun nPr(n: Int, r: Int) = n.factorial().toDouble() / (n - r).factorial()
+    fun nCr(n: Int, r: Int) = nPr(n, r) / r.factorial()
+
+    /** @return 1, 2, ..., or 6 when [sides] is 6. */
+    fun rollDice(sides: Int = 6) = (1..sides).random()
 }
 
 private fun main() {

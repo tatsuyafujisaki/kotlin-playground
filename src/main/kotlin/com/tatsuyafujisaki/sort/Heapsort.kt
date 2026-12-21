@@ -1,6 +1,6 @@
 package com.tatsuyafujisaki.sort
 
-import com.tatsuyafujisaki.util.ArrayUtil.swap
+import com.tatsuyafujisaki.extension.swap
 
 object Heapsort {
     fun sort(xs: IntArray) {

@@ -8,14 +8,12 @@ fun bfs(vertices: List<Set<Int>>, startVertex: Int): IntArray {
     val verticesToVisit = ArrayDeque(listOf(startVertex))
     while (verticesToVisit.isNotEmpty()) {
         val vertex = verticesToVisit.removeFirst()
-        vertices[vertex]
-            .filter {
-                distancesFromStartVertex[it] == unknown
+        for (neighbor in vertices[vertex]) {
+            if (distancesFromStartVertex[neighbor] == unknown) {
+                distancesFromStartVertex[neighbor] = distancesFromStartVertex[vertex] + 1
+                verticesToVisit.addLast(neighbor)
             }
-            .forEach {
-                distancesFromStartVertex[it] = distancesFromStartVertex[vertex] + 1
-                verticesToVisit.addLast(it)
-            }
+        }
     }
     return distancesFromStartVertex
 }

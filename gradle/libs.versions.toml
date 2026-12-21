@@ -1,10 +1,10 @@
 [versions]
-coroutines = "+" # https://github.com/Kotlin/kotlinx.coroutines/releases
 kotlin = "+" # https://kotlinlang.org/docs/releases.html
+kotlinx-coroutines = "+" # https://github.com/Kotlin/kotlinx.coroutines/releases
 kotlinx-serialization = "+" # https://github.com/Kotlin/kotlinx-serialization/releases
 
 [libraries]
-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 
 [plugins]

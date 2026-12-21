@@ -1,8 +1,5 @@
 package com.tatsuyafujisaki.extension
 
-import com.tatsuyafujisaki.util.CollectionUtil.permute
-import com.tatsuyafujisaki.util.CollectionUtil.permuteWithoutDuplicates
-
 fun IntArray.swap(i: Int, j: Int) {
     val temp = this[i]
     this[i] = this[j]

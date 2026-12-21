@@ -1,6 +1,5 @@
 package com.tatsuyafujisaki.extension
 
-import com.tatsuyafujisaki.util.CollectionUtil.permute
 import java.math.BigInteger
 import java.util.Locale
 import kotlin.math.absoluteValue

@@ -1,6 +1,6 @@
 package com.tatsuyafujisaki.util
 
-import com.tatsuyafujisaki.util.CollectionUtil.permute
+import com.tatsuyafujisaki.extension.permute
 
 object StringUtil {
     fun alphabetize(s: String) = s.toCharArray().apply { sort() }.concatToString()

@@ -1,8 +1,6 @@
 package com.tatsuyafujisaki.util
 
 object IterableUtil {
-    fun <T> addOrRemove(xs: Iterable<T>, x: T) = if (x in xs) xs - x else xs + x
-
     fun <T> hasDuplicates(xs: Iterable<T>): Boolean {
         val seen = mutableSetOf<T>()
         return xs.any { !seen.add(it) }

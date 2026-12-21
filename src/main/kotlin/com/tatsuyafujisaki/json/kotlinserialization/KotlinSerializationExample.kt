@@ -1,10 +1,11 @@
 package com.tatsuyafujisaki.json.kotlinserialization
 
+import com.tatsuyafujisaki.extension.readAndPrint
 import com.tatsuyafujisaki.json.MySerializable
 import com.tatsuyafujisaki.json.MySerializable2
-import com.tatsuyafujisaki.util.FileUtil
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlin.io.path.Path
 
 @Serializable
 private data class Person(val name: String, val age: Int)
@@ -39,13 +40,13 @@ private fun showExample4() {
 }
 
 private fun showExample5() {
-    FileUtil.readAndPrint("data/comprehensive-object.json") {
+    Path("data/comprehensive-object.json").readAndPrint {
         Json.decodeFromString<MySerializable>(it)
     }
 }
 
 private fun showExample6() {
-    FileUtil.readAndPrint("data/comprehensive-array.json") {
+    Path("data/comprehensive-array.json").readAndPrint {
         Json.decodeFromString<List<MySerializable2>>(it)
     }
 }

@@ -1,7 +1,6 @@
 package com.tatsuyafujisaki.util
 
 object IterableUtil {
-    fun <T> tail(xs: Iterable<T>) = xs.drop(1)
     fun <T> addOrRemove(xs: Iterable<T>, x: T) = if (x in xs) xs - x else xs + x
 
     fun <T> hasDuplicates(xs: Iterable<T>): Boolean {

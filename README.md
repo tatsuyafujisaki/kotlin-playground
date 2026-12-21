@@ -42,6 +42,13 @@ fun main() {
 }
 ```
 
+## How to get all elements except the first
+
+```kotlin
+val xs: List<Char> = listOf('a', 'b', 'c')
+val tail: List<Char> = xs.drop(1) // [b, c]
+```
+
 # Array
 
 ## Type mapping between Kotlin and Java
@@ -460,6 +467,45 @@ val s: String = buildString {
     appendLine("aaa")
     appendLine("bbb")
 }
+```
+
+## How to compare strings ignoring case
+
+```kotlin
+val isEqual: Boolean = "abc".equals("ABC", ignoreCase = true) // true
+```
+
+# Char
+
+## How to get the zero-based alphabetical index of a lowercase letter
+
+```kotlin
+val index: Int = 'c' - 'a' // 2
+```
+
+# Number
+
+## How to check if an integer is within a half-open range
+
+```kotlin
+val isInRange: Boolean = 3 in 1..<5 // true
+```
+
+## How to divide with ceiling or floor rounding
+
+```kotlin
+val ceil: Long = Math.ceilDiv(7L, 3L) // 3
+val floor: Long = 7L.floorDiv(3L) // 2
+```
+
+# Date and time
+
+## How to get the first or last day of a `YearMonth`
+
+```kotlin
+val yearMonth: YearMonth = YearMonth.now()
+val firstDay: LocalDate = yearMonth.atDay(1)
+val lastDay: LocalDate = yearMonth.atEndOfMonth()
 ```
 
 # Enum

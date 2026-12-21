@@ -4,7 +4,6 @@ import com.tatsuyafujisaki.util.CollectionUtil.permute
 
 object StringUtil {
     fun alphabetize(s: String) = s.toCharArray().apply { sort() }.concatToString()
-    fun equalsIgnoreCase(s1: String, s2: String) = s1.equals(other = s2, ignoreCase = true)
     fun replaceAt(s: String, index: Int, replacement: Char) = s.replaceRange(startIndex = index, endIndex = index + 1, replacement = replacement.toString())
 
     fun getSubstrings(s: String) = sequence {

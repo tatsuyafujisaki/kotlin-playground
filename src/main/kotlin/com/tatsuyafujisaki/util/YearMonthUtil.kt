@@ -1,6 +1,5 @@
 package com.tatsuyafujisaki.util
 
-import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -24,9 +23,6 @@ object YearMonthUtil {
      * @return the current month if n = 0. Last month if n = 1. Second last month if n = 2.
      */
     fun getPastMonth(n: Int = 0): YearMonth = YearMonth.now().minusMonths(n.toLong())
-
-    fun convertToDateAtDayOne(yearMonth: YearMonth = YearMonth.now()): LocalDate = yearMonth.atDay(1)
-    fun convertToDateAtEndOfMonth(yearMonth: YearMonth = YearMonth.now()): LocalDate = yearMonth.atEndOfMonth()
 }
 
 private fun main() {

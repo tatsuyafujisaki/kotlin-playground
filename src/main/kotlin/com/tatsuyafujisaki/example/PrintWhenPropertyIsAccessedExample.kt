@@ -1,4 +1,4 @@
-package com.tatsuyafujisaki.util.io
+package com.tatsuyafujisaki.example
 
 import com.tatsuyafujisaki.util.MiscUtil
 

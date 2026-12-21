@@ -1,6 +1,10 @@
 package com.tatsuyafujisaki.data
 
-class Queue<T> {
+/**
+ * Demonstrates a two-stack FIFO queue with amortized O(1) operations.
+ * For general use, prefer [ArrayDeque] directly.
+ */
+class TwoStackQueue<T> {
     private val inbox = ArrayDeque<T>()
     private val outbox = ArrayDeque<T>()
 

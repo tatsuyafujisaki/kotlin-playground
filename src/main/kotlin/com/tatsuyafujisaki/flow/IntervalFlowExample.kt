@@ -25,13 +25,13 @@ private fun countUp(period: Duration, delay: Duration = period) = flow {
 }
 
 private fun countDown(
-    period: Duration,
+    total: Duration,
     interval: Duration,
     delay: Duration = Duration.ZERO,
 ) = flow {
     require(interval > Duration.ZERO) { "interval must be positive: $interval" }
     delay(delay)
-    var remaining = period
+    var remaining = total
     while (remaining >= Duration.ZERO) {
         emit(remaining)
         remaining -= interval
@@ -51,7 +51,7 @@ private suspend fun main() {
     }
 
     countDown(
-        period = 3.seconds,
+        total = 3.seconds,
         interval = 1.seconds
     ).onCompletion { println("onCompletion") }
         .collect {

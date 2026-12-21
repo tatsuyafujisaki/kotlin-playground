@@ -82,7 +82,6 @@ private suspend fun doExample2() = coroutineScope {
             println("catch ended!")
         },
     )
-    delay(100.milliseconds) // waits for catchBlock to run.
     job.join()
     println("Done!")
 }

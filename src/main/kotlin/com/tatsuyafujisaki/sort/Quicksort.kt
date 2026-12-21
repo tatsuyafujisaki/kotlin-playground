@@ -27,7 +27,7 @@ object Quicksort {
     private fun partition(xs: IntArray, low: Int, high: Int): Int {
         var i = low
         var j = high
-        val pivot = xs[(i + j) / 2]
+        val pivot = xs[(i + j) ushr 1]
         while (true) {
             while (xs[i] < pivot) i++
             while (xs[j] > pivot) j--

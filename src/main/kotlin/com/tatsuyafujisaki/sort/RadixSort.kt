@@ -4,14 +4,14 @@ object RadixSort {
     fun sort(xs: IntArray) {
         require(xs.all { it >= 0 })
         if (xs.size < 2) return
-        var place = 1
+        var place = 1L
         repeat(xs.max().toString().length) {
             countingSort(xs, place)
             place *= 10
         }
     }
 
-    private fun countingSort(xs: IntArray, place: Int) {
+    private fun countingSort(xs: IntArray, place: Long) {
         val sorted = IntArray(xs.size)
         val appearances = IntArray(10)
         for (x in xs) appearances[getDigit(x, place)]++
@@ -31,5 +31,5 @@ object RadixSort {
         sorted.copyInto(xs)
     }
 
-    private fun getDigit(x: Int, place: Int) = (x / place) % 10
+    private fun getDigit(x: Int, place: Long): Int = ((x / place) % 10).toInt()
 }

@@ -25,28 +25,28 @@ public class PredicateExample {
         IO.println("--");
     }
 
-    @SuppressWarnings("ConstantConditions")
+    @SuppressWarnings("DataFlowIssue")
     private static void biPredicateExample() {
         IO.println(MiscUtil.currentMethodName());
         BiPredicate<String, String> predicate = (s1, s2) -> s1.equals("🍎") && s2.equals("🍊");
         IO.println(predicate.and(predicate).or(predicate).negate().test("🍎", "🍊"));
     }
 
-    @SuppressWarnings("ConstantConditions")
+    @SuppressWarnings("DataFlowIssue")
     private static void doublePredicateExample() {
         IO.println(MiscUtil.currentMethodName());
         DoublePredicate predicate = x -> x >= 0.0 && x <= 10.0;
         IO.println(predicate.and(predicate).or(predicate).negate().test(1.2));
     }
 
-    @SuppressWarnings("ConstantConditions")
+    @SuppressWarnings("DataFlowIssue")
     private static void intPredicateExample() {
         IO.println(MiscUtil.currentMethodName());
         IntPredicate predicate = n -> n == 1;
         IO.println(predicate.and(predicate).or(predicate).negate().test(1));
     }
 
-    @SuppressWarnings("ConstantConditions")
+    @SuppressWarnings("DataFlowIssue")
     private static void predicateExample() {
         IO.println(MiscUtil.currentMethodName());
         Predicate<String> predicate = s -> s.equals("🍎");

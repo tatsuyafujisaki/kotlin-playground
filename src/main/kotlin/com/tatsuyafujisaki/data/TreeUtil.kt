@@ -57,7 +57,7 @@ object TreeUtil {
     /**
      * Returns one or two roots of minimum-height tree(s).
      *
-     * @see <a href="https://www.geeksforgeeks.org/roots-tree-gives-minimum-height/">Roots of a tree which give minimum height</a>
+     * See [Roots of a tree which give minimum height](https://www.geeksforgeeks.org/roots-tree-gives-minimum-height/).
      */
     fun findRootOfMinHeightTree(graph: List<Collection<Int>>): Set<Int> {
         // Early return if the graph has only one vertex because the rest of findRootOfMinHeightTree() mistakenly returns an empty set in the scenario.

@@ -1,8 +1,6 @@
 package com.tatsuyafujisaki.data
 
-/**
- * @see <a href="https://en.wikipedia.org/wiki/Disjoint-set_data_structure">Disjoint-set data structure</a>
- */
+/** See [Disjoint-set data structure](https://en.wikipedia.org/wiki/Disjoint-set_data_structure). */
 class DisjointSets(n: Int) {
     private val parents = IntArray(n) { it }
     private val ranks = IntArray(n)

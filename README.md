@@ -762,21 +762,13 @@ println(currentCoroutineContext())
 
 ## How to add an external link
 
-```kotlin
-/**
- * @see <a href="https://example.com">Example</a>
- */
-```
-
-Markdown also works. However, IntelliJ IDEA issues a warning that "Example" in `[Example]` is invalid.
+Use standard Markdown links in the KDoc body and reserve `@see` for Kotlin declarations:
 
 ```kotlin
 /**
- * @see [Example](https://example.com)
+ * See [Example](https://example.com).
  */
 ```
-
-https://github.com/Kotlin/dokka/issues/518#issuecomment-744062184
 
 # Best practices
 

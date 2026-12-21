@@ -19,7 +19,7 @@ import kotlin.time.Duration.Companion.milliseconds
  * catch started!
  * Done!
  *
- * @see <a href="https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html">Deferred.await</a>
+ * See [Deferred.await](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html).
  */
 private suspend fun doExample1() = coroutineScope {
     val job = launch {
@@ -53,7 +53,7 @@ private suspend fun doExample1() = coroutineScope {
  * catch is ending!
  * Done!
  *
- * @see <a href="https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html">Deferred.await</a>
+ * See [Deferred.await](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html).
  */
 private suspend fun doExample2() = coroutineScope {
     val deferred = async {

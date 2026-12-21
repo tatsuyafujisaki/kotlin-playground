@@ -29,7 +29,7 @@ inline fun CoroutineScope.safeLaunch(
  * try started!
  * Done!
  *
- * @see <a href="https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html">Deferred.await</a>
+ * See [Deferred.await](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html).
  */
 private suspend fun doExample1() = coroutineScope {
     val job = safeLaunch(
@@ -61,7 +61,7 @@ private suspend fun doExample1() = coroutineScope {
  * catch ended!
  * Done!
  *
- * @see <a href="https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html">Deferred.await</a>
+ * See [Deferred.await](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html).
  */
 private suspend fun doExample2() = coroutineScope {
     val job = safeLaunch(

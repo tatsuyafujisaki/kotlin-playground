@@ -6,10 +6,10 @@ import java.util.function.DoublePredicate;
 import java.util.function.IntPredicate;
 import java.util.function.Predicate;
 
-/// [BiPredicate](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/BiPredicate.html)
-/// [DoublePredicate](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/DoublePredicate.html)
-/// [IntPredicate](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/IntPredicate.html)
-/// [Predicate](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/Predicate.html)
+/// [BiPredicate]
+/// [DoublePredicate]
+/// [IntPredicate]
+/// [Predicate]
 public class PredicateExample {
     void main() {
         biPredicateExample();

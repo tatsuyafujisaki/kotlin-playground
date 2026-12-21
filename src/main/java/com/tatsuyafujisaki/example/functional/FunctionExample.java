@@ -6,10 +6,10 @@ import java.util.function.DoubleFunction;
 import java.util.function.Function;
 import java.util.function.IntFunction;
 
-/// [BiFunction](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/BiFunction.html)
-/// [DoubleFunction](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/DoubleFunction.html)
-/// [Function](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/Function.html)
-/// [IntFunction](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/IntFunction.html)
+/// [BiFunction]
+/// [DoubleFunction]
+/// [Function]
+/// [IntFunction]
 public class FunctionExample {
     void main() {
         biFunctionExample();

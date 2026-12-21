@@ -8,12 +8,12 @@ import java.util.function.IntConsumer;
 import java.util.function.ObjDoubleConsumer;
 import java.util.function.ObjIntConsumer;
 
-/// [BiConsumer](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/BiConsumer.html)
-/// [Consumer](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/Consumer.html)
-/// [DoubleConsumer](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/DoubleConsumer.html)
-/// [IntConsumer](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/IntConsumer.html)
-/// [ObjDoubleConsumer](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/ObjDoubleConsumer.html)
-/// [ObjIntConsumer](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/ObjIntConsumer.html)
+/// [BiConsumer]
+/// [Consumer]
+/// [DoubleConsumer]
+/// [IntConsumer]
+/// [ObjDoubleConsumer]
+/// [ObjIntConsumer]
 public class ConsumerExample {
     void main() {
         biConsumerExample();

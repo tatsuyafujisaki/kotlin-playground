@@ -6,10 +6,10 @@ import java.util.function.DoubleSupplier;
 import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 
-/// [BooleanSupplier](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/BooleanSupplier.html)
-/// [DoubleSupplier](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/DoubleSupplier.html)
-/// [IntSupplier](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/IntSupplier.html)
-/// [Supplier](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/Supplier.html)
+/// [BooleanSupplier]
+/// [DoubleSupplier]
+/// [IntSupplier]
+/// [Supplier]
 public class SupplierExample {
     void main() {
         booleanSupplierExample();

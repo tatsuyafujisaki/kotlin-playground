@@ -3,17 +3,11 @@ package com.tatsuyafujisaki.util
 import java.util.Collections
 
 object ListUtil {
-    /**
-     * Refer to [IterableUtil.rotateLeft] for rotating left.
-     *
-     * @param distance must be less than or equal to the length of the list.
-     */
-    fun <T> rotateRight(xs: List<T>, distance: Int) = xs.takeLast(distance) + xs.dropLast(distance)
-
     fun <T> splitAt(xs: List<T>, index: Int) = xs.subList(0, index) to xs.subList(index, xs.size)
 
     fun <T> splitLast(xs: List<T>): Pair<List<T>, T?> = xs.dropLast(1) to xs.lastOrNull()
 
+    /** Rotates elements right by [distance] (or left when negative), returning a new list. */
     fun <T> List<T>.rotate(distance: Int): List<T> = toMutableList().also { // Copy into a MutableList to avoid mutating the original list.
         Collections.rotate(it, distance)
     }

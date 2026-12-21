@@ -2,22 +2,8 @@ package com.tatsuyafujisaki.util
 
 import com.tatsuyafujisaki.util.CollectionUtil.permute
 import com.tatsuyafujisaki.util.CollectionUtil.permuteWithoutDuplicates
-import java.util.Collections
 
 object ArrayUtil {
-    object RotationUtil {
-        /** @param distance must be less than or equal to the length of the array. */
-        fun <T> Array<T>.rotateLeft(distance: Int) = drop(distance) + take(distance)
-
-        /** @param distance must be less than or equal to the length of the array. */
-        fun <T> Array<T>.rotateRight(distance: Int) = takeLast(distance) + dropLast(distance)
-
-        fun <T> Array<T>.rotate(distance: Int): List<T> =
-            toMutableList().also { // Copy into a MutableList to avoid mutating the original array.
-                Collections.rotate(it, distance)
-            }
-    }
-
     val pow2 = IntArray(31) { 1 shl it }
 
     fun IntArray.swap(i: Int, j: Int) {

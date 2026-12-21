@@ -2,7 +2,7 @@
 
 | A | B | Note |
 | --- | --- | --- |
-| `with(...)` | `run(...)` | if the receiver is not nullable. |
+| `with(x) { ... }` | `x.run { ... }` | if the receiver is not nullable. |
 | `emptyList`<br>`emptySet`<br>`emptyMap`<br>`emptyFlow` | `listOf`<br>`setOf`<br>`mapOf`<br>`flowOf` | |
 | `buildList`<br>`buildSet`<br>`buildMap` | `mutableListOf`<br>`mutableSetOf`<br>`mutableMapOf` | |
 | `repeat(n) { println(it) }` | `for (i in 0..<n) { println(i) }` | |
@@ -28,7 +28,9 @@
 # Date and time
 | Recommended | Not recommended |
 | --- | --- |
+| `kotlin.time.Clock` | `java.time.Clock` |
 | `kotlin.time.Duration` | `java.time.Duration` |
+| `kotlin.time.Instant` | `java.time.Instant` |
 | `DateTimeFormatter.ISO_LOCAL_DATE` | `DateTimeFormatter.ofPattern("yyyy-MM-dd")` |
 | `DateTimeFormatter.ISO_LOCAL_TIME` | `DateTimeFormatter.ofPattern("HH:mm:ss")` |
 

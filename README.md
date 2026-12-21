@@ -169,7 +169,7 @@ val result1: List<Int> = xs.filter { it == 2 } // [2]
 val result2: List<Int> = xs.filterNot { it == 2 } // [1, 3]
 val ys: List<Int?> = listOf(1, null, 2)
 val result3: List<Int> = ys.filterNotNull() // [1, 2]
-val result4: List<Int> = ys.mapNotNull { it.takeIf { it == 2 } } // [2]
+val result4: List<Int> = ys.filterNotNull().filter { it == 2 } // [2]
 ```
 
 ## ifEmpty() / takeIf() / takeUnless()
@@ -261,9 +261,7 @@ val result: Map<String, List<Int>> =
 ```kotlin
 val xs: List<Int> = listOf(1, 2, 3)
 val ys: List<String> = listOf("a", "b", "c")
-val zs: List<String> = xs.zip(ys).map { (x, y) ->
-    x.toString() + y
-} // [1a, 2b, 3c]
+val zs: List<String> = xs.zip(ys) { x, y -> "$x$y" } // [1a, 2b, 3c]
 ```
 
 ## How to convert two List(s) to a Map
@@ -361,7 +359,7 @@ val result7: String = map.getOrElse("d") { "not found" } // not found
 val map: Map<Char, Int> = mapOf('a' to 10, 'b' to 20)
 val result1: Map<Char, Int> = map.mapKeys { (k, _) -> k.uppercaseChar() } // {A=10, B=20}
 val result2: Map<Char, Int> = map.mapValues { (_, v) -> v * 10 } // {a=100, b=200}
-val result3: Map<Char, Int> = map.map { (k, v) -> k.uppercaseChar() to v * 10 }.toMap() // {A=100, B=200}
+val result3: Map<Char, Int> = map.entries.associate { (k, v) -> k.uppercaseChar() to v * 10 } // {A=100, B=200}
 ```
 
 ## How to filter a Map
@@ -532,29 +530,27 @@ enum class MyColor(val value: Int) {
 ## Enum with properties and functions
 
 ```kotlin
-enum class Fruit {
-    APPLE {
-        override fun toString() = "🍎"
-        override val producer: String = "👨‍🌾"
-        override fun printSimilarFruit() {
-            println("🍏")
+enum class Animal(val emoji: String) {
+    CAT(emoji = "🐈") {
+        override val face = "🐱"
+        override fun cry() {
+            println("Meow!")
         }
     },
-    ORANGE {
-        override fun toString() = "🍊"
-        override val producer: String = "👩‍🌾"
-        override fun printSimilarFruit() {
-            println("🍋")
+    DOG(emoji = "🐕") {
+        override val face = "🐶"
+        override fun cry() {
+            println("Bark!")
         }
     };
 
-    abstract val producer: String
-    abstract fun printSimilarFruit()
+    abstract val face: String
+    abstract fun cry()
 }
 
-println(Fruit.APPLE) // 🍎
-println(Fruit.APPLE.producer) // 👨‍🌾
-Fruit.APPLE.printSimilarFruit() // 🍏
+println(Animal.CAT.emoji) // 🐈
+println(Animal.CAT.face) // 🐱
+Animal.CAT.cry() // Meow!
 ```
 
 ## How to extend an enum class
@@ -706,21 +702,25 @@ https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/-regex/
 # How to print the name of the current function
 
 ```kotlin
+private val stackWalker = StackWalker.getInstance()
+
 fun sample() {
-    println(StackWalker.getInstance().walk { it.findFirst().orElseThrow().methodName }) // sample
+    println(stackWalker.walk { it.findFirst().orElseThrow().methodName }) // sample
 }
 ```
 
 # How to print when a property is accessed
 
 ```kotlin
+private val stackWalker = StackWalker.getInstance()
+
 var x = ""
     get() {
-        println("${StackWalker.getInstance().walk { it.findFirst().orElseThrow().methodName }}: $field")
+        println("${stackWalker.walk { it.findFirst().orElseThrow().methodName }}: $field")
         return field
     }
     set(value) {
-        println("${StackWalker.getInstance().walk { it.findFirst().orElseThrow().methodName }}: $value")
+        println("${stackWalker.walk { it.findFirst().orElseThrow().methodName }}: $value")
         field = value
     }
 ```

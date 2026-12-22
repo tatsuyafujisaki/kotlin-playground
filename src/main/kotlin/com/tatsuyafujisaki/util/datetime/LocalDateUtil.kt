@@ -23,18 +23,26 @@ object LocalDateUtil {
         clock: Clock = Clock.System,
         zoneId: ZoneId = ZoneId.systemDefault(),
     ): Boolean = pastDate.isAfter(create(clock.now(), zoneId).minusDays(days))
-    fun formatJapaneseDate(date: LocalDate = LocalDate.now()): String = date.format(japaneseDateFormatter)
+    fun formatJapaneseDate(date: LocalDate): String = date.format(japaneseDateFormatter)
+    fun formatJapaneseDate(
+        clock: Clock = Clock.System,
+        zoneId: ZoneId = ZoneId.systemDefault(),
+    ): String = formatJapaneseDate(create(clock.now(), zoneId))
     fun formatJapanesePassedDate(date1: LocalDate, date2: LocalDate): String {
         val diffInDays = ChronoUnit.DAYS.between(date1, date2)
         return if (diffInDays > 0) "${diffInDays}日前" else "本日"
     }
 
-    private fun getMonth(date: LocalDate = LocalDate.now(), monthDelta: Long = 0) = date.plusMonths(monthDelta).monthValue
+    private fun getMonth(date: LocalDate, monthDelta: Long = 0): Int = date.plusMonths(monthDelta).monthValue
 
-    fun getMonthExample() {
-        println("Previous month: ${getMonth(monthDelta = -1)}")
-        println("Current month: ${getMonth()}")
-        println("Next month: ${getMonth(monthDelta = 1)}")
+    fun getMonthExample(
+        clock: Clock = Clock.System,
+        zoneId: ZoneId = ZoneId.systemDefault(),
+    ) {
+        val today = create(clock.now(), zoneId)
+        println("Previous month: ${getMonth(date = today, monthDelta = -1)}")
+        println("Current month: ${getMonth(date = today)}")
+        println("Next month: ${getMonth(date = today, monthDelta = 1)}")
     }
 }
 

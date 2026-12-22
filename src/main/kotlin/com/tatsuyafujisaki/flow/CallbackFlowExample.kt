@@ -1,49 +1,64 @@
 package com.tatsuyafujisaki.flow
 
 import kotlinx.coroutines.channels.awaitClose
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.onCompletion
-import kotlinx.coroutines.launch
+import java.util.Timer
+import kotlin.concurrent.scheduleAtFixedRate
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 private class CountDownTimer(
-    val total: Duration,
-    val interval: Duration,
+    private val total: Duration,
+    private val interval: Duration,
 ) {
-    private var onTick: ((remaining: Duration) -> Unit)? = null
-    private var onFinish: (() -> Unit)? = null
+    init {
+        require(total >= Duration.ZERO) { "total must be non-negative: $total" }
+        require(interval >= 1.milliseconds) { "interval must be at least 1ms: $interval" }
+    }
 
-    val flow = callbackFlow {
-        onTick = {
-            if (trySend(it).isFailure) {
-                println("Failed to send $it")
+    @Volatile
+    private var timer: Timer? = null
+
+    fun start(
+        onTick: (remaining: Duration) -> Unit,
+        onFinish: () -> Unit,
+    ) {
+        cancel()
+        var remaining = total
+        val newTimer = Timer(/* isDaemon = */ true)
+        timer = newTimer
+        val _ = newTimer.scheduleAtFixedRate(delay = 0L, period = interval.inWholeMilliseconds) {
+            onTick(remaining)
+            remaining -= interval
+            if (remaining < Duration.ZERO) {
+                this@CountDownTimer.cancel()
+                onFinish()
             }
-        }
-        onFinish = {
-            close()
-        }
-        val job = launch {
-            start()
-        }
-        awaitClose {
-            job.cancel()
-            onTick = null
-            onFinish = null
         }
     }
 
-    private suspend fun start() {
-        var remaining = total
-        while (remaining >= Duration.ZERO) {
-            onTick?.invoke(remaining)
-            remaining -= interval
-            if (remaining >= Duration.ZERO) {
-                delay(interval)
+    fun cancel() {
+        timer?.cancel()
+        timer = null
+    }
+}
+
+private fun CountDownTimer.asFlow(): Flow<Duration> = callbackFlow {
+    start(
+        onTick = { remaining ->
+            if (trySend(remaining).isFailure) {
+                println("Failed to send $remaining")
             }
-        }
-        onFinish?.invoke()
+        },
+        onFinish = {
+            close()
+        },
+    )
+    awaitClose {
+        cancel()
     }
 }
 
@@ -51,7 +66,7 @@ private suspend fun main() {
     val countDownTimer = CountDownTimer(total = 3.seconds, interval = 1.seconds)
 
     countDownTimer
-        .flow
+        .asFlow()
         .onCompletion {
             println("onCompletion")
         }.collect {

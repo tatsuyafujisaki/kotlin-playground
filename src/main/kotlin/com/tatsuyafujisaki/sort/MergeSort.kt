@@ -1,29 +1,37 @@
 package com.tatsuyafujisaki.sort
 
 object MergeSort {
-    fun sorted(xs: IntArray): IntArray {
-        if (xs.size < 2) return xs.copyOf()
-        val middle = xs.size / 2
-        return merge(sorted(xs.copyOfRange(0, middle)), sorted(xs.copyOfRange(middle, xs.size)))
+    fun sort(xs: IntArray) {
+        if (xs.size < 2) return
+        sort(xs, IntArray(xs.size), 0, xs.size)
     }
 
-    private fun merge(left: IntArray, right: IntArray): IntArray {
-        val merged = IntArray(left.size + right.size)
-        var leftIndex = 0
-        var rightIndex = 0
-        var mergedIndex = 0
-        while (leftIndex < left.size && rightIndex < right.size) {
-            merged[mergedIndex++] = if (left[leftIndex] <= right[rightIndex]) {
-                left[leftIndex++]
+    fun sorted(xs: IntArray): IntArray = xs.copyOf().also(::sort)
+
+    private fun sort(xs: IntArray, buffer: IntArray, start: Int, end: Int) {
+        if (end - start < 2) return
+        val middle = (start + end) ushr 1
+        sort(xs, buffer, start, middle)
+        sort(xs, buffer, middle, end)
+        merge(xs, buffer, start, middle, end)
+    }
+
+    private fun merge(xs: IntArray, buffer: IntArray, start: Int, middle: Int, end: Int) {
+        var leftIndex = start
+        var rightIndex = middle
+        var mergedIndex = start
+        while (leftIndex < middle && rightIndex < end) {
+            buffer[mergedIndex++] = if (xs[leftIndex] <= xs[rightIndex]) {
+                xs[leftIndex++]
             } else {
-                right[rightIndex++]
+                xs[rightIndex++]
             }
         }
-        if (leftIndex < left.size) {
-            left.copyInto(merged, destinationOffset = mergedIndex, startIndex = leftIndex)
-        } else if (rightIndex < right.size) {
-            right.copyInto(merged, destinationOffset = mergedIndex, startIndex = rightIndex)
+        if (leftIndex < middle) {
+            xs.copyInto(buffer, destinationOffset = mergedIndex, startIndex = leftIndex, endIndex = middle)
+        } else if (rightIndex < end) {
+            xs.copyInto(buffer, destinationOffset = mergedIndex, startIndex = rightIndex, endIndex = end)
         }
-        return merged
+        buffer.copyInto(xs, destinationOffset = start, startIndex = start, endIndex = end)
     }
 }

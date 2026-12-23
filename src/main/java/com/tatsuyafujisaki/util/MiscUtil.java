@@ -1,7 +1,5 @@
 package com.tatsuyafujisaki.util;
 
-import java.time.Duration;
-
 public final class MiscUtil {
     private static final StackWalker STACK_WALKER = StackWalker.getInstance();
 
@@ -13,14 +11,5 @@ public final class MiscUtil {
                 .findFirst()
                 .map(StackWalker.StackFrame::getMethodName)
                 .orElseThrow());
-    }
-
-    public static void sleep(Duration duration) {
-        try {
-            Thread.sleep(duration);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            System.err.println(e.getMessage());
-        }
     }
 }

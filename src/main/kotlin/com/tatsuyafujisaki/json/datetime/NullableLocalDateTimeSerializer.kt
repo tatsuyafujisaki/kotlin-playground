@@ -1,4 +1,4 @@
-package com.tatsuyafujisaki.json.kotlinserialization.datetime
+package com.tatsuyafujisaki.json.datetime
 
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer

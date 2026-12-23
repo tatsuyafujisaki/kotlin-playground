@@ -1,4 +1,4 @@
-package com.tatsuyafujisaki.converter
+package com.tatsuyafujisaki.data
 
 import java.util.SortedSet
 

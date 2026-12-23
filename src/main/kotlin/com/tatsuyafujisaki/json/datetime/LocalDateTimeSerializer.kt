@@ -1,4 +1,4 @@
-package com.tatsuyafujisaki.json.kotlinserialization.datetime
+package com.tatsuyafujisaki.json.datetime
 
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.descriptors.PrimitiveKind

@@ -1,8 +1,6 @@
-package com.tatsuyafujisaki.json.kotlinserialization
+package com.tatsuyafujisaki.json
 
 import com.tatsuyafujisaki.extension.readAndPrint
-import com.tatsuyafujisaki.json.MySerializable
-import com.tatsuyafujisaki.json.MySerializable2
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlin.io.path.Path

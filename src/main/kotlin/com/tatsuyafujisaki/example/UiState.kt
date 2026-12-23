@@ -1,4 +1,4 @@
-package com.tatsuyafujisaki.uistate
+package com.tatsuyafujisaki.example
 
 /**
  * See:

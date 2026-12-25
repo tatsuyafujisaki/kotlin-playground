@@ -1,3 +1,29 @@
+# Contents
+
+* [Official style guides](#official-style-guides)
+* [Iterable](#iterable)
+* [Array](#array)
+* [List](#list)
+* [Set](#set)
+* [Map](#map)
+* [String](#string)
+* [Char](#char)
+* [Number](#number)
+* [Date and time](#date-and-time)
+* [Enum](#enum)
+* [Function and constructor references](#function-and-constructor-references)
+* [How do I know when to use a sealed class or interface?](#how-do-i-know-when-to-use-a-sealed-class-or-interface)
+* [Reified type parameters](#reified-type-parameters)
+* [Delegate](#delegate)
+* [Regex](#regex)
+* [How to print the name of the current function](#how-to-print-the-name-of-the-current-function)
+* [How to print when a property is accessed](#how-to-print-when-a-property-is-accessed)
+* [How to get the name of the current thread](#how-to-get-the-name-of-the-current-thread)
+* [Syntactic sugar for throwing exceptions](#syntactic-sugar-for-throwing-exceptions)
+* [`fold` versus `reduce`](#fold-versus-reduce)
+* [KDoc](#kdoc)
+* [More notes](#more-notes)
+
 # Official style guides
 
 * https://developer.android.com/kotlin/style-guide
@@ -275,7 +301,8 @@ val zs: Map<Int, String> = xs.zip(ys).toMap() // {1=a, 2=b, 3=c}
 ## How to convert a List to a Pair
 
 ```kotlin
-val pair: Pair<String, String> = listOf("a", "b", "c").zipWithNext().first() // (a, b)
+val (first, second) = listOf("a", "b", "c")
+val pair: Pair<String, String> = first to second // (a, b)
 ```
 
 ## How to shallow-copy a MutableList
@@ -508,67 +535,11 @@ val lastDay: LocalDate = yearMonth.atEndOfMonth()
 
 # Enum
 
-```kotlin
-enum class MyColor(val value: Int) {
-    BLACK(0x000000), WHITE(0xffffff), UNKNOWN(Int.MIN_VALUE);
+* Lookup helpers by ordinal, name, or custom value: [MyColor.kt](src/main/kotlin/com/tatsuyafujisaki/enum/MyColor.kt)
+* Abstract properties and functions per enum constant: [Animal.kt](src/main/kotlin/com/tatsuyafujisaki/enum/Animal.kt)
+* Reusing enum values across enum classes: [Fruit.kt](src/main/kotlin/com/tatsuyafujisaki/enum/Fruit.kt), [ExtendedFruit.kt](src/main/kotlin/com/tatsuyafujisaki/enum/ExtendedFruit.kt)
 
-    companion object {
-        // Verbose for illustrative purposes
-        fun fromOrdinal(ordinal: Int): MyColor = entries[ordinal]
-        fun fromOrdinalOrNull(ordinal: Int): MyColor? = entries.getOrNull(ordinal)
-        fun fromOrdinalOrDefault(ordinal: Int): MyColor = entries.getOrElse(ordinal) { UNKNOWN }
-        fun fromName(name: String): MyColor = valueOf(name)
-        fun fromNameIgnoreCase(name: String): MyColor = entries.first { it.name.equals(name, ignoreCase = true) }
-        fun fromNameOrNull(name: String): MyColor? = entries.find { it.name == name }
-        fun fromNameIgnoreCaseOrNull(name: String): MyColor? = entries.find { it.name.equals(name, ignoreCase = true) }
-        fun fromValue(value: Int): MyColor = entries.first { it.value == value }
-        fun fromValueOrNull(value: Int): MyColor? = entries.find { it.value == value }
-    }
-}
-```
-
-## Enum with properties and functions
-
-```kotlin
-enum class Animal(val emoji: String) {
-    CAT(emoji = "🐈") {
-        override val face = "🐱"
-        override fun cry() {
-            println("Meow!")
-        }
-    },
-    DOG(emoji = "🐕") {
-        override val face = "🐶"
-        override fun cry() {
-            println("Bark!")
-        }
-    };
-
-    abstract val face: String
-    abstract fun cry()
-}
-
-println(Animal.CAT.emoji) // 🐈
-println(Animal.CAT.face) // 🐱
-Animal.CAT.cry() // Meow!
-```
-
-## How to extend an enum class
-
-```kotlin
-enum class Fruit(val emoji: String) {
-    APPLE("🍎"),
-    ORANGE("🍊")
-}
-
-enum class ExtendedFruit(val emoji: String) {
-    APPLE(Fruit.APPLE.emoji),
-    ORANGE(Fruit.ORANGE.emoji),
-    BANANA("🍌")
-}
-```
-
-# Function references / Constructor references
+# Function and constructor references
 
 ```kotlin
 fun main() {
@@ -624,19 +595,13 @@ data class Apple(val foo: String, override val emoji: String = "🍎") : Fruit
 data class Orange(val bar: String, override val emoji: String = "🍊") : Fruit
 ```
 
-Note that sealed interfaces also support generics (unlike what some older guides claimed):
+Note that sealed interfaces also support generics (unlike what some older guides claimed); see [UiState.kt](src/main/kotlin/com/tatsuyafujisaki/example/UiState.kt).
 
-```kotlin
-sealed interface UiState<out T> {
-    data object Loading : UiState<Nothing>
-    data class Success<T>(val data: T) : UiState<T>
-    data class Failure(val throwable: Throwable) : UiState<Nothing>
-}
-```
+See also [MySealedClass.kt](src/main/kotlin/com/tatsuyafujisaki/example/MySealedClass.kt) and [MySealedInterface.kt](src/main/kotlin/com/tatsuyafujisaki/example/MySealedInterface.kt).
 
-# `<reified T>` (Reified type parameters)
+# Reified type parameters
 
-enables you to use `is` and `as` on `T`.
+`<reified T>` enables you to use `is` and `as` on `T`.
 
 ```kotlin
 inline fun <reified T> f(a: Any) {
@@ -697,33 +662,16 @@ println(evenNumber) // 2
 
 > For pattern syntax reference see [Pattern](https://developer.android.com/reference/java/util/regex/Pattern).
 
-https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/-regex/
+* https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/-regex/
+* [RegexExample.kt](src/main/kotlin/com/tatsuyafujisaki/example/RegexExample.kt)
 
 # How to print the name of the current function
 
-```kotlin
-private val stackWalker = StackWalker.getInstance()
-
-fun sample() {
-    println(stackWalker.walk { it.findFirst().orElseThrow().methodName }) // sample
-}
-```
+Use `StackWalker` as shown in [MiscUtil.java](src/main/java/com/tatsuyafujisaki/util/MiscUtil.java) (`MiscUtil.currentMethodName()`).
 
 # How to print when a property is accessed
 
-```kotlin
-private val stackWalker = StackWalker.getInstance()
-
-var x = ""
-    get() {
-        println("${stackWalker.walk { it.findFirst().orElseThrow().methodName }}: $field")
-        return field
-    }
-    set(value) {
-        println("${stackWalker.walk { it.findFirst().orElseThrow().methodName }}: $value")
-        field = value
-    }
-```
+See [PrintWhenPropertyIsAccessedExample.kt](src/main/kotlin/com/tatsuyafujisaki/example/PrintWhenPropertyIsAccessedExample.kt).
 
 # How to get the name of the current thread
 
@@ -770,14 +718,8 @@ Use standard Markdown links in the KDoc body and reserve `@see` for Kotlin decla
  */
 ```
 
-# Best practices
+# More notes
 
-[best-practices.md](md/best-practices.md)
-
-# Coroutines and Flow
-
-[coroutines-flow.md](md/coroutines-flow.md)
-
-# Scope functions
-
-[scope-functions.md](md/scope-functions.md)
+* [Best practices](md/best-practices.md)
+* [Coroutines and Flow](md/coroutines-flow.md)
+* [Scope functions](md/scope-functions.md)

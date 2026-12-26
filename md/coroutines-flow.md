@@ -119,5 +119,3 @@ https://developer.android.com/kotlin/flow/stateflow-and-sharedflow#sharedflow
 | --- | --- |
 | is like an automatic faucet. It emits values only when a new consumer starts collecting. | is like a normal faucet. It emits values even when no consumer is collecting.<br>is like a hot spring. It gushes out whether or not any user exists. |
 | e.g. (regular) flow | e.g. Channel, SharedFlow, StateFlow |
-
-The analogy for a hot stream is a hot spring. It gushes out whether a user exists.

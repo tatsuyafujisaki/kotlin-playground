@@ -20,4 +20,8 @@ object CountingSort {
             }
         }
     }
+
+    fun sorted(xs: IntArray): IntArray = xs.copyOf().also(::sort)
+
+    fun sorted(xs: IntArray, max: Int): IntArray = xs.copyOf().also { sort(it, max) }
 }

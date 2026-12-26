@@ -12,4 +12,6 @@ object SelectionSort {
             if (i != indexOfMin) xs.swap(i, indexOfMin)
         }
     }
+
+    fun sorted(xs: IntArray): IntArray = xs.copyOf().also(::sort)
 }

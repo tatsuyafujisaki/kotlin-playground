@@ -16,4 +16,6 @@ object BubbleSort {
             n = lastSwappedIndex
         }
     }
+
+    fun sorted(xs: IntArray): IntArray = xs.copyOf().also(::sort)
 }

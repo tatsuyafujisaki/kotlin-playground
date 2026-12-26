@@ -12,4 +12,6 @@ object InsertionSort {
             xs[j + 1] = x
         }
     }
+
+    fun sorted(xs: IntArray): IntArray = xs.copyOf().also(::sort)
 }

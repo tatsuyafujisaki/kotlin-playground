@@ -11,6 +11,8 @@ object RadixSort {
         }
     }
 
+    fun sorted(xs: IntArray): IntArray = xs.copyOf().also(::sort)
+
     private fun countingSort(xs: IntArray, place: Long) {
         val sorted = IntArray(xs.size)
         val appearances = IntArray(10)

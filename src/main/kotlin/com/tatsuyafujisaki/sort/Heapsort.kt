@@ -16,6 +16,8 @@ object Heapsort {
         }
     }
 
+    fun sorted(xs: IntArray): IntArray = xs.copyOf().also(::sort)
+
     /** Creates a binary max heap. */
     private fun heapify(xs: IntArray, nodeCount: Int, currentNodeIndex: Int) {
         var indexOfMax = currentNodeIndex

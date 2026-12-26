@@ -7,14 +7,7 @@ object Quicksort {
         sort(xs, 0, xs.lastIndex)
     }
 
-    /** Returns a new sorted array, leaving [xs] untouched. Simpler but allocates at every level of recursion. */
-    fun sorted(xs: IntArray): IntArray {
-        if (xs.size < 2) return xs.copyOf()
-        val pivot = xs[xs.size / 2]
-        return sorted(xs.filter { it < pivot }.toIntArray()) +
-            xs.filter { it == pivot } +
-            sorted(xs.filter { it > pivot }.toIntArray())
-    }
+    fun sorted(xs: IntArray): IntArray = xs.copyOf().also(::sort)
 
     private fun sort(xs: IntArray, low: Int, high: Int) {
         if (low < high) {

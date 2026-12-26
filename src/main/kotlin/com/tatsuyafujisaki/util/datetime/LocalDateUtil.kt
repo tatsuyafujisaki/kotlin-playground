@@ -16,7 +16,7 @@ object LocalDateUtil {
         LocalDate.ofInstant(instant.toJavaInstant(), zoneId)
 
     /** @param date date in yyyy-MM-dd format. */
-    fun createOrNull(date: String) = runCatching { LocalDate.parse(date) }.getOrNull()
+    fun parseOrNull(date: String) = runCatching { LocalDate.parse(date) }.getOrNull()
     fun isLessThanDaysOld(
         pastDate: LocalDate,
         days: Long,

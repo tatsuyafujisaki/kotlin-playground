@@ -1,6 +1,7 @@
 package com.tatsuyafujisaki.example.completable;
 
 import com.tatsuyafujisaki.util.MiscUtil;
+import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ThreadLocalRandom;
@@ -13,22 +14,22 @@ public class CompletableFutureExample {
         example2();
     }
 
-    private static void example1() {
+    private void example1() {
         var methodName = MiscUtil.currentMethodName();
 
         try {
-            var data = wrapCallbackApi(CompletableFutureExample::callbackBasedApi).join();
+            var data = wrapCallbackApi(this::callbackBasedApi).join();
             IO.println(methodName + " succeeded: " + data);
         } catch (CompletionException e) {
-            var cause = e.getCause() != null ? e.getCause() : e;
+            var cause = Objects.requireNonNullElse(e.getCause(), e);
             System.err.println(methodName + " failed: " + cause.getMessage());
         }
     }
 
-    private static void example2() {
+    private void example2() {
         var methodName = MiscUtil.currentMethodName();
 
-        wrapCallbackApi(CompletableFutureExample::callbackBasedApi)
+        wrapCallbackApi(this::callbackBasedApi)
                 .whenComplete((data, throwable) -> {
                             if (throwable == null) {
                                 IO.println(methodName + " succeeded: " + data);
@@ -39,13 +40,13 @@ public class CompletableFutureExample {
                 );
     }
 
-    private static <T> CompletableFuture<T> wrapCallbackApi(CallbackBasedApi<T> operation) {
+    private <T> CompletableFuture<T> wrapCallbackApi(CallbackBasedApi<T> operation) {
         var future = new CompletableFuture<T>();
         operation.execute(future::complete, future::completeExceptionally);
         return future;
     }
 
-    private static void callbackBasedApi(Consumer<String> onSuccess, Consumer<Exception> onError) {
+    private void callbackBasedApi(Consumer<String> onSuccess, Consumer<Exception> onError) {
         try {
             mayThrowException();
             onSuccess.accept("🍎");
@@ -54,7 +55,7 @@ public class CompletableFutureExample {
         }
     }
 
-    private static void mayThrowException() {
+    private void mayThrowException() {
         if (ThreadLocalRandom.current().nextBoolean()) {
             throw new RuntimeException("💀");
         }

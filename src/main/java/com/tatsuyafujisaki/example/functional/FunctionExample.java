@@ -25,7 +25,7 @@ public class FunctionExample {
         IO.println("--");
     }
 
-    private static void biFunctionExample() {
+    private void biFunctionExample() {
         IO.println(MiscUtil.currentMethodName());
         BiFunction<String, String, String> function = (s1, s2) -> s1 + s2;
         IO.println(
@@ -35,13 +35,13 @@ public class FunctionExample {
         );
     }
 
-    private static void doubleFunctionExample() {
+    private void doubleFunctionExample() {
         IO.println(MiscUtil.currentMethodName());
         DoubleFunction<String> function = x -> x + "🍎";
         IO.println(function.apply(1.2));
     }
 
-    private static void functionExample() {
+    private void functionExample() {
         IO.println(MiscUtil.currentMethodName());
         Function<String, String> function = s -> s + "🍏";
         IO.println(
@@ -52,13 +52,13 @@ public class FunctionExample {
         );
     }
 
-    private static void intFunctionExample() {
+    private void intFunctionExample() {
         IO.println(MiscUtil.currentMethodName());
         IntFunction<String> function = n -> n + "🍎";
         IO.println(function.apply(1));
     }
 
-    private static String formatKeyValue(String key, Object value) {
+    private String formatKeyValue(String key, Object value) {
         return "(" + key + ": " + value + ")";
     }
 }

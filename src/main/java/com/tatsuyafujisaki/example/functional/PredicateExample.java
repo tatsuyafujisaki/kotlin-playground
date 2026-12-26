@@ -25,7 +25,7 @@ public class PredicateExample {
         IO.println("--");
     }
 
-    private static void biPredicateExample() {
+    private void biPredicateExample() {
         IO.println(MiscUtil.currentMethodName());
         BiPredicate<String, String> isAppleAndOrange = (s1, s2) -> s1.equals("🍎") && s2.equals("🍊");
         BiPredicate<String, String> hasSameLength = (s1, s2) -> s1.length() == s2.length();
@@ -33,7 +33,7 @@ public class PredicateExample {
         IO.println(isAppleAndOrange.and(hasSameLength).or(isBothEmpty).negate().test("🍎", "🍊"));
     }
 
-    private static void doublePredicateExample() {
+    private void doublePredicateExample() {
         IO.println(MiscUtil.currentMethodName());
         DoublePredicate isNonNegative = x -> x >= 0.0;
         DoublePredicate isAtMostTen = x -> x <= 10.0;
@@ -41,7 +41,7 @@ public class PredicateExample {
         IO.println(isNonNegative.and(isAtMostTen).or(isNaN).negate().test(1.2));
     }
 
-    private static void intPredicateExample() {
+    private void intPredicateExample() {
         IO.println(MiscUtil.currentMethodName());
         IntPredicate isPositive = n -> n > 0;
         IntPredicate isOdd = n -> n % 2 != 0;
@@ -49,7 +49,7 @@ public class PredicateExample {
         IO.println(isPositive.and(isOdd).or(isZero).negate().test(1));
     }
 
-    private static void predicateExample() {
+    private void predicateExample() {
         IO.println(MiscUtil.currentMethodName());
         Predicate<String> isNotEmpty = Predicate.not(String::isEmpty);
         Predicate<String> isApple = "🍎"::equals;

@@ -25,25 +25,25 @@ public class SupplierExample {
         IO.println("--");
     }
 
-    private static void booleanSupplierExample() {
+    private void booleanSupplierExample() {
         IO.println(MiscUtil.currentMethodName());
         BooleanSupplier supplier = () -> true;
         IO.println(supplier.getAsBoolean());
     }
 
-    private static void doubleSupplierExample() {
+    private void doubleSupplierExample() {
         IO.println(MiscUtil.currentMethodName());
         DoubleSupplier supplier = () -> 1.2;
         IO.println(supplier.getAsDouble());
     }
 
-    private static void intSupplierExample() {
+    private void intSupplierExample() {
         IO.println(MiscUtil.currentMethodName());
         IntSupplier supplier = () -> 1;
         IO.println(supplier.getAsInt());
     }
 
-    private static void supplierExample() {
+    private void supplierExample() {
         IO.println(MiscUtil.currentMethodName());
         Supplier<String> supplier = () -> "🍎";
         IO.println(supplier.get());

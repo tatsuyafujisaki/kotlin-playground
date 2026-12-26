@@ -1,7 +1,5 @@
 package com.tatsuyafujisaki.extension
 
-import com.tatsuyafujisaki.util.Array2dUtil
-
 fun IntArray.swap(i: Int, j: Int) {
     val temp = this[i]
     this[i] = this[j]
@@ -43,7 +41,7 @@ fun Array<DoubleArray>.transpose(): Array<DoubleArray> =
     Array(columnCount()) { row -> DoubleArray(rowCount()) { column -> this[column][row] } }
 
 fun Array<DoubleArray>.subMatrix(rowToExclude: Int, columnToExclude: Int): Array<DoubleArray> {
-    val subMatrix = Array2dUtil.create2dDoubleArray(rowCount() - 1, columnCount() - 1)
+    val subMatrix = Array(rowCount() - 1) { DoubleArray(columnCount() - 1) }
     var subMatrixRow = 0
     for (matrixRow in indices) {
         if (matrixRow == rowToExclude) continue
@@ -63,7 +61,7 @@ fun Array<DoubleArray>.multiply(x: Double): Array<DoubleArray> =
 
 fun Array<DoubleArray>.multiply(matrix: Array<DoubleArray>): Array<DoubleArray> {
     require(columnCount() == matrix.rowCount())
-    val result = Array2dUtil.create2dDoubleArray(size, matrix.columnCount())
+    val result = Array(rowCount()) { DoubleArray(matrix.columnCount()) }
     for (i in indices) {
         for (j in matrix.first().indices) {
             for (k in first().indices) {

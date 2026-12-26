@@ -1,6 +1,7 @@
 package com.tatsuyafujisaki.coroutine
 
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.coroutineScope
@@ -9,10 +10,10 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
 
-inline fun CoroutineScope.safeLaunch(
-    crossinline tryBlock: suspend CoroutineScope.() -> Unit,
-    crossinline catchBlock: suspend CoroutineScope.(Throwable) -> Unit = {},
-) = launch {
+fun CoroutineScope.safeLaunch(
+    tryBlock: suspend CoroutineScope.() -> Unit,
+    catchBlock: suspend CoroutineScope.(Throwable) -> Unit = {},
+): Job = launch {
     try {
         tryBlock()
     } catch (t: Throwable) {

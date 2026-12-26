@@ -63,11 +63,11 @@ object TreeUtil {
         // Early return if the graph has only one vertex because the rest of findRootOfMinHeightTree() mistakenly returns an empty set in the scenario.
         if (graph.size == 1) return setOf(0)
         var remainingVertices = graph.size
-        val degrees = graph.map { it.size }.toMutableList()
+        val degrees = IntArray(graph.size) { graph[it].size }
         val leaves = ArrayDeque(graph.indices.filter { graph[it].size == 1 })
         while (remainingVertices > 2) {
             val leafCount = leaves.size
-            remainingVertices -= leaves.size
+            remainingVertices -= leafCount
             repeat(leafCount) {
                 val leaf = leaves.removeFirst()
                 for (semiLeaf in graph[leaf]) {

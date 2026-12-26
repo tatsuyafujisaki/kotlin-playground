@@ -55,4 +55,5 @@ private fun main() {
     showExample3()
     showExample4()
     showExample5()
+    showExample6()
 }

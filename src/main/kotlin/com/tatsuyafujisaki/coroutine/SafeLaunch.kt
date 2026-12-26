@@ -91,4 +91,5 @@ private suspend fun doExample2() = coroutineScope {
 
 private suspend fun main() = coroutineScope {
     doExample1()
+    doExample2()
 }

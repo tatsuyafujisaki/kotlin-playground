@@ -73,19 +73,27 @@ fun Long.pow(n: Long): Long {
 
 fun Int.divMod(divisor: Int): Pair<Int, Int> = this / divisor to this % divisor
 
+private const val MAX_FACTORIAL_INPUT = 20
+
 /**
  * Computes the factorial iteratively.
  *
- * @receiver must be greater than or equal to 0.
+ * @receiver must be in `0..20` to fit in a [Long].
  */
-fun Int.factorial(): Int = if (this <= 1) 1 else (2..this).reduce(Int::times)
+fun Int.factorial(): Long {
+    require(this in 0..MAX_FACTORIAL_INPUT) { "Value must be in 0..$MAX_FACTORIAL_INPUT: $this" }
+    return (2L..this).fold(1L, Long::times)
+}
 
 /**
  * Computes the factorial using tail recursion.
  *
- * @receiver must be greater than or equal to 0.
+ * @receiver must be in `0..20` to fit in a [Long].
  */
-tailrec fun Int.factorialRecursive(acc: Int = 1): Int = if (this <= 1) acc else (this - 1).factorialRecursive(acc * this)
+tailrec fun Int.factorialRecursive(acc: Long = 1L): Long {
+    require(this in 0..MAX_FACTORIAL_INPUT) { "Value must be in 0..$MAX_FACTORIAL_INPUT: $this" }
+    return if (this <= 1) acc else (this - 1).factorialRecursive(acc * this)
+}
 
 fun Double.toBigInteger(): BigInteger = toBigDecimal().toBigInteger()
 

@@ -1,12 +1,10 @@
 package com.tatsuyafujisaki.sort
 
-object MergeSort {
-    fun sort(xs: IntArray) {
+object MergeSort : IntArraySorter {
+    override fun sort(xs: IntArray) {
         if (xs.size < 2) return
         sort(xs, IntArray(xs.size), 0, xs.size)
     }
-
-    fun sorted(xs: IntArray): IntArray = xs.copyOf().also(::sort)
 
     private fun sort(xs: IntArray, buffer: IntArray, start: Int, end: Int) {
         if (end - start < 2) return

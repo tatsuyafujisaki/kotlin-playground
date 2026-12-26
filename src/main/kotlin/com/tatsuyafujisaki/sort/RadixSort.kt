@@ -1,7 +1,7 @@
 package com.tatsuyafujisaki.sort
 
-object RadixSort {
-    fun sort(xs: IntArray) {
+object RadixSort : IntArraySorter {
+    override fun sort(xs: IntArray) {
         require(xs.all { it >= 0 })
         if (xs.size < 2) return
         var place = 1L
@@ -10,8 +10,6 @@ object RadixSort {
             place *= 10
         }
     }
-
-    fun sorted(xs: IntArray): IntArray = xs.copyOf().also(::sort)
 
     private fun countingSort(xs: IntArray, place: Long) {
         val sorted = IntArray(xs.size)

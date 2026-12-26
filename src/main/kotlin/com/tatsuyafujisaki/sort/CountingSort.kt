@@ -1,7 +1,7 @@
 package com.tatsuyafujisaki.sort
 
-object CountingSort {
-    fun sort(xs: IntArray) {
+object CountingSort : IntArraySorter {
+    override fun sort(xs: IntArray) {
         require(xs.all { it >= 0 }) { "Elements must be non-negative." }
         if (xs.size < 2) return
         sort(xs, xs.max())
@@ -20,8 +20,6 @@ object CountingSort {
             }
         }
     }
-
-    fun sorted(xs: IntArray): IntArray = xs.copyOf().also(::sort)
 
     fun sorted(xs: IntArray, max: Int): IntArray = xs.copyOf().also { sort(it, max) }
 }

@@ -2,12 +2,10 @@ package com.tatsuyafujisaki.sort
 
 import com.tatsuyafujisaki.extension.swap
 
-object Quicksort {
-    fun sort(xs: IntArray) {
+object Quicksort : IntArraySorter {
+    override fun sort(xs: IntArray) {
         sort(xs, 0, xs.lastIndex)
     }
-
-    fun sorted(xs: IntArray): IntArray = xs.copyOf().also(::sort)
 
     private fun sort(xs: IntArray, low: Int, high: Int) {
         if (low < high) {

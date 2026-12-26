@@ -2,8 +2,8 @@ package com.tatsuyafujisaki.sort
 
 import com.tatsuyafujisaki.extension.swap
 
-object BubbleSort {
-    fun sort(xs: IntArray) {
+object BubbleSort : IntArraySorter {
+    override fun sort(xs: IntArray) {
         var n = xs.size
         while (n > 1) {
             var lastSwappedIndex = 0
@@ -16,6 +16,4 @@ object BubbleSort {
             n = lastSwappedIndex
         }
     }
-
-    fun sorted(xs: IntArray): IntArray = xs.copyOf().also(::sort)
 }

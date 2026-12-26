@@ -51,9 +51,9 @@ public class PredicateExample {
 
     private static void predicateExample() {
         IO.println(MiscUtil.currentMethodName());
-        Predicate<String> isNotEmpty = s -> !s.isEmpty();
-        Predicate<String> isApple = s -> s.equals("🍎");
-        Predicate<String> isOrange = s -> s.equals("🍊");
+        Predicate<String> isNotEmpty = Predicate.not(String::isEmpty);
+        Predicate<String> isApple = "🍎"::equals;
+        Predicate<String> isOrange = "🍊"::equals;
         IO.println(isNotEmpty.and(isApple).or(isOrange).negate().test("🍎"));
     }
 }

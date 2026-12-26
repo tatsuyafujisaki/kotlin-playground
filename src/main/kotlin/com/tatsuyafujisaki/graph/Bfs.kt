@@ -1,6 +1,6 @@
 package com.tatsuyafujisaki.graph
 
-fun bfs(vertices: List<Set<Int>>, startVertex: Int): IntArray {
+fun bfs(vertices: List<Iterable<Int>>, startVertex: Int): IntArray {
     val unknown = -1
     val distancesFromStartVertex = IntArray(vertices.size) { unknown }.also {
         it[startVertex] = 0

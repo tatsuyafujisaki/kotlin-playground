@@ -17,20 +17,6 @@ fun <T> List<T>.createPairs(): Sequence<Pair<T, T>> = sequence {
     }
 }
 
-/** @receiver must not be empty. */
-fun List<Int>.minMax(): Pair<Int, Int> {
-    var min = this[0]
-    var max = this[0]
-    for (i in 1..<size) {
-        if (this[i] < min) {
-            min = this[i]
-        } else if (this[i] > max) {
-            max = this[i]
-        }
-    }
-    return min to max
-}
-
 /** @return the number of occurrences of [element] in a sorted list. */
 fun <T : Comparable<T>> List<T>.countInSorted(element: T): Int {
     var i = binarySearch(element)

@@ -11,7 +11,7 @@ object TreeUtil {
         val isLeaf get() = children.isEmpty()
     }
 
-    fun convertGraphToTree(graph: List<Collection<Int>>, data: List<Int>, root: Int): List<Vertex> {
+    fun convertGraphToTree(graph: List<Iterable<Int>>, data: List<Int>, root: Int): List<Vertex> {
         val vertices = arrayOfNulls<Vertex>(graph.size)
 
         fun visitVertex(id: Int, parent: Int, depth: Int) {

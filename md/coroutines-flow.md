@@ -81,7 +81,10 @@ https://developer.android.com/codelabs/basic-android-kotlin-compose-update-data-
 
 https://youtu.be/fSB6_KE95bU?t=1001
 
-# `repeatOnLifecycle()` is preferred over `asLiveData()` or `flowWithLifecycle()`
+# Lifecycle-aware `Flow` collection on Android
+
+- In Jetpack Compose, prefer `collectAsStateWithLifecycle()`.
+- In Android Views (Activities and Fragments), prefer `repeatOnLifecycle()` over `flowWithLifecycle()` or `asLiveData()`.
 
 https://youtu.be/fSB6_KE95bU?t=610
 
@@ -98,13 +101,13 @@ https://youtu.be/fSB6_KE95bU?t=610
 | `delay(1.seconds)` in `launch` | 0s | 1s | Requires `advanceTimeBy` / `advanceUntilIdle` (or `runTest` completion) to advance virtual time. |
 | `delay(1.seconds)` on a dispatcher without `TestCoroutineScheduler` (for example, `withContext(Dispatchers.Default)`) | 1s | 0s | Runs in real time; `TestCoroutineScheduler` is not used. |
 
-# Difference among PublishSubject, BehaviorSubject, MutableSharedFlow, and MutableStateFlow
+# Difference between `MutableSharedFlow` and `MutableStateFlow`
 
-| &nbsp; | PublishSubject<br>.create | BehaviorSubject<br>.create | BehaviorSubject<br>.createDefault | MutableSharedFlow | MutableSharedFlow<br>(replay=1) | MutableStateFlow |
-| --- | --- | --- | --- | --- | --- | --- |
-| Requires an initial value | FALSE | FALSE | TRUE | FALSE | FALSE | TRUE |
-| Can collect the latest value when a collector starts | FALSE | TRUE | TRUE | FALSE | TRUE | TRUE |
-| Can emit the same value as the previous one | TRUE | TRUE | TRUE | TRUE | TRUE | FALSE |
+| &nbsp; | `MutableSharedFlow()` | `MutableSharedFlow(replay = 1)` | `MutableStateFlow` |
+| --- | --- | --- | --- |
+| Requires an initial value | FALSE | FALSE | TRUE |
+| Can collect the latest value when a collector starts | FALSE | TRUE | TRUE |
+| Can emit the same value as the previous one | TRUE | TRUE | FALSE |
 
 > A SharedFlow is a highly-configurable generalization of StateFlow.
 
@@ -115,6 +118,6 @@ https://developer.android.com/kotlin/flow/stateflow-and-sharedflow#sharedflow
 | Cold stream | Hot stream |
 | --- | --- |
 | is like an automatic faucet. It emits values only when a new consumer starts collecting. | is like a normal faucet. It emits values even when no consumer is collecting.<br>is like a hot spring. It gushes out whether or not any user exists. |
-| e.g. (regular) flow | e.g. Channel, StateFlow, LiveData |
+| e.g. (regular) flow | e.g. Channel, SharedFlow, StateFlow |
 
 The analogy for a hot stream is a hot spring. It gushes out whether a user exists.

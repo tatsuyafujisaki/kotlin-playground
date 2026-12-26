@@ -9,7 +9,7 @@ object Quicksort {
 
     /** Returns a new sorted array, leaving [xs] untouched. Simpler but allocates at every level of recursion. */
     fun sorted(xs: IntArray): IntArray {
-        if (xs.isEmpty()) return xs
+        if (xs.size < 2) return xs.copyOf()
         val pivot = xs[xs.size / 2]
         return sorted(xs.filter { it < pivot }.toIntArray()) +
             xs.filter { it == pivot } +

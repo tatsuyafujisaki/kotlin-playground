@@ -21,7 +21,7 @@ fun Int.isPerfectSquare(): Boolean = sqrtInt(this).let {
 fun Int.isPrime(): Boolean = when {
     this == 2 -> true
     this < 2 || this % 2 == 0 -> false
-    else -> (3..sqrt(toDouble()).toInt() step 2).none { this % it == 0 }
+    else -> (3..sqrtInt(this) step 2).none { this % it == 0 }
 }
 
 private fun sqrtInt(x: Int): Int = sqrt(x.toDouble()).toInt()

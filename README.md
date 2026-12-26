@@ -1,4 +1,6 @@
-# Contents
+# Kotlin playground
+
+## Contents
 
 * [Official style guides](#official-style-guides)
 * [Iterable](#iterable)
@@ -24,14 +26,14 @@
 * [KDoc](#kdoc)
 * [More notes](#more-notes)
 
-# Official style guides
+## Official style guides
 
 * https://developer.android.com/kotlin/style-guide
 * https://kotlinlang.org/docs/coding-conventions.html
 
-# Iterable
+## Iterable
 
-## How to iterate through an Iterable with index
+### How to iterate through an Iterable with index
 
 ```kotlin
 val xs: List<Char> = listOf('a', 'b', 'c')
@@ -44,13 +46,13 @@ xs.forEachIndexed { i, x -> println("$i $x") }
 xs.mapIndexed { i, x -> "$i $x" }.forEach(::println)
 ```
 
-## How to filter an Iterable by index
+### How to filter an Iterable by index
 
 ```kotlin
 val xs: List<Char> = listOf('a', 'b', 'c').filterIndexed { i, _ -> i != 1 } // [a, c]
 ```
 
-## How to iterate two iterables in parallel
+### How to iterate two iterables in parallel
 
 ```kotlin
 // > The returned list has length of the shortest collection.
@@ -68,23 +70,23 @@ fun main() {
 }
 ```
 
-## How to get all elements except the first
+### How to get all elements except the first
 
 ```kotlin
 val xs: List<Char> = listOf('a', 'b', 'c')
 val tail: List<Char> = xs.drop(1) // [b, c]
 ```
 
-# Array
+## Array
 
-## Type mapping between Kotlin and Java
+### Type mapping between Kotlin and Java
 
 | Kotlin | Java |
 | --- | --- |
 | IntArray | int[] |
 | Array\<Int> | Integer[] |
 
-## How to create an IntArray
+### How to create an IntArray
 
 ```kotlin
 val xs: IntArray = intArrayOf(1, 2, 3) // [1, 2, 3]
@@ -92,7 +94,7 @@ val ys: IntArray = IntArray(3) // [0, 0, 0]
 val zs: IntArray = IntArray(3) { it * 2 } // [0, 2, 4]
 ```
 
-## How to create an Array\<T>
+### How to create an Array\<T>
 
 ```kotlin
 val xs: Array<Int> = arrayOf(1, 2, 3) // [1, 2, 3]
@@ -102,51 +104,51 @@ val ys: Array<Int> = Array(3) { it } // [0, 1, 2]
 val zs: Array<String> = Array(3) { "item$it" } // ["item0", "item1", "item2"]
 ```
 
-## How to convert an IntArray to an Array\<Int>
+### How to convert an IntArray to an Array\<Int>
 
 ```kotlin
 val xs: IntArray = intArrayOf(1, 2, 3)
 val ys: Array<Int> = xs.toTypedArray()
 ```
 
-## How to convert an Array\<Int> to an IntArray
+### How to convert an Array\<Int> to an IntArray
 
 ```kotlin
 val xs: Array<Int> = arrayOf(1, 2, 3)
 val ys: IntArray = xs.toIntArray()
 ```
 
-## How to iterate through an IntArray in reverse order
+### How to iterate through an IntArray in reverse order
 
 ```kotlin
 val xs: IntArray = intArrayOf(1, 2, 3)
 for (i in xs.lastIndex downTo 0) println(xs[i]) // 3 2 1
 ```
 
-## How to iterate through an Array\<T> in reverse order
+### How to iterate through an Array\<T> in reverse order
 
 ```kotlin
 val xs: Array<String> = arrayOf("a", "b", "c")
 for (i in xs.lastIndex downTo 0) println(xs[i]) // c b a
 ```
 
-## How to copy an IntArray
+### How to copy an IntArray
 
 ```kotlin
 val xs: IntArray = intArrayOf(1, 2, 3)
 val ys: IntArray = xs.copyOf()
 ```
 
-## How to shallow-copy an Array\<T>
+### How to shallow-copy an Array\<T>
 
 ```kotlin
 val xs: Array<String> = arrayOf("a", "b", "c")
 val ys: Array<String> = xs.copyOf()
 ```
 
-# List
+## List
 
-## How to create a List
+### How to create a List
 
 ```kotlin
 val a: List<Int> = emptyList() // equivalent of listOf(). [].
@@ -156,21 +158,21 @@ val d: List<Int> = List(3) { it } // The lambda is not optional. [0, 1, 2]
 val e: List<String> = List(3) { "item$it" } // ["item0", "item1", "item2"]
 ```
 
-## How to get the size of a List
+### How to get the size of a List
 
 ```kotlin
 val xs: List<Int> = listOf(1, 2, 3)
 val size: Int = xs.size // 3. simpler than xs.count().
 ```
 
-## How to iterate through a List in reverse order
+### How to iterate through a List in reverse order
 
 ```kotlin
 val xs: List<String> = listOf("a", "b", "c")
 for (x in xs.asReversed()) println(x) // c b a
 ```
 
-## How to add/remove an element to/from a List
+### How to add/remove an element to/from a List
 
 ```kotlin
 val xs: List<Int> = listOf(1, 2, 3)
@@ -178,7 +180,7 @@ val result1: List<Int> = xs.plus(4) // [1, 2, 3, 4]
 val result2: List<Int> = xs.minus(2) // [1, 3]
 ```
 
-## How to use `onEach` and `forEach`
+### How to use `onEach` and `forEach`
 
 ```kotlin
 listOf('a', 'b', 'c')
@@ -187,7 +189,7 @@ listOf('a', 'b', 'c')
     .forEach { println(it) } // A B C
 ```
 
-## How to filter a List
+### How to filter a List
 
 ```kotlin
 val xs: List<Int> = listOf(1, 2, 3)
@@ -198,7 +200,7 @@ val result3: List<Int> = ys.filterNotNull() // [1, 2]
 val result4: List<Int> = ys.filterNotNull().filter { it == 2 } // [2]
 ```
 
-## ifEmpty() / takeIf() / takeUnless()
+### ifEmpty() / takeIf() / takeUnless()
 
 ```kotlin
 val x: List<Int> = emptyList<Int>().ifEmpty { listOf(42) } // [42]
@@ -206,7 +208,7 @@ val y: List<Int>? = listOf(1, 2, 3).takeIf { 0 in it } // null
 val z: List<Int>? = listOf(1, 2, 3).takeUnless { 1 in it } // null
 ```
 
-## How to work with two List(s)
+### How to work with two lists
 
 ```kotlin
 val xs: List<Int> = listOf(1, 2, 3)
@@ -217,7 +219,7 @@ val result3: Set<Int> = xs intersect ys // [2, 3]
 val result4: Set<Int> = xs subtract ys // [1]
 ```
 
-## How to sort a List
+### How to sort a List
 
 ```kotlin
 data class Sample(val name: String)
@@ -233,21 +235,21 @@ val zs: List<Sample> = listOf(
 ).sortedBy { it.name } // [Sample(name=a), Sample(name=b), Sample(name=c)]
 ```
 
-## How to count the appearance of elements
+### How to count the appearance of elements
 
 ```kotlin
 val occurrences: Map<String, Int> =
     listOf("b", "c", "b", "c", "a", "c").groupingBy { it }.eachCount() // {a=1, b=2, c=3}
 ```
 
-## How to convert a List? to a List
+### How to convert a List? to a List
 
 ```kotlin
 val xs: List<Int>? = null
 val ys: List<Int> = xs.orEmpty()
 ```
 
-## How to convert a List to a Map
+### How to convert a List to a Map
 
 ```kotlin
 // data class Fruit(val name: String, val price: Int)
@@ -282,7 +284,7 @@ val result: Map<String, List<Int>> =
     xs.indices.groupBy { xs[it] } // {key1=[0, 2], key2=[1, 3]}
 ```
 
-## How to convert two List(s) to a List
+### How to convert two lists to a list
 
 ```kotlin
 val xs: List<Int> = listOf(1, 2, 3)
@@ -290,7 +292,7 @@ val ys: List<String> = listOf("a", "b", "c")
 val zs: List<String> = xs.zip(ys) { x, y -> "$x$y" } // [1a, 2b, 3c]
 ```
 
-## How to convert two List(s) to a Map
+### How to convert two lists to a map
 
 ```kotlin
 val xs: List<Int> = listOf(1, 2, 3)
@@ -298,14 +300,14 @@ val ys: List<String> = listOf("a", "b", "c")
 val zs: Map<Int, String> = xs.zip(ys).toMap() // {1=a, 2=b, 3=c}
 ```
 
-## How to convert a List to a Pair
+### How to convert a List to a Pair
 
 ```kotlin
 val (first, second) = listOf("a", "b", "c")
 val pair: Pair<String, String> = first to second // (a, b)
 ```
 
-## How to shallow-copy a MutableList
+### How to shallow-copy a MutableList
 
 ```kotlin
 val xs: MutableList<String> = mutableListOf("a", "b")
@@ -315,22 +317,22 @@ println(xs) // [a, b]
 println(ys) // [a, c]
 ```
 
-## How to destructure a List to values
+### How to destructure a List to values
 
 ```kotlin
 val (a, b) = listOf("a", "b", "c")
 ```
 
-# Set
+## Set
 
-## How to create a Set
+### How to create a Set
 
 ```kotlin
 val set1: Set<String> = setOf("a", "b", "b") // [a, b]
 val set2: Set<String> = setOfNotNull(null, "a", "b", "b", null) // [a, b]
 ```
 
-## How to convert a List to a SortedSet
+### How to convert a List to a SortedSet
 
 ```kotlin
 enum class Fruit {
@@ -346,9 +348,9 @@ fun main() {
 }
 ```
 
-## SortedSet
+### SortedSet
 
-### How to sort a Set
+#### How to sort a Set
 
 ```kotlin
 println(sortedSetOf("10", "1", "2")) // [1, 10, 2]
@@ -356,7 +358,7 @@ println(sortedSetOf(comparator = reverseOrder(), "10", "1", "2")) // [2, 10, 1]
 println(sortedSetOf(comparator = compareBy { it.toInt() }, "10", "1", "2")) // [1, 2, 10]
 ```
 
-### How to convert a Set to a SortedSet
+#### How to convert a Set to a SortedSet
 
 ```kotlin
 val set = setOf("10", "1", "2")
@@ -365,9 +367,9 @@ println(set.toSortedSet(comparator = reverseOrder())) // [2, 10, 1]
 println(set.toSortedSet(comparator = compareBy { it.toInt() })) // [1, 2, 10]
 ```
 
-# Map
+## Map
 
-## How to create a Map
+### How to create a Map
 
 ```kotlin
 val map: Map<String, String> = mapOf("a" to "x", "b" to "y", "c" to "z").withDefault { "default" }
@@ -380,7 +382,7 @@ val result6: String = map.getOrDefault("d", "not found") // not found
 val result7: String = map.getOrElse("d") { "not found" } // not found
 ```
 
-## How to map a Map
+### How to map a Map
 
 ```kotlin
 val map: Map<Char, Int> = mapOf('a' to 10, 'b' to 20)
@@ -389,7 +391,7 @@ val result2: Map<Char, Int> = map.mapValues { (_, v) -> v * 10 } // {a=100, b=20
 val result3: Map<Char, Int> = map.entries.associate { (k, v) -> k.uppercaseChar() to v * 10 } // {A=100, B=200}
 ```
 
-## How to filter a Map
+### How to filter a Map
 
 ```kotlin
 val map: Map<Char, Char> = mapOf('A' to 'a', 'B' to 'b')
@@ -398,7 +400,7 @@ val result2: Map<Char, Char> = map.filterValues { it == 'b' } // {B=b}
 val result3: Map<Char, Char> = map.filter { (k, v) -> k == 'B' && v == 'b' } // {B=b}
 ```
 
-## How to flatten a list of Map(s)
+### How to flatten a list of maps
 
 ```kotlin
 val map1: Map<Char, Char> = mapOf('A' to 'a')
@@ -407,9 +409,9 @@ val maps: List<Map<Char, Char>> = listOf(map1, map2)
 val map: Map<Char, Char> = buildMap { maps.forEach(::putAll) } // {A=a, B=b}
 ```
 
-## SortedMap
+### SortedMap
 
-### How to sort a Map by key
+#### How to sort a Map by key
 
 ```kotlin
 println(sortedMapOf("10" to "ten", "1" to "one", "2" to "two")) // {1=one, 10=ten, 2=two}
@@ -417,7 +419,7 @@ println(sortedMapOf(comparator = reverseOrder(), "10" to "ten", "1" to "one", "2
 println(sortedMapOf(comparator = compareBy { it.toInt() }, "10" to "ten", "1" to "one", "2" to "two")) // {1=one, 2=two, 10=ten}
 ```
 
-### How to sort a Map by value
+#### How to sort a Map by value
 
 ```kotlin
 val map = mapOf("ten" to "10", "one" to "1", "two" to "2")
@@ -426,7 +428,7 @@ println(map.toList().sortedByDescending { (_, v) -> v }.toMap()) // {two=2, ten=
 println(map.toList().sortedBy { (_, v) -> v.toInt() }.toMap()) // {one=1, two=2, ten=10}
 ```
 
-### How to convert a Map to a SortedMap
+#### How to convert a Map to a SortedMap
 
 ```kotlin
 val map = mapOf("10" to "ten", "1" to "one", "2" to "two")
@@ -435,16 +437,16 @@ println(map.toSortedMap(comparator = reverseOrder())) // {2=two, 10=ten, 1=one}
 println(map.toSortedMap(comparator = compareBy { it.toInt() })) // {1=one, 2=two, 10=ten}
 ```
 
-# String
+## String
 
-## How to convert a String? to a String
+### How to convert a String? to a String
 
 ```kotlin
 val x: String? = null
 val y: String = x.orEmpty()
 ```
 
-## isBlank() / isEmpty() / ifBlank() / ifEmpty()
+### isBlank() / isEmpty() / ifBlank() / ifEmpty()
 
 ```kotlin
 val a: Boolean = " ".isBlank() // true
@@ -453,7 +455,7 @@ val c: String = " ".ifBlank { "default" } // "default"
 val d: String = "".ifEmpty { "default" } // "default"
 ```
 
-## How to get a substring
+### How to get a substring
 
 ```kotlin
 val s1: String = "a/b/c".substringBefore("/") // a
@@ -462,7 +464,7 @@ val s3: String = "a/b/c".substringBeforeLast("/") // a/b
 val s4: String = "a/b/c".substringAfterLast("/") // c
 ```
 
-## How to remove a substring
+### How to remove a substring
 
 ```kotlin
 val s1: String = "abc".removePrefix("a") // bc
@@ -471,7 +473,7 @@ val s3: String = "aaa".removeSurrounding("a") // a
 val s4: String = "abc".removeSurrounding("a", "c") // b
 ```
 
-## How to use joinToString(...)
+### How to use joinToString(...)
 
 ```kotlin
 val xs: String = listOf("a", "b", "c").joinToString(
@@ -485,7 +487,7 @@ val xs: String = listOf("a", "b", "c").joinToString(
 } // "{A;B;...}"
 ```
 
-## How to append strings
+### How to append strings
 
 ```kotlin
 val s: String = buildString {
@@ -494,38 +496,38 @@ val s: String = buildString {
 }
 ```
 
-## How to compare strings ignoring case
+### How to compare strings ignoring case
 
 ```kotlin
 val isEqual: Boolean = "abc".equals("ABC", ignoreCase = true) // true
 ```
 
-# Char
+## Char
 
-## How to get the zero-based alphabetical index of a lowercase letter
+### How to get the zero-based alphabetical index of a lowercase letter
 
 ```kotlin
 val index: Int = 'c' - 'a' // 2
 ```
 
-# Number
+## Number
 
-## How to check if an integer is within a half-open range
+### How to check if an integer is within a half-open range
 
 ```kotlin
 val isInRange: Boolean = 3 in 1..<5 // true
 ```
 
-## How to divide with ceiling or floor rounding
+### How to divide with ceiling or floor rounding
 
 ```kotlin
 val ceil: Long = Math.ceilDiv(7L, 3L) // 3
 val floor: Long = 7L.floorDiv(3L) // 2
 ```
 
-# Date and time
+## Date and time
 
-## How to get the first or last day of a `YearMonth`
+### How to get the first or last day of a `YearMonth`
 
 ```kotlin
 val yearMonth: YearMonth = YearMonth.now()
@@ -533,13 +535,13 @@ val firstDay: LocalDate = yearMonth.atDay(1)
 val lastDay: LocalDate = yearMonth.atEndOfMonth()
 ```
 
-# Enum
+## Enum
 
 * Lookup helpers by ordinal, name, or custom value: [MyColor.kt](src/main/kotlin/com/tatsuyafujisaki/enum/MyColor.kt)
 * Abstract properties and functions per enum constant: [Animal.kt](src/main/kotlin/com/tatsuyafujisaki/enum/Animal.kt)
 * Reusing enum values across enum classes: [Fruit.kt](src/main/kotlin/com/tatsuyafujisaki/enum/Fruit.kt), [ExtendedFruit.kt](src/main/kotlin/com/tatsuyafujisaki/enum/ExtendedFruit.kt)
 
-# Function and constructor references
+## Function and constructor references
 
 ```kotlin
 fun main() {
@@ -570,11 +572,11 @@ data class Sample(val x: Int) {
 }
 ```
 
-# How do I know when to use a sealed class or interface?
+## How do I know when to use a sealed class or interface?
 
 Prefer sealed interfaces to sealed classes unless you need constructor parameters, backing fields (state), `init` blocks, or `protected` members.
 
-## Example: Constructor parameters (common predefined properties)
+### Example: Constructor parameters (common predefined properties)
 
 Using the constructor of a sealed class is more concise than...
 
@@ -599,7 +601,7 @@ Note that sealed interfaces also support generics (unlike what some older guides
 
 See also [MySealedClass.kt](src/main/kotlin/com/tatsuyafujisaki/example/MySealedClass.kt) and [MySealedInterface.kt](src/main/kotlin/com/tatsuyafujisaki/example/MySealedInterface.kt).
 
-# Reified type parameters
+## Reified type parameters
 
 `<reified T>` enables you to use `is` and `as` on `T`.
 
@@ -614,9 +616,9 @@ inline fun <reified T> f(a: Any) {
 
 https://kotlinlang.org/docs/inline-functions.html#reified-type-parameters
 
-# Delegate
+## Delegate
 
-## How to use Delegates.observable(...)
+### How to use Delegates.observable(...)
 
 ```kotlin
 // The type can be omitted.
@@ -630,7 +632,7 @@ observed = "b" // (none)
 observed = "c" // "b -> c"
 ```
 
-## How to use Delegates.vetoable(...)
+### How to use Delegates.vetoable(...)
 
 ```kotlin
 // The type can be omitted.
@@ -645,7 +647,7 @@ evenNumber = 2
 println(evenNumber) // 2
 ```
 
-## Comparison among `lazy`, `Delegates.notNull()`, and `lateinit`
+### Comparison among `lazy`, `Delegates.notNull()`, and `lateinit`
 
 | Feature | `lazy` | `Delegates.notNull()` | `lateinit` |
 | --- | --- | --- | --- |
@@ -654,22 +656,22 @@ println(evenNumber) // 2
 | primitive types | supported | supported | not supported |
 | performance | ok (allocates a delegate object) | ok (allocates a delegate object) | good |
 
-# Regex
+## Regex
 
 > For pattern syntax reference see [Pattern](https://developer.android.com/reference/java/util/regex/Pattern).
 
 * https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/-regex/
 * [RegexExample.kt](src/main/kotlin/com/tatsuyafujisaki/example/RegexExample.kt)
 
-# How to print the name of the current function
+## How to print the name of the current function
 
 Use `StackWalker` as shown in [MiscUtil.java](src/main/java/com/tatsuyafujisaki/util/MiscUtil.java) (`MiscUtil.currentMethodName()`).
 
-# How to print when a property is accessed
+## How to print when a property is accessed
 
 See [PrintWhenPropertyIsAccessedExample.kt](src/main/kotlin/com/tatsuyafujisaki/example/PrintWhenPropertyIsAccessedExample.kt).
 
-# How to get the name of the current thread
+## How to get the name of the current thread
 
 ```kotlin
 println(Thread.currentThread().name)
@@ -682,7 +684,7 @@ println(currentCoroutineContext())
     * IntelliJ IDEA > Menu bar > Run > Edit Configurations > Configurations > VM options >
       add `-Dkotlinx.coroutines.debug`.
 
-# Syntactic sugar for throwing exceptions
+## Syntactic sugar for throwing exceptions
 
 | Function | Throws |
 | --- | --- |
@@ -692,7 +694,7 @@ println(currentCoroutineContext())
 | require(Boolean) | IllegalArgumentException |
 | requireNotNull(T?) | IllegalArgumentException |
 
-# `fold` versus `reduce`
+## `fold` versus `reduce`
 
 | &nbsp; | Type of initial value | Type of element of input array | Return type |
 | --- | --- | --- | --- |
@@ -702,9 +704,9 @@ println(currentCoroutineContext())
 * https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/fold.html
 * https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/reduce.html
 
-# KDoc
+## KDoc
 
-## How to add an external link
+### How to add an external link
 
 Use standard Markdown links in the KDoc body and reserve `@see` for Kotlin declarations:
 
@@ -714,7 +716,7 @@ Use standard Markdown links in the KDoc body and reserve `@see` for Kotlin decla
  */
 ```
 
-# More notes
+## More notes
 
 * [Best practices](md/best-practices.md)
 * [Coroutines and Flow](md/coroutines-flow.md)

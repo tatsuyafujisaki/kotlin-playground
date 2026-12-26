@@ -9,7 +9,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
-import java.time.LocalTime
+import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
@@ -48,13 +48,13 @@ private suspend fun main() = coroutineScope {
         period = 1.seconds,
         delay = 1.seconds,
     ) {
-        println("🍎${LocalTime.now()}")
+        println("🍎${Clock.System.now()}")
     }
     timer2.schedule(
         period = 1.seconds,
         delay = 1.seconds,
     ) {
-        println("🍊${LocalTime.now()}")
+        println("🍊${Clock.System.now()}")
     }
 
     delay(2.5.seconds)

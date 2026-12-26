@@ -1,12 +1,12 @@
 package com.tatsuyafujisaki.util.datetime
 
-import java.time.Duration
 import java.time.LocalDateTime
 import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 import kotlin.time.Clock
+import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 import kotlin.time.toJavaInstant
-import kotlin.time.toKotlinDuration
 
 object LocalDateTimeUtil {
     fun create(epochSecond: Long, zoneId: ZoneId = ZoneId.systemDefault()): LocalDateTime =
@@ -22,7 +22,7 @@ object LocalDateTimeUtil {
         zoneId: ZoneId = ZoneId.systemDefault(),
     ): Boolean = pastDateTime.isAfter(create(clock.now(), zoneId).minusHours(hours))
     fun formatJapanesePassedDateTime(dateTime1: LocalDateTime, dateTime2: LocalDateTime): String {
-        val duration = Duration.between(dateTime1, dateTime2).toKotlinDuration()
+        val duration = ChronoUnit.SECONDS.between(dateTime1, dateTime2).seconds
         return when {
             duration.inWholeDays > 0 -> "${duration.inWholeDays}日前"
             duration.inWholeHours > 0 -> "${duration.inWholeHours}時間前"
@@ -34,6 +34,7 @@ object LocalDateTimeUtil {
 }
 
 private fun main() {
-    println(LocalDateTimeUtil.create(LocalDateTimeUtil.convertToEpochSecond(LocalDateTime.now())))
-    println(LocalDateTimeUtil.create(Clock.System.now()))
+    val now = Clock.System.now()
+    println(LocalDateTimeUtil.create(LocalDateTimeUtil.convertToEpochSecond(LocalDateTimeUtil.create(now))))
+    println(LocalDateTimeUtil.create(now))
 }

@@ -19,7 +19,7 @@ object Heapsort {
     fun sorted(xs: IntArray): IntArray = xs.copyOf().also(::sort)
 
     /** Creates a binary max heap. */
-    private fun heapify(xs: IntArray, nodeCount: Int, currentNodeIndex: Int) {
+    private tailrec fun heapify(xs: IntArray, nodeCount: Int, currentNodeIndex: Int) {
         var indexOfMax = currentNodeIndex
         val leftChildIndex = 2 * currentNodeIndex + 1
         val rightChildIndex = 2 * currentNodeIndex + 2

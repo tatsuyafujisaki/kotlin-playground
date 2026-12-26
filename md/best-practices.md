@@ -16,7 +16,7 @@
 | `nullableString.orEmpty()`<br>`nullableList.orEmpty()` | `nullableString ?: ""`<br>`nullableList ?: emptyList()` | |
 | `CharSequence.lastIndex`<br>`List<T>.lastIndex` | `String.length - 1`<br>`List<T>.size - 1` | |
 | `List<Int>.sumOf { ... }` | `List<Int>.map { ... }.sum()` | |
-| `(this.)javaClass.simpleName` | `this::class.java.simpleName` | |
+| `this::class.simpleName` | `(this.)javaClass.simpleName`<br>`this::class.java.simpleName` | |
 | `Flow.filterNotNull()` | `Flow.flatMapConcat { if (it != null) flowOf(it) else emptyFlow() }` | |
 
 ## Prefer infix notation
@@ -41,7 +41,7 @@ For example, the following is better ...
 ```kotlin
 val capitals = listOf('a', 'b', 'c')
     .onEach { println(it) } // a b c
-    .map { it.uppercaseChar() }
+    .map(Char::uppercaseChar)
 ```
 
 ... than the following.

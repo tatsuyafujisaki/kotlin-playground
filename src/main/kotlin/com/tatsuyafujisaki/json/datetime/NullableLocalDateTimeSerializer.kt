@@ -1,32 +1,13 @@
 package com.tatsuyafujisaki.json.datetime
 
-import kotlinx.serialization.ExperimentalSerializationApi
-import kotlinx.serialization.KSerializer
-import kotlinx.serialization.descriptors.SerialDescriptor
-import kotlinx.serialization.descriptors.nullable
-import kotlinx.serialization.encoding.Decoder
-import kotlinx.serialization.encoding.Encoder
+import kotlinx.serialization.builtins.nullable
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.JsonTransformingSerializer
 import java.time.LocalDateTime
 
-@OptIn(ExperimentalSerializationApi::class)
-object NullableLocalDateTimeSerializer : KSerializer<LocalDateTime?> {
-    override val descriptor: SerialDescriptor = LocalDateTimeSerializer.descriptor.nullable
-
-    override fun serialize(encoder: Encoder, value: LocalDateTime?) {
-        if (value != null) {
-            encoder.encodeNotNullMark()
-            LocalDateTimeSerializer.serialize(encoder, value)
-        } else {
-            encoder.encodeNull()
-        }
-    }
-
-    override fun deserialize(decoder: Decoder): LocalDateTime? =
-        if (decoder.decodeNotNullMark()) {
-            decoder.decodeString().takeIf(String::isNotBlank)?.let {
-                LocalDateTime.parse(it, LocalDateTimeSerializer.formatter)
-            }
-        } else {
-            decoder.decodeNull()
-        }
+object NullableLocalDateTimeSerializer : JsonTransformingSerializer<LocalDateTime?>(LocalDateTimeSerializer.nullable) {
+    override fun transformDeserialize(element: JsonElement): JsonElement =
+        if (element is JsonPrimitive && element.isString && element.content.isBlank()) JsonNull else element
 }

@@ -17,5 +17,5 @@ object DeprecationExample {
 }
 
 // private fun main() {
-//     myOldFunction("Hello")
+//     DeprecationExample.myOldFunction("Hello")
 // }

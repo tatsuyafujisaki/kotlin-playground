@@ -652,11 +652,7 @@ println(evenNumber) // 2
 | `val` | supported | not supported | not supported |
 | nullable types | supported | not supported | not supported |
 | primitive types | supported | supported | not supported |
-| performance | ok (※1) | ok (※1) | good |
-| Dagger | supported | supported (※2) | supported |
-
-* (※1) A delegate object is created.
-* (※2) Dagger's field injection is not supported but Dagger's method (setter) injection is.
+| performance | ok (allocates a delegate object) | ok (allocates a delegate object) | good |
 
 # Regex
 

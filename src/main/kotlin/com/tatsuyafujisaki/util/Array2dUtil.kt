@@ -43,15 +43,13 @@ object Array2dUtil {
     }
 
     fun Array<DoubleArray>.inverse(): Array<DoubleArray> {
-        fun Array<DoubleArray>.determinant(): Double {
-            fun Array<DoubleArray>.isSquareMatrix() = rowCount() == columnCount()
-            require(isSquareMatrix())
-            return when (val n = rowCount()) {
-                1 -> this[0][0]
-                2 -> this[0][0] * this[1][1] - this[0][1] * this[1][0]
-                else -> (0..<n).sumOf { column ->
-                    (if (column % 2 == 0) 1 else -1) * this[0][column] * subMatrix(0, column).determinant()
-                }
+        require(isNotEmpty() && all { it.size == size }) { "Matrix must be non-empty and square." }
+
+        fun Array<DoubleArray>.determinant(): Double = when (val n = rowCount()) {
+            1 -> this[0][0]
+            2 -> this[0][0] * this[1][1] - this[0][1] * this[1][0]
+            else -> (0..<n).sumOf { column ->
+                (if (column % 2 == 0) 1 else -1) * this[0][column] * subMatrix(0, column).determinant()
             }
         }
 
@@ -61,6 +59,10 @@ object Array2dUtil {
                     (if ((row + column) % 2 == 0) 1 else -1) * subMatrix(row, column).determinant()
                 }
             }
-        return cofactor().transpose().multiply(1 / determinant())
+
+        val det = determinant()
+        require(det != 0.0) { "Matrix is singular and cannot be inverted." }
+        if (size == 1) return arrayOf(doubleArrayOf(1.0 / det))
+        return cofactor().transpose().multiply(1.0 / det)
     }
 }

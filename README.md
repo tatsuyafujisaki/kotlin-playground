@@ -166,8 +166,8 @@ val size: Int = xs.size // 3. simpler than xs.count().
 ## How to iterate through a List in reverse order
 
 ```kotlin
-val xs = listOf("a", "b", "c")
-for (i in xs.lastIndex downTo 0) println(xs[i]) // c b a
+val xs: List<String> = listOf("a", "b", "c")
+for (x in xs.asReversed()) println(x) // c b a
 ```
 
 ## How to add/remove an element to/from a List

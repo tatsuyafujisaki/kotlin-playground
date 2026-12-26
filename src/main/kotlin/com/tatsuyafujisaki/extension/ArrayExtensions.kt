@@ -97,3 +97,47 @@ fun Array<DoubleArray>.inverse(): Array<DoubleArray> {
     if (size == 1) return arrayOf(doubleArrayOf(1.0 / det))
     return cofactor().transpose().multiply(1.0 / det)
 }
+
+fun IntArray.printVertically() {
+    forEach(::println)
+}
+
+fun LongArray.printVertically() {
+    forEach(::println)
+}
+
+fun DoubleArray.printVertically() {
+    forEach(::println)
+}
+
+fun Array<*>.printVertically() {
+    forEach(::println)
+}
+
+fun IntArray.printHorizontally() {
+    println(joinToString(" "))
+}
+
+fun LongArray.printHorizontally() {
+    println(joinToString(" "))
+}
+
+fun DoubleArray.printHorizontally() {
+    println(joinToString(" "))
+}
+
+fun Array<*>.printHorizontally() {
+    println(joinToString(" "))
+}
+
+fun Array<IntArray>.printMatrix() {
+    forEach { it.printHorizontally() }
+}
+
+fun Array<LongArray>.printMatrix() {
+    forEach { it.printHorizontally() }
+}
+
+fun Array<DoubleArray>.printMatrix() {
+    forEach { it.printHorizontally() }
+}

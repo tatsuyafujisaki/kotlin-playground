@@ -24,3 +24,11 @@ fun <T : Comparable<T>> Iterable<T>.minMax(): Pair<T, T> {
     }
     return min to max
 }
+
+fun Iterable<*>.printVertically() {
+    forEach(::println)
+}
+
+fun Iterable<*>.printHorizontally() {
+    println(joinToString(" "))
+}

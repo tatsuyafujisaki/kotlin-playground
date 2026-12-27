@@ -33,15 +33,17 @@ fun IntArray.permute(): List<List<Int>> = toList().permute()
 
 fun IntArray.permuteWithoutDuplicates(): List<List<Int>> = toList().permuteWithoutDuplicates()
 
-fun Array<DoubleArray>.rowCount() = size
+val Array<DoubleArray>.rowCount: Int
+    get() = size
 
-fun Array<DoubleArray>.columnCount() = first().size
+val Array<DoubleArray>.columnCount: Int
+    get() = first().size
 
 fun Array<DoubleArray>.transpose(): Array<DoubleArray> =
-    Array(columnCount()) { row -> DoubleArray(rowCount()) { column -> this[column][row] } }
+    Array(columnCount) { row -> DoubleArray(rowCount) { column -> this[column][row] } }
 
 fun Array<DoubleArray>.subMatrix(rowToExclude: Int, columnToExclude: Int): Array<DoubleArray> {
-    val subMatrix = Array(rowCount() - 1) { DoubleArray(columnCount() - 1) }
+    val subMatrix = Array(rowCount - 1) { DoubleArray(columnCount - 1) }
     var subMatrixRow = 0
     for (matrixRow in indices) {
         if (matrixRow == rowToExclude) continue
@@ -57,11 +59,11 @@ fun Array<DoubleArray>.subMatrix(rowToExclude: Int, columnToExclude: Int): Array
 }
 
 fun Array<DoubleArray>.multiply(x: Double): Array<DoubleArray> =
-    Array(rowCount()) { row -> DoubleArray(columnCount()) { column -> x * this[row][column] } }
+    Array(rowCount) { row -> DoubleArray(columnCount) { column -> x * this[row][column] } }
 
 fun Array<DoubleArray>.multiply(matrix: Array<DoubleArray>): Array<DoubleArray> {
-    require(columnCount() == matrix.rowCount())
-    val result = Array(rowCount()) { DoubleArray(matrix.columnCount()) }
+    require(columnCount == matrix.rowCount)
+    val result = Array(rowCount) { DoubleArray(matrix.columnCount) }
     for (i in indices) {
         for (j in matrix.first().indices) {
             for (k in first().indices) {
@@ -75,7 +77,7 @@ fun Array<DoubleArray>.multiply(matrix: Array<DoubleArray>): Array<DoubleArray> 
 fun Array<DoubleArray>.inverse(): Array<DoubleArray> {
     require(isNotEmpty() && all { it.size == size }) { "Matrix must be non-empty and square." }
 
-    fun Array<DoubleArray>.determinant(): Double = when (val n = rowCount()) {
+    fun Array<DoubleArray>.determinant(): Double = when (val n = rowCount) {
         1 -> this[0][0]
         2 -> this[0][0] * this[1][1] - this[0][1] * this[1][0]
         else -> (0..<n).sumOf { column ->
@@ -84,8 +86,8 @@ fun Array<DoubleArray>.inverse(): Array<DoubleArray> {
     }
 
     fun Array<DoubleArray>.cofactor(): Array<DoubleArray> =
-        Array(rowCount()) { row ->
-            DoubleArray(columnCount()) { column ->
+        Array(rowCount) { row ->
+            DoubleArray(columnCount) { column ->
                 (if ((row + column) % 2 == 0) 1 else -1) * subMatrix(row, column).determinant()
             }
         }

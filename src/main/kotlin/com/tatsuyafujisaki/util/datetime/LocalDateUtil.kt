@@ -32,20 +32,12 @@ object LocalDateUtil {
         val diffInDays = ChronoUnit.DAYS.between(date1, date2)
         return if (diffInDays > 0) "${diffInDays}日前" else "本日"
     }
-
-    private fun getMonth(date: LocalDate, monthDelta: Long = 0): Int = date.plusMonths(monthDelta).monthValue
-
-    fun getMonthExample(
-        clock: Clock = Clock.System,
-        zoneId: ZoneId = ZoneId.systemDefault(),
-    ) {
-        val today = create(clock.now(), zoneId)
-        println("Previous month: ${getMonth(date = today, monthDelta = -1)}")
-        println("Current month: ${getMonth(date = today)}")
-        println("Next month: ${getMonth(date = today, monthDelta = 1)}")
-    }
 }
 
 private fun main() {
-    println(LocalDateUtil.create(Clock.System.now()))
+    val today = LocalDateUtil.create(Clock.System.now())
+    println(today)
+    println("Previous month: ${today.minusMonths(1).monthValue}")
+    println("Current month: ${today.monthValue}")
+    println("Next month: ${today.plusMonths(1).monthValue}")
 }

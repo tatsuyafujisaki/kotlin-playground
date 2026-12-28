@@ -1,6 +1,5 @@
 package com.tatsuyafujisaki.util.datetime
 
-import com.tatsuyafujisaki.extension.toEpochSecond
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
@@ -30,6 +29,6 @@ object LocalDateTimeUtil {
 
 private fun main() {
     val now = Clock.System.now()
-    println(LocalDateTimeUtil.create(LocalDateTimeUtil.create(now).toEpochSecond()))
+    println(LocalDateTimeUtil.create(LocalDateTimeUtil.create(now).atZone(ZoneId.systemDefault()).toEpochSecond()))
     println(LocalDateTimeUtil.create(now))
 }

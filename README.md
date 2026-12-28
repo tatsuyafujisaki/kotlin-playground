@@ -361,7 +361,7 @@ println(sortedSetOf(comparator = compareBy { it.toInt() }, "10", "1", "2")) // [
 #### How to convert a Set to a SortedSet
 
 ```kotlin
-val set = setOf("10", "1", "2")
+val set: Set<String> = setOf("10", "1", "2")
 println(set.toSortedSet()) // [1, 10, 2]
 println(set.toSortedSet(comparator = reverseOrder())) // [2, 10, 1]
 println(set.toSortedSet(comparator = compareBy { it.toInt() })) // [1, 2, 10]
@@ -422,7 +422,7 @@ println(sortedMapOf(comparator = compareBy { it.toInt() }, "10" to "ten", "1" to
 #### How to sort a Map by value
 
 ```kotlin
-val map = mapOf("ten" to "10", "one" to "1", "two" to "2")
+val map: Map<String, String> = mapOf("ten" to "10", "one" to "1", "two" to "2")
 println(map.toList().sortedBy { (_, v) -> v }.toMap()) // {one=1, ten=10, two=2}
 println(map.toList().sortedByDescending { (_, v) -> v }.toMap()) // {two=2, ten=10, one=1}
 println(map.toList().sortedBy { (_, v) -> v.toInt() }.toMap()) // {one=1, two=2, ten=10}
@@ -431,7 +431,7 @@ println(map.toList().sortedBy { (_, v) -> v.toInt() }.toMap()) // {one=1, two=2,
 #### How to convert a Map to a SortedMap
 
 ```kotlin
-val map = mapOf("10" to "ten", "1" to "one", "2" to "two")
+val map: Map<String, String> = mapOf("10" to "ten", "1" to "one", "2" to "two")
 println(map.toSortedMap()) // {1=one, 10=ten, 2=two}
 println(map.toSortedMap(comparator = reverseOrder())) // {2=two, 10=ten, 1=one}
 println(map.toSortedMap(comparator = compareBy { it.toInt() })) // {1=one, 2=two, 10=ten}
@@ -610,7 +610,7 @@ inline fun <reified T> f(a: Any) {
     if (a is T) {
         // Do something
     }
-    val t = a as T
+    val t: T = a as T
 }
 ```
 

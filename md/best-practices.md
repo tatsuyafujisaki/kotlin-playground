@@ -1,4 +1,6 @@
-# Use A rather than B for simplicity or clarity
+# Best practices
+
+## Use A rather than B for simplicity or clarity
 
 | A | B | Note |
 | --- | --- | --- |
@@ -19,13 +21,13 @@
 | `this::class.simpleName` | `(this.)javaClass.simpleName`<br>`this::class.java.simpleName` | |
 | `Flow.filterNotNull()` | `Flow.flatMapConcat { if (it != null) flowOf(it) else emptyFlow() }` | |
 
-## Prefer infix notation
+### Prefer infix notation
 | Recommended | Not recommended |
 | --- | --- |
 | `in`<br>`!in` | `contains` |
 | `A to B` | `Pair(A, B)` |
 
-# Date and time
+## Date and time
 | Recommended | Not recommended |
 | --- | --- |
 | `kotlin.time.Clock` | `java.time.Clock` |
@@ -34,7 +36,7 @@
 | `DateTimeFormatter.ISO_LOCAL_DATE` | `DateTimeFormatter.ofPattern("yyyy-MM-dd")` |
 | `DateTimeFormatter.ISO_LOCAL_TIME` | `DateTimeFormatter.ofPattern("HH:mm:ss")` |
 
-# Use [onEach](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/on-each.html) or [onEachIndexed](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/on-each-indexed.html) when you want to perform a side effect for clarity
+## Use [onEach](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/on-each.html) or [onEachIndexed](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/on-each-indexed.html) when you want to perform a side effect for clarity
 
 For example, the following is better ...
 
@@ -54,7 +56,7 @@ val capitals = listOf('a', 'b', 'c')
     }
 ```
 
-# Misc
+## Misc
 
 - Destructure a pair if possible.
     - Recommended: `listOf("apple" to "🍎", "orange" to "🍊").map { (fruit, emoji) -> fruit + emoji }`

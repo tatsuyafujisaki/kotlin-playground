@@ -1,4 +1,6 @@
-# [CancellationException](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-cancellation-exception/)
+# Coroutines and Flow
+
+## [CancellationException](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-cancellation-exception/)
 
 If you want to catch a `CancellationException`, rethrow it.
 
@@ -25,12 +27,12 @@ https://github.com/Kotlin/kotlinx.coroutines/issues/1814
 
 https://stackoverflow.com/a/78683217/10867055
 
-## How should you rethrow [CancellationException](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-cancellation-exception/)?
+### How should you rethrow [CancellationException](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-cancellation-exception/)?
 
 There are two options.
 
-### Option 1: Use `throw`
-### Option 2: Use [ensureActive](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/ensure-active.html)
+#### Option 1: Use `throw`
+#### Option 2: Use [ensureActive](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/ensure-active.html)
   - Pros
     - https://betterprogramming.pub/the-silent-killer-thats-crashing-your-coroutines-9171d1e8f79b
     - https://github.com/Kotlin/kotlinx.coroutines/issues/3658#issuecomment-1465747377
@@ -39,7 +41,7 @@ There are two options.
   - Cons
     - https://github.com/Kotlin/kotlinx.coroutines/issues/3658#issuecomment-1527096439
 
-# Flow's `count()`, `toList()`, `drop()`, `take()`, `first()`, and `single()`
+## Flow's `count()`, `toList()`, `drop()`, `take()`, `first()`, and `single()`
 
 ```kotlin
 val flow = flowOf("a", "b", "c")
@@ -52,7 +54,7 @@ println(flow.first()) // a
 println(flow.single()) // IllegalArgumentException: Flow has more than one element
 ```
 
-# Four ways to update the value of `MutableStateFlow`
+## Four ways to update the value of `MutableStateFlow`
 
 ```kotlin
 val _stateFlow = MutableStateFlow("")
@@ -71,7 +73,7 @@ _stateFlow.value = "d"
 println(stateFlow.value) // d
 ```
 
-# `StateFlow` is preferred over `SharedFlow`
+## `StateFlow` is preferred over `SharedFlow`
 
 > The recommended way to expose a Flow from a ViewModel is with a StateFlow
 
@@ -81,19 +83,19 @@ https://developer.android.com/codelabs/basic-android-kotlin-compose-update-data-
 
 https://youtu.be/fSB6_KE95bU?t=1001
 
-# Lifecycle-aware `Flow` collection on Android
+## Lifecycle-aware `Flow` collection on Android
 
 - In Jetpack Compose, prefer `collectAsStateWithLifecycle()`.
 - In Android Views (Activities and Fragments), prefer `repeatOnLifecycle()` over `flowWithLifecycle()` or `asLiveData()`.
 
 https://youtu.be/fSB6_KE95bU?t=610
 
-# Even with the `catch` operator, the backing Flow still terminates.
+## Even with the `catch` operator, the backing Flow still terminates.
 
 > Note: The catch operator only prevents the exception from crashing the app, the backing Flow still terminates. To
 > resume collecting from the flow after the exception, consider the retry method.
 
-# Actual time versus virtual time with `delay` in `runTest`
+## Actual time versus virtual time with `delay` in `runTest`
 
 | In `runTest` | Actual time | Virtual time | Note |
 | --- | --- | --- | --- |
@@ -101,7 +103,7 @@ https://youtu.be/fSB6_KE95bU?t=610
 | `delay(1.seconds)` in `launch` | 0s | 1s | Requires `advanceTimeBy` / `advanceUntilIdle` (or `runTest` completion) to advance virtual time. |
 | `delay(1.seconds)` on a dispatcher without `TestCoroutineScheduler` (for example, `withContext(Dispatchers.Default)`) | 1s | 0s | Runs in real time; `TestCoroutineScheduler` is not used. |
 
-# Difference between `MutableSharedFlow` and `MutableStateFlow`
+## Difference between `MutableSharedFlow` and `MutableStateFlow`
 
 | &nbsp; | `MutableSharedFlow()` | `MutableSharedFlow(replay = 1)` | `MutableStateFlow` |
 | --- | --- | --- | --- |
@@ -113,7 +115,7 @@ https://youtu.be/fSB6_KE95bU?t=610
 
 https://developer.android.com/kotlin/flow/stateflow-and-sharedflow#sharedflow
 
-# Cold stream versus hot stream (Cold flow versus hot flow)
+## Cold stream versus hot stream (Cold flow versus hot flow)
 
 | Cold stream | Hot stream |
 | --- | --- |

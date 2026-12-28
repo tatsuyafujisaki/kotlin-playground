@@ -148,8 +148,8 @@ object MathUtil {
      */
     fun pow2(n: Int) = 1 shl n
 
-    fun nPr(n: Int, r: Int) = n.factorial().toDouble() / (n - r).factorial()
-    fun nCr(n: Int, r: Int) = nPr(n, r) / r.factorial()
+    fun nPr(n: Int, r: Int): Long = n.factorial() / (n - r).factorial()
+    fun nCr(n: Int, r: Int): Long = nPr(n, r) / r.factorial()
 
     /** @return 1, 2, ..., or 6 when [sides] is 6. */
     fun rollDice(sides: Int = 6) = (1..sides).random()

@@ -56,7 +56,7 @@ val xs: List<Char> = listOf('a', 'b', 'c').filterIndexed { i, _ -> i != 1 } // [
 
 ```kotlin
 // > The returned list has length of the shortest collection.
-// https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/zip.html
+// https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/zip.html
 fun <T> showZipExample(xs: List<T>, ys: List<T>) {
     xs.zip(ys).forEach { (x, y) ->
         println("$x$y")
@@ -660,7 +660,7 @@ println(evenNumber) // 2
 
 > For pattern syntax reference see [Pattern](https://developer.android.com/reference/java/util/regex/Pattern).
 
-* https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/-regex/
+* https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/-regex/
 * [RegexExample.kt](src/main/kotlin/com/tatsuyafujisaki/example/RegexExample.kt)
 
 ## How to print the name of the current function
@@ -701,8 +701,8 @@ println(currentCoroutineContext())
 | fold | R | T | R |
 | reduce | n/a | T | T or one of T's ancestors |
 
-* https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/fold.html
-* https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/reduce.html
+* https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/fold.html
+* https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/reduce.html
 
 ## KDoc
 

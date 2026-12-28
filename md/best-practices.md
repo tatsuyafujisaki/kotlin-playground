@@ -34,7 +34,7 @@
 | `DateTimeFormatter.ISO_LOCAL_DATE` | `DateTimeFormatter.ofPattern("yyyy-MM-dd")` |
 | `DateTimeFormatter.ISO_LOCAL_TIME` | `DateTimeFormatter.ofPattern("HH:mm:ss")` |
 
-# Use [onEach](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/on-each.html) or [onEachIndexed](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/on-each-indexed.html) when you want to perform a side effect for clarity
+# Use [onEach](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/on-each.html) or [onEachIndexed](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/on-each-indexed.html) when you want to perform a side effect for clarity
 
 For example, the following is better ...
 

@@ -1,4 +1,4 @@
-package com.tatsuyafujisaki.enum
+package com.tatsuyafujisaki.enums
 
 enum class Animal(val emoji: String) {
     CAT(emoji = "🐈") {

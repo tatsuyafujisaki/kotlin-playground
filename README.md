@@ -537,9 +537,9 @@ val lastDay: LocalDate = yearMonth.atEndOfMonth()
 
 ## Enum
 
-* Lookup helpers by ordinal, name, or custom value: [MyColor.kt](src/main/kotlin/com/tatsuyafujisaki/enum/MyColor.kt)
-* Abstract properties and functions per enum constant: [Animal.kt](src/main/kotlin/com/tatsuyafujisaki/enum/Animal.kt)
-* Reusing enum values across enum classes: [Fruit.kt](src/main/kotlin/com/tatsuyafujisaki/enum/Fruit.kt), [ExtendedFruit.kt](src/main/kotlin/com/tatsuyafujisaki/enum/ExtendedFruit.kt)
+* Lookup helpers by ordinal, name, or custom value: [MyColor.kt](src/main/kotlin/com/tatsuyafujisaki/enums/MyColor.kt)
+* Abstract properties and functions per enum constant: [Animal.kt](src/main/kotlin/com/tatsuyafujisaki/enums/Animal.kt)
+* Reusing enum values across enum classes: [Fruit.kt](src/main/kotlin/com/tatsuyafujisaki/enums/Fruit.kt), [ExtendedFruit.kt](src/main/kotlin/com/tatsuyafujisaki/enums/ExtendedFruit.kt)
 
 ## Function and constructor references
 

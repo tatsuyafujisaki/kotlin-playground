@@ -1,4 +1,4 @@
-package com.tatsuyafujisaki.enum
+package com.tatsuyafujisaki.enums
 
 enum class MyColor(val value: Int) {
     BLACK(0x000000), WHITE(0xffffff), UNKNOWN(Int.MIN_VALUE);

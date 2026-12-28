@@ -1,4 +1,4 @@
-package com.tatsuyafujisaki.enum
+package com.tatsuyafujisaki.enums
 
 enum class Fruit(val emoji: String) {
     APPLE("🍎"),

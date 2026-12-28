@@ -1,5 +1,6 @@
 package com.tatsuyafujisaki.util.datetime
 
+import com.tatsuyafujisaki.extension.toEpochSecond
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
@@ -11,16 +12,10 @@ import kotlin.time.toJavaInstant
 object LocalDateTimeUtil {
     fun create(epochSecond: Long, zoneId: ZoneId = ZoneId.systemDefault()): LocalDateTime =
         create(Instant.fromEpochSeconds(epochSecond), zoneId)
+
     fun create(instant: Instant, zoneId: ZoneId = ZoneId.systemDefault()): LocalDateTime =
         LocalDateTime.ofInstant(instant.toJavaInstant(), zoneId)
-    fun convertToEpochSecond(dateTime: LocalDateTime, zoneId: ZoneId = ZoneId.systemDefault()): Long =
-        dateTime.atZone(zoneId).toEpochSecond()
-    fun isLessThanHoursOld(
-        pastDateTime: LocalDateTime,
-        hours: Long,
-        clock: Clock = Clock.System,
-        zoneId: ZoneId = ZoneId.systemDefault(),
-    ): Boolean = pastDateTime.isAfter(create(clock.now(), zoneId).minusHours(hours))
+
     fun formatJapanesePassedDateTime(dateTime1: LocalDateTime, dateTime2: LocalDateTime): String {
         val duration = ChronoUnit.SECONDS.between(dateTime1, dateTime2).seconds
         return when {
@@ -35,6 +30,6 @@ object LocalDateTimeUtil {
 
 private fun main() {
     val now = Clock.System.now()
-    println(LocalDateTimeUtil.create(LocalDateTimeUtil.convertToEpochSecond(LocalDateTimeUtil.create(now))))
+    println(LocalDateTimeUtil.create(LocalDateTimeUtil.create(now).toEpochSecond()))
     println(LocalDateTimeUtil.create(now))
 }

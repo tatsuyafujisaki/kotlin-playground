@@ -17,6 +17,25 @@ object MathUtil {
         return if (xs.size % 2 == 0) (xs[i - 1].toDouble() + xs[i]) / 2.0 else xs[i].toDouble()
     }
 
+    fun medianByCountingSort(xs: IntArray): Double {
+        require(xs.isNotEmpty()) { "Array must not be empty." }
+        require(xs.all { it >= 0 }) { "Elements must be non-negative." }
+
+        val counts = IntArray(xs.max() + 1)
+        for (x in xs) counts[x]++
+
+        val lowerMid = (xs.size - 1) / 2
+        val upperMid = xs.size / 2
+        var seen = 0
+        var lowerValue = -1
+        for (value in counts.indices) {
+            seen += counts[value]
+            if (lowerValue == -1 && seen > lowerMid) lowerValue = value
+            if (seen > upperMid) return (lowerValue.toDouble() + value) / 2.0
+        }
+        error("Unreachable")
+    }
+
     fun getStandardDeviation(xs: Collection<Number>): Double {
         val mean = xs.average()
         return sqrt(xs.sumOf { (it.toDouble() - mean).pow(2) } / xs.size)

@@ -9,9 +9,11 @@ fun Int.toBitString(): String = toUInt().toString(2).padStart(Int.SIZE_BITS, '0'
 
 fun Int.bitAt(index: Int): Int = (this shr index) and 1
 
-fun Int.isEven(): Boolean = this % 2 == 0
+val Int.isEven: Boolean
+    get() = this % 2 == 0
 
-fun Int.isOdd(): Boolean = this % 2 != 0
+val Int.isOdd: Boolean
+    get() = this % 2 != 0
 
 fun Int.isPerfectSquare(): Boolean = sqrtInt(this).let {
     this == it * it

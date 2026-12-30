@@ -14,7 +14,7 @@ object RadixSort : IntArraySorter {
     private fun countingSort(xs: IntArray, place: Long) {
         val sorted = IntArray(xs.size)
         val appearances = IntArray(10)
-        for (x in xs) appearances[getDigit(x, place)]++
+        for (x in xs) appearances[digitAt(x, place)]++
         for (i in 1..<appearances.size) appearances[i] += appearances[i - 1]
         /*
          * At this point,
@@ -24,12 +24,12 @@ object RadixSort : IntArraySorter {
          * appearances[9] ... appearances of '0' + appearances of '1' + ... + appearances of '9'
          */
         for (i in xs.lastIndex downTo 0) {
-            val digit = getDigit(xs[i], place)
+            val digit = digitAt(xs[i], place)
             sorted[appearances[digit] - 1] = xs[i]
             appearances[digit]--
         }
         sorted.copyInto(xs)
     }
 
-    private fun getDigit(x: Int, place: Long): Int = ((x / place) % 10).toInt()
+    private fun digitAt(x: Int, place: Long): Int = ((x / place) % 10).toInt()
 }

@@ -636,7 +636,7 @@ observed = "c" // "b -> c"
 
 ```kotlin
 // The type can be omitted.
-var evenNumber: Int by Delegates.vetoable(1) { _, old, new ->
+var evenNumber: Int by Delegates.vetoable(1) { _, _, new ->
     new % 2 == 0
 }
 

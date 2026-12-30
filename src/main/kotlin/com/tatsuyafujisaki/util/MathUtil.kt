@@ -99,17 +99,17 @@ object MathUtil {
      *
      * @param xs must be sorted.
      */
-    fun firstQuartile(xs: Collection<Int>) = median(xs.take(xs.size / 2))
+    fun firstQuartile(xs: List<Int>): Double = median(xs.subList(0, xs.size / 2))
 
     /**
      * Excludes the median element when the number of elements is odd.
      *
      * @param xs must be sorted.
      */
-    fun thirdQuartile(xs: Collection<Int>) = median(xs.drop((xs.size + 1) / 2))
+    fun thirdQuartile(xs: List<Int>): Double = median(xs.subList((xs.size + 1) / 2, xs.size))
 
     /** @param xs must be sorted. */
-    fun interquartileRange(xs: Collection<Int>) = thirdQuartile(xs) - firstQuartile(xs)
+    fun interquartileRange(xs: List<Int>): Double = thirdQuartile(xs) - firstQuartile(xs)
 
     /** Returns Spearman's rank correlation coefficient. */
     fun spearman(xs: List<Double>, ys: List<Double>): Double {

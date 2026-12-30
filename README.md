@@ -239,7 +239,7 @@ val zs: List<Sample> = listOf(
 
 ```kotlin
 val occurrences: Map<String, Int> =
-    listOf("b", "c", "b", "c", "a", "c").groupingBy { it }.eachCount() // {a=1, b=2, c=3}
+    listOf("b", "c", "b", "c", "a", "c").groupingBy { it }.eachCount() // {b=2, c=3, a=1}
 ```
 
 ### How to convert a List? to a List

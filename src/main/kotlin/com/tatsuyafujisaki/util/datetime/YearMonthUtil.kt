@@ -13,7 +13,7 @@ object YearMonthUtil {
     }.getOrNull()
 
     /** @return an empty list if n = 0. Last month if n = 1. Last two months if n = 2. */
-    fun getPastMonths(
+    fun pastMonths(
         n: Int = 0,
         clock: Clock = Clock.System,
         zoneId: ZoneId = ZoneId.systemDefault(),
@@ -25,7 +25,7 @@ object YearMonthUtil {
     }
 
     /** @return the current month if n = 0. Last month if n = 1. Second last month if n = 2. */
-    fun getPastMonth(
+    fun pastMonth(
         n: Int = 0,
         clock: Clock = Clock.System,
         zoneId: ZoneId = ZoneId.systemDefault(),
@@ -36,6 +36,6 @@ object YearMonthUtil {
 }
 
 private fun main() {
-    println(YearMonthUtil.getPastMonths(6))
-    println(YearMonthUtil.getPastMonth(6))
+    println(YearMonthUtil.pastMonths(6))
+    println(YearMonthUtil.pastMonth(6))
 }

@@ -12,7 +12,7 @@ object MathUtil {
         xs.zipSumOf(weights) { x, weight -> x.toDouble() * weight } / weights.sumOf(Int::toDouble)
 
     /** @param xs must be sorted. */
-    fun getMedian(xs: List<Int>): Double {
+    fun median(xs: List<Int>): Double {
         val i = xs.size / 2
         return if (xs.size % 2 == 0) (xs[i - 1].toDouble() + xs[i]) / 2.0 else xs[i].toDouble()
     }
@@ -36,19 +36,19 @@ object MathUtil {
         error("Unreachable")
     }
 
-    fun getStandardDeviation(xs: Collection<Number>): Double {
+    fun standardDeviation(xs: Collection<Number>): Double {
         val mean = xs.average()
         return sqrt(xs.sumOf { (it.toDouble() - mean).pow(2) } / xs.size)
     }
 
-    fun getCovariance(xs: Collection<Number>, ys: Collection<Number>): Double {
+    fun covariance(xs: Collection<Number>, ys: Collection<Number>): Double {
         val meanX = xs.average()
         val meanY = ys.average()
         return xs.zipSumOf(ys) { x, y -> (x.toDouble() - meanX) * (y.toDouble() - meanY) } / xs.size
     }
 
     fun correlationCoefficient(xs: Collection<Number>, ys: Collection<Number>): Double =
-        getCovariance(xs, ys) / (getStandardDeviation(xs) * getStandardDeviation(ys))
+        covariance(xs, ys) / (standardDeviation(xs) * standardDeviation(ys))
 
     /**
      * @param p probability of success.
@@ -99,14 +99,14 @@ object MathUtil {
      *
      * @param xs must be sorted.
      */
-    fun firstQuartile(xs: Collection<Int>) = getMedian(xs.take(xs.size / 2))
+    fun firstQuartile(xs: Collection<Int>) = median(xs.take(xs.size / 2))
 
     /**
      * Excludes the median element when the number of elements is odd.
      *
      * @param xs must be sorted.
      */
-    fun thirdQuartile(xs: Collection<Int>) = getMedian(xs.drop((xs.size + 1) / 2))
+    fun thirdQuartile(xs: Collection<Int>) = median(xs.drop((xs.size + 1) / 2))
 
     /** @param xs must be sorted. */
     fun interquartileRange(xs: Collection<Int>) = thirdQuartile(xs) - firstQuartile(xs)

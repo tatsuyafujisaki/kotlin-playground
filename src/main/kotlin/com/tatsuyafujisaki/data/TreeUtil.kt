@@ -79,12 +79,12 @@ object TreeUtil {
         return leaves.toSet()
     }
 
-    fun getAncestors(vertices: List<Vertex>, vertex: Int): List<Int> =
+    fun ancestors(vertices: List<Vertex>, vertex: Int): List<Int> =
         generateSequence(vertices[vertex].parent) { vertices[it].parent }
             .takeWhile { it != -1 }
             .toList()
 
-    fun getDescendants(vertices: List<Vertex>, vertex: Int): List<Int> = buildList {
+    fun descendants(vertices: List<Vertex>, vertex: Int): List<Int> = buildList {
         fun visit(current: Int) {
             for (child in vertices[current].children) {
                 add(child)

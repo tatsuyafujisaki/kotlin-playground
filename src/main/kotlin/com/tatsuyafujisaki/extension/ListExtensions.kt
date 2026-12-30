@@ -19,11 +19,8 @@ fun <T> List<T>.createPairs(): Sequence<Pair<T, T>> = sequence {
 
 /** @return the number of occurrences of [element] in a sorted list. */
 fun <T : Comparable<T>> List<T>.countInSorted(element: T): Int {
-    var i = binarySearch(element)
-    if (i < 0) return 0
-    var count = 1
-    var j = i
-    while (getOrNull(--i) == element) count++
-    while (getOrNull(++j) == element) count++
-    return count
+    // The comparisons never return 0, so binarySearch always returns the inverted insertion point.
+    val lowerBound = binarySearch { if (it < element) -1 else 1 }.inv()
+    val upperBound = binarySearch { if (it <= element) -1 else 1 }.inv()
+    return upperBound - lowerBound
 }
